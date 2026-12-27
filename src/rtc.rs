@@ -99,10 +99,21 @@ fn sockets() -> Vec<(Arc<UdpSocket>, SocketAddr)> {
         IpAddr::V4(a) => !a.is_loopback() && !a.is_link_local() && !a.is_unspecified(),
         IpAddr::V6(a) => !a.is_loopback() && !a.is_unspecified() && !a.is_unicast_link_local(),
     };
-    let mut ips: Vec<IpAddr> = if_addrs::get_if_addrs().unwrap_or_default().iter().map(|i| i.ip()).filter(usable).collect();
-    // Sanal ağ kartları çoksa en olağan adresler kalsın.
+    // İnternete çıkan adres hep başta; kartların listesi alınamasa da o yeter. `connect` paket göndermez.
+    let way = |any: &str, far: &str| {
+        let s = StdSocket::bind(any).ok()?;
+        s.connect(far).ok()?;
+        Some(s.local_addr().ok()?.ip())
+    };
+    let main = [way("0.0.0.0:0", "1.1.1.1:9"), way("[::]:0", "[2606:4700:4700::1111]:9")];
+    let cards = if_addrs::get_if_addrs().unwrap_or_default();
+    let mut ips: Vec<IpAddr> = Vec::new();
+    for ip in main.into_iter().flatten().chain(cards.iter().map(|i| i.ip())).filter(usable) {
+        if !ips.contains(&ip) {
+            ips.push(ip);
+        }
+    }
     ips.sort_by_key(IpAddr::is_ipv6);
-    ips.dedup();
     let open = |ip: IpAddr| {
         let s = StdSocket::bind((ip, 0)).ok()?;
         s.set_nonblocking(true).ok()?;

@@ -8,21 +8,6 @@ void *malloc(size_t);
 void free(void *);
 void *memset(void *, int, size_t);
 
-#if defined(__linux__) && !defined(__ANDROID__)
-// Yeni glibc başlıklarıyla derlenen C kütüphaneleri (aws-lc) bu adları ister, 2.38'den eski
-// dağıtımlarda yokturlar. Buradaki tanımlar programı eskisinde de açtırır.
-long strtol(const char *, char **, int);
-int vsscanf(const char *, const char *, __builtin_va_list);
-long __isoc23_strtol(const char *s, char **end, int base) { return strtol(s, end, base); }
-int __isoc23_sscanf(const char *s, const char *f, ...) {
-  __builtin_va_list a;
-  __builtin_va_start(a, f);
-  int n = vsscanf(s, f, a);
-  __builtin_va_end(a);
-  return n;
-}
-#endif
-
 typedef struct {
   vpx_codec_ctx_t ctx;
   vpx_codec_enc_cfg_t cfg;
