@@ -477,7 +477,7 @@ impl Net {
                         }
                     }
                     ToViewer::Rejected(why) => bail!(Fatal(why)),
-                    ToViewer::Ping | ToViewer::Accepted(_) | ToViewer::Clipboard(_) => {}
+                    ToViewer::Ping | ToViewer::Accepted(_) | ToViewer::Clipboard(_) | ToViewer::Rtc(_) => {}
                 }
             }
         };

@@ -62,6 +62,9 @@ rv_enc *rv_enc_new(unsigned w, unsigned h, unsigned threads, unsigned kbps, unsi
       vpx_codec_control(&e->ctx, VP9E_SET_AQ_MODE, 3) ||
       // Kenar yumuşatma ekran yazılarını bozar, kodlamanın üçte birini, çözmenin yarısını yer.
       vpx_codec_control(&e->ctx, VP9E_SET_DISABLE_LOOPFILTER, 2) ||
+      // Uygulama bunu zaten bilir; tarayıcı videodan okur.
+      vpx_codec_control(&e->ctx, VP9E_SET_COLOR_SPACE, VPX_CS_BT_709) ||
+      vpx_codec_control(&e->ctx, VP9E_SET_COLOR_RANGE, VPX_CR_FULL_RANGE) ||
       vpx_codec_control(&e->ctx, VP9E_SET_TUNE_CONTENT, VP9E_CONTENT_SCREEN) ||
       vpx_codec_control(&e->ctx, VP8E_SET_MAX_INTRA_BITRATE_PCT, 600)) {
     rv_enc_free(e);
@@ -89,8 +92,6 @@ int rv_enc_frame(rv_enc *e, unsigned char *yuv, long long pts, unsigned ms, cons
   img.planes[2] = img.planes[1] + (size_t)cw * ch;
   img.stride[0] = w;
   img.stride[1] = img.stride[2] = cw;
-  img.cs = VPX_CS_BT_709;
-  img.range = VPX_CR_FULL_RANGE;
   if (vpx_codec_encode(&e->ctx, &img, pts, ms, 0, VPX_DL_REALTIME)) return -1;
   vpx_codec_iter_t it = 0;
   const vpx_codec_cx_pkt_t *p;

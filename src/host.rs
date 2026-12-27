@@ -4,14 +4,16 @@ use crate::crypto::{handshake_host, HostHandshake, SecureReader, SecureWriter};
 use crate::files::{self, Incoming, Piece};
 use crate::pace::Pacer;
 use crate::proto::*;
-use crate::{p2p, relay, sound};
+use crate::{p2p, relay, rtc, sound};
 #[cfg(target_os = "android")]
 use crate::android::share as os;
 #[cfg(not(target_os = "android"))]
 use crate::platform::host as os;
 use iroh::Watcher;
 use anyhow::{bail, Context, Result};
+use std::future::Future;
 use std::path::{Path, PathBuf};
+use std::pin::Pin;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
@@ -494,6 +496,26 @@ impl Host {
         Ok(())
     }
 
+    /// Tarayıcıyla doğrudan yol kurar; açılırsa oturumu oradan karşılar.
+    fn browser(
+        self: Arc<Self>,
+        offer: String,
+        ctl: mpsc::UnboundedSender<ToViewer>,
+    ) -> Pin<Box<dyn Future<Output = ()> + Send>> {
+        Box::pin(async move {
+            match rtc::answer(&offer).await {
+                Ok((answer, open)) => {
+                    let _ = ctl.send(ToViewer::Rtc(answer));
+                    if let Ok(s) = open.await {
+                        let (r, w) = tokio::io::split(s);
+                        self.session(r, w, "tarayıcıdan, doğrudan".into()).await;
+                    }
+                }
+                Err(e) => eprintln!("doğrudan yol: {e:#}"),
+            }
+        })
+    }
+
     /// Kullanıcı onayı; başarılıysa oturum yuvası ayrılmış olur.
     async fn approve(
         &self,
@@ -658,6 +680,7 @@ impl Host {
         };
         let reader = async {
             let mut file: Option<Incoming> = None;
+            let mut offered = false;
             loop {
                 let msg = tokio::time::timeout(DEAD_AFTER, r.recv())
                     .await
@@ -726,6 +749,12 @@ impl Host {
                         let _ = ctl_tx.send(ToViewer::Pong(t));
                     }
                     ToHost::Hello { .. } => {}
+                    // Yeni yol eskisinin yerini `resume` ile alır; açılamazsa oturum burada sürer.
+                    ToHost::Rtc(offer) => {
+                        if !std::mem::replace(&mut offered, true) {
+                            tokio::spawn(self.clone().browser(offer, ctl_tx.clone()));
+                        }
+                    }
                     ToHost::Ack(n) => shared.with(|s| {
                         let now = Instant::now();
                         s.pace.get_or_insert_with(|| Pacer::new(now)).ack(n, now)

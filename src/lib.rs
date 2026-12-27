@@ -10,6 +10,7 @@ pub mod pace;
 pub mod p2p;
 pub mod proto;
 pub mod relay;
+pub mod rtc;
 pub mod sound;
 pub mod update;
 pub mod video;

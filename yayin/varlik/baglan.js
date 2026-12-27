@@ -55,6 +55,8 @@ idBox.oninput = () => {
   if (idBox.selectionStart === idBox.value.length) idBox.value = d.replace(/(\d{3})(?=\d)/g, '$1 ');
 };
 
+// Düğme bu betik hazır olana kadar kapalıdır: yoksa tarayıcı formu kendisi göndermeye kalkar.
+form.querySelector('button').disabled = false;
 form.onsubmit = async e => {
   e.preventDefault();
   const id = idBox.value.replace(/\D/g, ''), password = $('parola').value.trim();
@@ -80,9 +82,54 @@ form.onsubmit = async e => {
 };
 
 function open(me) {
+  me.direct = false;
+  sizes();
   const link = me.link = new me.Link(me.node, me.password, device(), me.video, me.resume, (what, ...a) => {
     // Kapatılmış oturumun gecikmiş haberi.
     if (s === me && me.link === link) on[what]?.(me, ...a);
+  });
+}
+
+// ---- Doğrudan yol (WebRTC) ----
+// Oturum aktarıcıdan başlar. Arada doğrudan yol kurulursa oturum oraya taşınır, kurulmazsa olduğu yerde sürer.
+
+const STUN = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
+
+async function direct(me) {
+  // Doğrudan yol hep kopuyorsa aktarıcıda kal.
+  if (me.direct || me.pc || me.fails >= 2 || !globalThis.RTCPeerConnection) return;
+  const pc = me.pc = new RTCPeerConnection({ iceServers: STUN });
+  const drop = () => { if (me.pc === pc && !me.direct) { me.pc = null; pc.close(); } };
+  const ch = pc.createDataChannel('riva');
+  ch.binaryType = 'arraybuffer';
+  ch.onopen = () => { if (s === me && me.pc === pc) shift(me, pc, ch); else pc.close(); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') drop(); };
+  setTimeout(drop, 25000);
+  try {
+    const all = new Promise(ok => { pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && ok(); });
+    await pc.setLocalDescription();
+    await Promise.race([all, new Promise(ok => setTimeout(ok, 1500))]);
+    if (me.pc === pc) send({ Rtc: pc.localDescription.sdp });
+  } catch (e) { console.warn(e); drop(); }
+}
+
+/** Kanal açıldı: aynı oturum buradan sürdürülür. Yenisi kabul edilene kadar eskisi çalışır. */
+async function shift(me, pc, ch) {
+  while (me.putting) await new Promise(ok => setTimeout(ok, 300)); // dosya yarım kalmasın
+  if (s !== me || me.pc !== pc || !me.link || ch.readyState !== 'open') return;
+  const old = me.link;
+  const link = me.Link.direct(ch, me.password, device(), me.video, me.resume, (what, ...a) => {
+    if (s !== me) return;
+    if (me.link === link) { me.quiet = 0; return on[what]?.(me, ...a); }
+    if (me.link !== old) return;
+    if (what === 'end') { me.pc = null; pc.close(); link.free(); me.fails = 2; }
+    if (what !== 'accepted') return;
+    release();
+    Object.assign(me, { link, direct: true, since: Date.now(), quiet: 0 });
+    old.free();
+    me.queue = me.queue.then(() => { me.decoder?.reset(); me.decoder = null; });
+    sizes();
+    on.accepted(me, ...a);
   });
 }
 
@@ -99,6 +146,8 @@ function leave(why = '') {
   old?.decoder?.reset();
   old?.audio?.close();
   old?.link?.free();
+  // Veda mesajı gitsin diye hemen kapatılmaz.
+  if (old?.pc) setTimeout(() => old.pc.close(), 500);
   $('oturum').hidden = true;
   $('konus').hidden = true;
   $('sohbet').ariaExpanded = $('ses').ariaPressed = 'false';
@@ -130,7 +179,7 @@ const on = {
     const m = $('ekranlar'), at = me.monitor ?? 0;
     m.replaceChildren(...monitors.map((t, i) => new Option(t, i, false, i === at)));
     m.hidden = monitors.length < 2;
-    busy('Görüntü bekleniyor…');
+    if (!me.direct) busy('Görüntü bekleniyor…');
     const q = $('kalite').value;
     if (q !== 'Balanced') send({ Quality: q });
     if (at) send({ Monitor: at });
@@ -140,11 +189,13 @@ const on = {
     me.level = JSON.parse(json).version;
     send({ Limit: +$('boyut').value });
     if (me.sound) send({ Sound: true });
+    if (me.level >= 7) direct(me);
   },
+  rtc(me, sdp) { me.pc?.setRemoteDescription({ type: 'answer', sdp }).catch(e => console.warn(e)); },
   resize(me, w, h) {
     // Sıradaki kareler eski boyuttadır: değişim de sıraya girer.
     me.queue = me.queue.then(() => {
-      if (s !== me) return;
+      if (s !== me || (me.w === w && me.h === h)) return;
       Object.assign(me, { w, h });
       Object.assign(canvas, { width: w, height: h });
       fit();
@@ -186,6 +237,9 @@ const on = {
     if (!again || !me.resume.length) return leave(why);
     me.link.free();
     me.link = null;
+    if (me.direct && Date.now() - me.since < 30000) me.fails = (me.fails ?? 0) + 1;
+    me.pc?.close();
+    me.pc = null;
     me.decoder?.reset();
     me.decoder = null;
     me.queue = Promise.resolve();
@@ -201,7 +255,8 @@ async function film(me, data, areas) {
   if (!me.decoder) {
     if (!key) throw Error('ara kareyle başladı');
     const d = me.decoder = new VideoDecoder({ output: f => me.got?.(f), error: e => me.lost?.(e) });
-    d.configure({ codec: 'vp09.00.10.08', optimizeForLatency: true });
+    // 0.9.2 ve öncesi renk aralığını videoda belirtmez.
+    d.configure({ codec: 'vp09.00.10.08', optimizeForLatency: true, colorSpace: { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: true } });
   }
   const frame = await new Promise((ok, bad) => {
     const t = setTimeout(() => bad(Error('çözücü yanıt vermiyor')), 5000);
@@ -209,17 +264,24 @@ async function film(me, data, areas) {
     me.lost = e => { clearTimeout(t); bad(e); };
     me.decoder.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: me.stamp = (me.stamp ?? 0) + 1000, data }));
   });
-  if (s === me) for (let i = 0; i < areas.length; i += 4) {
-    const [x, y, w, h] = areas.subarray(i, i + 4);
-    ctx.drawImage(frame, x, y, w, h, x, y, w, h);
+  if (s === me) {
+    // Her çizim bütün kareyi dönüştürür: bölgeler maske olur, kare bir kez çizilir.
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < areas.length; i += 4) ctx.rect(...areas.subarray(i, i + 4));
+    ctx.clip();
+    ctx.drawImage(frame, 0, 0);
+    ctx.restore();
   }
   frame.close();
 }
 
 setInterval(() => {
   if (!s?.info) return;
-  $('hiz').textContent = `${Math.round(s.latency)} ms · ${s.frames} kare/sn · ${(s.bytes * 8e-6).toFixed(1).replace('.', ',')} Mbit/sn`;
+  $('hiz').textContent = `${Math.round(s.latency)} ms · ${s.frames} kare/sn · ${(s.bytes * 8e-6).toFixed(1).replace('.', ',')} Mbit/sn · ${s.direct ? 'doğrudan' : 'aktarıcı'}`;
   s.frames = s.bytes = 0;
+  // Karşı taraf en geç iki saniyede bir ses verir. Doğrudan yol sustuysa kopmuştur, aktarıcıya dönülür.
+  if (s.direct && s.link && s.quiet++ >= 5) on.end(s, 'Doğrudan yol koptu', true);
 }, 1000);
 
 function note(t) {
@@ -431,13 +493,17 @@ $('telefon').onclick = e => {
   if (b && ready()) tap(b.dataset.k, { alt: 'alt' in b.dataset });
 };
 
-const keep = (el, name, first) => {
-  try { el.value = localStorage.getItem(name) ?? first; } catch { el.value = first; }
-  if (el.selectedIndex < 0) el.value = first;
-  return () => { try { localStorage.setItem(name, el.value); } catch {} };
-};
-// Tarayıcı bağlantısı ortak aktarıcıdan geçer; büyük görüntüye yetmez.
-const saveSize = keep($('boyut'), 'riva.boyut', '720'), saveQuality = keep($('kalite'), 'riva.kalite', 'Fast');
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+/** Kullanıcı seçmediyse yola uygun değerler: ortak aktarıcı büyük görüntüye yetmez. */
+function sizes() {
+  for (const [id, key, slow, fast] of [['boyut', 'riva.boyut', '720', '1080'], ['kalite', 'riva.kalite', 'Fast', 'Balanced']]) {
+    const el = $(id), usual = s?.direct ? fast : slow;
+    el.value = store(key) ?? usual;
+    if (el.selectedIndex < 0) el.value = usual;
+  }
+}
+sizes();
+const saveSize = () => store('riva.boyut', $('boyut').value), saveQuality = () => store('riva.kalite', $('kalite').value);
 $('boyut').onchange = () => { saveSize(); send({ Limit: +$('boyut').value }); back(); };
 $('kalite').onchange = () => { saveQuality(); send({ Quality: $('kalite').value }); back(); };
 $('ekranlar').onchange = () => { s.monitor = +$('ekranlar').value; send({ Monitor: s.monitor }); back(); };
@@ -495,6 +561,10 @@ $('sec').onchange = async () => {
   const me = s, link = s?.link, files = [...$('sec').files];
   $('sec').value = '';
   if (!link || !ready()) return;
+  me.putting = true;
+  try { await upload(me, link, files); } finally { me.putting = false; }
+};
+async function upload(me, link, files) {
   for (const f of files) {
     note(`Gönderiliyor: ${f.name}`);
     try {
@@ -509,4 +579,4 @@ $('sec').onchange = async () => {
       note(`${f.name} gönderilemedi`);
     }
   }
-};
+}

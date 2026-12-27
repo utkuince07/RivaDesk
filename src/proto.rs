@@ -133,6 +133,9 @@ pub enum ToHost {
     // ---- Sürüm 6 ----
     /// Saniyede en çok bu kadar kare; 0: sınırsız. İzleyen pilini korumak isteyebilir.
     Rate(u8),
+    // ---- Sürüm 7 ----
+    /// Tarayıcının doğrudan bağlantı teklifi (WebRTC SDP).
+    Rtc(String),
 }
 
 impl ToHost {
@@ -144,6 +147,7 @@ impl ToHost {
             FileBegin { .. } | FileChunk(_) | FileEnd => 0,
             Got(_) => 5,
             Rate(_) => 6,
+            Rtc(_) => 7,
             _ => 4,
         }
     }
@@ -217,6 +221,8 @@ pub enum ToViewer {
     FileEnd,
     /// İstenen aktarım bitti; hata olduysa nedeni.
     GetDone(Option<String>),
+    /// `ToHost::Rtc` teklifinin yanıtı.
+    Rtc(String),
 }
 
 /// Sürüm 3 ve öncesi, tanımadığı `version` değerini geri çevirir ve tanımadığı mesajda kopar.
@@ -224,7 +230,7 @@ pub enum ToViewer {
 /// özel bir `Ping` ile duyurulur; destekleyen bilgisayar `Features` ile karşılık verir.
 const HELLO: u64 = u64::MAX - 0xffff;
 /// 5: izleyen, karelerin varışını bildirir (`Got`).
-pub const LEVEL: u32 = 6;
+pub const LEVEL: u32 = 7;
 
 pub fn hello() -> ToHost {
     ToHost::Ping(HELLO + LEVEL as u64)

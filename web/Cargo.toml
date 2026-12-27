@@ -21,6 +21,7 @@ sha2 = "0.10"
 spake2 = "0.4"
 tokio = { version = "1", default-features = false, features = ["io-util", "sync", "macros"] }
 wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["MessageEvent", "RtcDataChannel", "RtcDataChannelState"] }
 wasm-bindgen-futures = "0.4"
 getrandom02 = { package = "getrandom", version = "0.2", features = ["js"] }
 

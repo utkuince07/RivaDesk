@@ -5,6 +5,7 @@
 mod crypto;
 #[path = "../../src/proto.rs"]
 mod proto;
+mod channel;
 #[path = "../../src/sound.rs"]
 mod sound;
 
@@ -17,6 +18,7 @@ use n0_future::time::{interval, Duration, Instant};
 use proto::*;
 use std::cell::Cell;
 use std::rc::Rc;
+use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::mpsc;
 use wasm_bindgen::prelude::*;
 
@@ -36,6 +38,22 @@ impl Link {
     /// `resume`: kopan oturumun anahtarı ya da boş.
     #[wasm_bindgen(constructor)]
     pub fn new(node: String, password: String, name: String, video: bool, resume: Vec<u8>, on: Function) -> Link {
+        Link::start(Way::Relay(node), password, name, video, resume, on)
+    }
+
+    /// Süren oturumu tarayıcının açtığı doğrudan kanala taşır; `resume` boş olamaz.
+    pub fn direct(
+        channel: web_sys::RtcDataChannel,
+        password: String,
+        name: String,
+        video: bool,
+        resume: Vec<u8>,
+        on: Function,
+    ) -> Link {
+        Link::start(Way::Direct(channel::open(channel)), password, name, video, resume, on)
+    }
+
+    fn start(way: Way, password: String, name: String, video: bool, resume: Vec<u8>, on: Function) -> Link {
         let (tx, rx) = mpsc::unbounded_channel();
         let (bulk, bulk_rx) = mpsc::channel(2);
         let on = On(Rc::new(on));
@@ -46,7 +64,7 @@ impl Link {
                 name,
                 resume: resume.try_into().ok(),
             };
-            let (why, again) = match run(&node, &password, hello, rx, bulk_rx, &on).await {
+            let (why, again) = match run(way, &password, hello, rx, bulk_rx, &on).await {
                 Ok(()) => ("Bağlantı kapatıldı".to_string(), false),
                 Err(e) => {
                     let last = e.is::<Fatal>() || e.is::<crypto::WrongPassword>();
@@ -72,6 +90,11 @@ impl Link {
         };
         Ok(self.bulk.send(m).await.is_ok())
     }
+}
+
+enum Way {
+    Relay(String),
+    Direct(tokio::io::DuplexStream),
 }
 
 /// Yeniden denemenin anlamsız olduğu hata.
@@ -132,7 +155,7 @@ extern "C" {
 }
 
 async fn run(
-    node: &str,
+    way: Way,
     password: &str,
     hello_msg: ToHost,
     mut rx: mpsc::UnboundedReceiver<ToHost>,
@@ -143,8 +166,15 @@ async fn run(
     async fn gone(rx: &mut mpsc::UnboundedReceiver<ToHost>) {
         while rx.recv().await.is_some() {}
     }
+    let node = match way {
+        Way::Direct(c) => {
+            let (recv, send) = tokio::io::split(c);
+            return session(send, recv, password, hello_msg, &mut rx, bulk, on).await;
+        }
+        Way::Relay(node) => node,
+    };
     let (ep, conn, send, recv) = tokio::select! {
-        r = dial(node) => r?,
+        r = dial(&node) => r?,
         _ = gone(&mut rx) => return Ok(()),
     };
     let r = session(send, recv, password, hello_msg, &mut rx, bulk, on).await;
@@ -154,8 +184,8 @@ async fn run(
 }
 
 async fn session(
-    send: SendStream,
-    recv: RecvStream,
+    send: impl AsyncWrite + Unpin,
+    recv: impl AsyncRead + Unpin,
     password: &str,
     hello_msg: ToHost,
     rx: &mut mpsc::UnboundedReceiver<ToHost>,
@@ -259,6 +289,7 @@ async fn session(
                 ToViewer::FileChunk(d) => on.call("chunk", &[Uint8Array::from(d.as_slice()).into()]),
                 ToViewer::FileEnd => on.call("fileEnd", &[]),
                 ToViewer::GetDone(e) => on.call("getDone", &[e.map_or(JsValue::NULL, Into::into)]),
+                ToViewer::Rtc(sdp) => on.call("rtc", &[sdp.into()]),
                 ToViewer::Rejected(why) => bail!(Fatal(why)),
                 ToViewer::Ping | ToViewer::Accepted(_) | ToViewer::Clipboard(_) => {}
             }
