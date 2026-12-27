@@ -235,6 +235,7 @@ pub fn hello_level(t: u64) -> Option<u32> {
     t.checked_sub(HELLO).map(|v| v as u32)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 pub fn device_name() -> String {
     hostname::get().map(|h| h.to_string_lossy().into_owned()).unwrap_or_default()
 }

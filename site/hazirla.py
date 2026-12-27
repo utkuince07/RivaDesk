@@ -57,7 +57,7 @@ values["YENI"] = "".join(
 )
 values["WIN-SAYI"] = values["WIN-MB"].removesuffix(" MB")
 
-for page in ("index.html", "yardim.html"):
+for page in ("index.html", "yardim.html", "baglan.html"):
     page_html = (ROOT / "site" / page).read_text()
     for part, name in (("@UST@", "ust"), ("@ALT@", "alt")):
         page_html = page_html.replace(part, (ROOT / f"site/parca/{name}.html").read_text())

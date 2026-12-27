@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarayıcıdan bağlan | Riva Desk</title>
+<meta name="claude:search" content="Riva Desk'in program kurmadan tarayıcıdan bağlanma sayfası. Kimlik ve parola formu; bağlanınca uzak ekran bütün sayfayı kaplar, üstte koyu araç çubuğu vardır.">
+<meta name="description" content="Program kurmadan, tarayıcınızdan kimlik ve parolayla uzaktaki bilgisayara ya da telefona bağlanın.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: wss:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<script>{let t='light';try{t=localStorage.getItem('riva.tema')||t}catch{}if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="varlik/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="varlik/simge-256.png">
+<link rel="preload" href="varlik/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="varlik/site.css">
+<link rel="stylesheet" href="varlik/baglan.css">
+<script type="module" src="varlik/site.js"></script>
+<script type="module" src="varlik/baglan.js"></script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header><div class="in">
+  <a class="logo" href="index.html"><img src="varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a>
+  <nav id="menu" aria-label="Ana menü"><i class="hov"></i><i class="ind"></i><a href="index.html#kullanim" style="--k:0;--an:nlift"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg>Kullanım</a><a href="index.html#ozellikler" style="--k:1;--an:nspin"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yildiz"/></svg>Özellikler</a><a href="index.html#guvenlik" style="--k:2;--an:npulse"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kalkan"/></svg>Güvenlik</a><a href="yardim.html" style="--k:3;--an:ntilt"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#soru"/></svg>Yardım</a></nav>
+  <button class="tema" type="button" aria-label="Koyu temaya geç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ay"/></svg><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#gunes"/></svg></button>
+  <a class="btn" href="index.html#indir">İndir</a>
+  <button class="mn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span class="bmi"><i></i><i></i><i></i></span></button>
+</div><i class="shine"></i><i class="prog"></i></header>
+<main id="icerik">
+<div class="ust"><div class="in"><h1>Tarayıcıdan bağlan</h1><p>Program kurmadan, bu sayfadan uzaktaki cihaza bağlanın.</p></div></div>
+<div class="in giris">
+  <form id="form" autocomplete="off">
+    <label>Kimlik<input id="kimlik" name="kimlik" inputmode="numeric" placeholder="123 456 789" maxlength="15" required></label>
+    <label>Parola<input id="parola" name="parola" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <button class="btn" type="submit"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg><span>Bağlan</span></button>
+    <p class="hata" id="hata" role="alert"></p>
+  </form>
+  <div class="bilgi">
+    <h2>Nasıl yapılır?</h2>
+    <ol><li>Bağlanacağınız cihazda Riva Desk'i açın.</li><li>Orada görünen 9 haneli kimliği ve parolayı buraya yazın.</li><li>Karşı taraf onaylayınca ekranı burada açılır.</li></ol>
+    <p>Görüntü ve tuşlar uçtan uca şifrelidir. Parola bu sayfadan çıkmaz ve saklanmaz.</p>
+    <p>Tarayıcı bağlantısı program kadar hızlı değildir. Sık bağlanıyorsanız <a href="index.html#indir">programı kurun</a>.</p>
+  </div>
+</div>
+</main>
+<section id="oturum" hidden aria-label="Uzak ekran">
+  <div class="cubuk" id="cubuk">
+    <b id="ad"></b><span id="hiz"></span>
+    <span class="tus" id="telefon" hidden><button type="button" data-k="Escape">Geri</button><button type="button" data-k="Meta">Ana ekran</button><button type="button" data-k="Tab" data-alt>Son uygulamalar</button></span>
+    <select id="ekranlar" aria-label="Ekran" hidden></select>
+    <select id="boyut" aria-label="Çözünürlük"><option value="0">Özgün</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select>
+    <select id="kalite" aria-label="Görüntü kalitesi"><option value="Fast">Hızlı</option><option value="Balanced">Dengeli</option><option value="Best">En iyi</option></select>
+    <button type="button" id="klavye" aria-label="Klavyeyi aç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#klavye"/></svg></button>
+    <button type="button" id="ses" aria-label="Sesi aç" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ses"/></svg></button>
+    <button type="button" id="sohbet" aria-label="Sohbet" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#sohbet"/></svg></button>
+    <button type="button" id="dosya" aria-label="Dosya gönder"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#dosya"/></svg></button>
+    <button type="button" id="tam" aria-label="Tam ekran"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg></button>
+    <button type="button" id="kapat" class="son">Kapat</button>
+  </div>
+  <div class="sahne" id="sahne"><canvas id="tuval"></canvas>
+    <textarea id="yazi" aria-label="Uzak bilgisayara yazılacaklar" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="bekle" id="bekle"><i></i><b id="durum" role="status"></b><button type="button" class="btn w" id="vazgec">Vazgeç</button></div>
+    <div class="konus" id="konus" hidden><div id="satirlar" role="log"></div><form id="soyle"><input id="mesaj" aria-label="Mesaj" placeholder="Mesaj yazın" maxlength="1000" autocomplete="off"><button type="submit">Gönder</button></form></div>
+    <div class="not" id="not" role="status"></div>
+  </div>
+  <input type="file" id="sec" multiple hidden>
+</section>
+<footer><div class="in">
+  <div><a class="logo" href="index.html"><img src="varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a><p>Bu site çerez kullanmaz ve ziyaretçileri izlemez.</p>
+    <div class="seg" role="radiogroup" aria-label="Tema"><span class="lqd"><i></i><b></b></span><button type="button" role="radio" aria-checked="false" data-t="light"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#gunes"/></svg>Açık</button><button type="button" role="radio" aria-checked="false" data-t="dark"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ay"/></svg>Koyu</button><button type="button" role="radio" aria-checked="false" data-t="system"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg>Sistem</button></div></div>
+  <div><h3>İndir</h3><ul><li><a href="indir/RivaDesk-Windows.zip" download>Windows</a></li><li><a href="indir/RivaDesk.apk" download>Android</a></li><li><a href="indir/RivaDesk-macOS.zip" download>macOS</a></li><li><a href="indir/RivaDesk-Linux.AppImage" download>Linux</a></li></ul></div>
+  <div><h3>Yardım</h3><ul><li><a href="yardim.html#kurulum">Kurulum</a></li><li><a href="yardim.html#baglanti">İlk bağlantı</a></li><li><a href="baglan.html">Tarayıcıdan bağlan</a></li><li><a href="yardim.html#sorun">Sorun giderme</a></li><li><a href="index.html#yenilikler">Yenilikler</a></li></ul></div>
+  <div><h3>Proje</h3><ul><li><a href="https://github.com/utkuince07/rivadesk">Kaynak kodu</a></li><li><a href="https://github.com/utkuince07/rivadesk/tree/main/assets">Açık kaynak lisansları</a></li></ul></div>
+</div></footer>
+<button class="top" type="button" aria-label="Başa dön" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yukari"/></svg></button>
+</body>
+</html>
+

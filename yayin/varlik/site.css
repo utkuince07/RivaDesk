@@ -172,3 +172,4 @@ h2:after{animation:hbar linear both;animation-timeline:view();animation-range:en
 @media (max-width:760px){header nav{left:-16px;right:-16px}.hov,.ind{display:none}header .in{gap:8px}.tema{border:0}}
 @media (max-width:370px){header .logo{font-size:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}.tilt:hover,.btn:hover{transform:none!important}.rip{display:none}}
+.iki{display:flex;flex-wrap:wrap;gap:14px}.btn.k{background:#ffffff24;box-shadow:inset 0 0 0 2px #fff}.btn.k:hover{background:#ffffff3d}

@@ -38,3 +38,5 @@ mod desktop {
 }
 #[cfg(not(target_os = "android"))]
 pub use desktop::*;
+/// `crypto` tarayıcıda da derlenir (web/); orada saat başkadır.
+pub(crate) use tokio::time::timeout;

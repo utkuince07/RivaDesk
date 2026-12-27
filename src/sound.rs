@@ -100,7 +100,7 @@ impl Convert {
     }
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_arch = "wasm32")))]
 pub use device::{capture, play};
 
 /// Linux: PulseAudio (PipeWire'da da vardır) çalışırken yüklenir, yoksa yalnızca ses kapalı kalır.

@@ -109,7 +109,7 @@ where
     R: AsyncRead + Unpin,
     W: AsyncWrite + Unpin,
 {
-    tokio::time::timeout(TIMEOUT, async {
+    crate::timeout(TIMEOUT, async {
         let (mut r, mut w) = exchange(r, w, password, true)
             .await
             .context("Karşı taraf bağlantıyı reddetti (çok fazla hatalı deneme olabilir)")?;
@@ -144,7 +144,7 @@ where
     R: AsyncRead + Unpin,
     W: AsyncWrite + Unpin,
 {
-    tokio::time::timeout(TIMEOUT, async {
+    crate::timeout(TIMEOUT, async {
         let (mut r, mut w) = exchange(r, w, password, false).await?;
         // Yanıtımızı aldıktan sonra onaylamayan (ya da kopan) her bağlantı,
         // parola denemesi sayılır; aksi halde deneme sınırı atlatılabilirdi.
