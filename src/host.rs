@@ -657,6 +657,8 @@ impl Host {
         let (file_tx, mut file_rx) = mpsc::channel::<ToViewer>(2);
         let (get_tx, mut get_rx) = mpsc::unbounded_channel::<(String, u32)>();
         let cancelled = AtomicU32::new(0);
+        let (flow, epoch) = (crate::flow::Flow::default(), Instant::now());
+        let ms = || epoch.elapsed().as_millis() as u64;
         let getter = async {
             while let Some((path, turn)) = get_rx.recv().await {
                 let wrap = |p| match p {
@@ -687,8 +689,12 @@ impl Host {
                     Some(m) = sound_rx.recv() => m,
                     _ = ping.tick() => ToViewer::Ping,
                     m = frame_rx.recv() => m.context("ekran yakalama durdu")?,
-                    Some(m) = file_rx.recv() => m,
+                    _ = flow.wait(), if !flow.open() => continue,
+                    Some(m) = file_rx.recv(), if flow.open() => m,
                 };
+                if let ToViewer::FileChunk(d) = &msg {
+                    flow.sent(d.len(), ms());
+                }
                 tokio::time::timeout(DEAD_AFTER, w.send(&msg))
                     .await
                     .context("bağlantı yanıt vermiyor")??;
@@ -701,7 +707,7 @@ impl Host {
             let mut file: Option<Incoming> = None;
             let mut offered = false;
             let mut overlay: Option<Box<dyn Overlay + Send>> = None;
-            let (mut dark, mut drawable) = (false, true);
+            let (mut dark, mut drawable, mut took) = (false, true, 0);
             loop {
                 let msg = tokio::time::timeout(DEAD_AFTER, r.recv())
                     .await
@@ -716,8 +722,18 @@ impl Host {
                 let deny = |what: &str| {
                     let _ = ctl_tx.send(ToViewer::Notice(format!("Karşı taraf buna izin vermiyor: {what}")));
                 };
+                if let ToHost::FileChunk(d) = &msg {
+                    took += d.len() as u64;
+                    if flow.on() {
+                        let _ = ctl_tx.send(ToViewer::Took(took));
+                    }
+                }
                 match msg {
+                    ToHost::Took(n) => flow.took(n, ms()),
                     ToHost::Ping(t) if hello_level(t).is_some() => {
+                        if hello_level(t) >= Some(8) && !flow.on() {
+                            flow.start();
+                        }
                         let _ = ctl_tx.send(ToViewer::Features(Features { version: LEVEL, mac: os::mac() }));
                         self.update(|s| s.talk = Some(ctl_tx.clone()));
                     }

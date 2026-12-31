@@ -5,6 +5,8 @@
 mod crypto;
 #[path = "../../src/dil.rs"]
 mod dil;
+#[path = "../../src/flow.rs"]
+mod flow;
 #[path = "../../src/proto.rs"]
 mod proto;
 mod channel;
@@ -224,7 +226,9 @@ async fn session(
 
     let level = Rc::new(Cell::new(0u32));
     let epoch = Instant::now();
-    let (got_tx, mut got_rx) = mpsc::unbounded_channel::<u64>();
+    let (got_tx, mut got_rx) = mpsc::unbounded_channel::<ToHost>();
+    let flow = flow::Flow::default();
+    let ms = || epoch.elapsed().as_millis() as u64;
     let writer = async {
         let mut ping = interval(Duration::from_secs(2));
         loop {
@@ -235,9 +239,13 @@ async fn session(
                     None => return Ok(()),
                 },
                 _ = ping.tick() => ToHost::Ping(epoch.elapsed().as_micros() as u64),
-                Some(n) = got_rx.recv() => ToHost::Got(n),
-                Some(m) = bulk.recv() => m,
+                Some(m) = got_rx.recv() => m,
+                _ = flow.wait(), if !flow.open() => continue,
+                Some(m) = bulk.recv(), if flow.open() => m,
             };
+            if let ToHost::FileChunk(d) = &msg {
+                flow.sent(d.len(), ms());
+            }
             // Eski sürüm tanımadığı mesajda bağlantıyı koparır.
             if msg.level() > level.get() {
                 continue;
@@ -246,7 +254,7 @@ async fn session(
         }
     };
     let reader = async {
-        let mut size = (0u32, 0u32);
+        let (mut size, mut took) = ((0u32, 0u32), 0);
         let fits = |x: u32, w: u32, max: u32| w > 0 && x.checked_add(w).is_some_and(|e| e <= max);
         let (mut rects, mut videos) = (Array::new(), Array::new());
         loop {
@@ -275,7 +283,7 @@ async fn session(
                 }
                 ToViewer::FrameEnd(n) => {
                     if level.get() >= 5 {
-                        let _ = got_tx.send(n);
+                        let _ = got_tx.send(ToHost::Got(n));
                     }
                     let (r, v) = (std::mem::take(&mut rects), std::mem::take(&mut videos));
                     on.call("frame", &[(n as f64).into(), r.into(), v.into()]);
@@ -289,13 +297,23 @@ async fn session(
                 ToViewer::Notice(t) => on.call("notice", &[t.into()]),
                 ToViewer::Features(f) => {
                     level.set(f.version);
+                    if f.version >= 8 && !flow.on() {
+                        flow.start();
+                    }
                     on.json("features", &f);
                 }
                 ToViewer::Chat(t) => on.call("chat", &[t.chars().take(MAX_CHAT).collect::<String>().into()]),
                 ToViewer::Listing(l) => on.json("listing", &l),
                 ToViewer::Sound(d) => on.call("sound", &[Int16Array::from(sound::decode(&d)?.as_slice()).into()]),
                 ToViewer::FileBegin { name, size } => on.call("file", &[name.into(), (size as f64).into()]),
-                ToViewer::FileChunk(d) => on.call("chunk", &[Uint8Array::from(d.as_slice()).into()]),
+                ToViewer::Took(n) => flow.took(n, ms()),
+                ToViewer::FileChunk(d) => {
+                    on.call("chunk", &[Uint8Array::from(d.as_slice()).into()]);
+                    took += d.len() as u64;
+                    if flow.on() {
+                        let _ = got_tx.send(ToHost::Took(took));
+                    }
+                }
                 ToViewer::FileEnd => on.call("fileEnd", &[]),
                 ToViewer::GetDone(e) => on.call("getDone", &[e.map_or(JsValue::NULL, Into::into)]),
                 ToViewer::Blank(b) => on.call("blank", &[b.into()]),

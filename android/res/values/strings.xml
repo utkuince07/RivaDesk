@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="control_name">Riva Desk uzaktan dokunma</string>
-    <string name="control_summary">Kabul ettiğiniz kişinin bu telefonu kontrol etmesini sağlar</string>
-    <string name="control_about">Paylaşımı başlattığınızda ve bağlantıyı kabul ettiğinizde, karşıdaki bilgisayarın fare ve klavyesi bu telefonda dokunma ve yazı olarak uygulanır.\n\nBağlı kimse yokken hiçbir şey yapmaz. İstediğiniz an kapatabilirsiniz; kapalıyken ekranınız yalnızca izlenebilir.</string>
+    <string name="control_name">Riva Desk remote touch</string>
+    <string name="control_summary">Lets the person you accept control this phone</string>
+    <string name="control_about">When you start sharing and accept a connection, the other computer\'s mouse and keyboard are applied to this phone as touches and text.\n\nIt does nothing while nobody is connected. You can turn it off at any time; while it is off, your screen can only be watched.</string>
 </resources>

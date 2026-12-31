@@ -283,9 +283,18 @@ mod linux {
         for &crtc in conn.wait_for_reply(c)?.crtcs() {
             let c = conn.send_request(&randr::GetCrtcGamma { crtc });
             let g = conn.wait_for_reply(c)?;
-            if !g.red().is_empty() {
-                old.push((crtc, g.red().to_vec(), g.green().to_vec(), g.blue().to_vec()));
+            let n = g.red().len();
+            if n == 0 {
+                continue;
             }
+            let mut all = [g.red().to_vec(), g.green().to_vec(), g.blue().to_vec()];
+            // Zaten kapkaraysa öyle geri bırakılmaz.
+            if all.iter().flatten().all(|v| *v == 0) {
+                let line: Vec<u16> = (0..n).map(|i| (i * 65535 / (n - 1).max(1)) as u16).collect();
+                all = [line.clone(), line.clone(), line];
+            }
+            let [r, g, b] = all;
+            old.push((crtc, r, g, b));
         }
         ensure!(!old.is_empty(), "renk eğrisi yok");
         let set = |dark: bool| -> Result<()> {

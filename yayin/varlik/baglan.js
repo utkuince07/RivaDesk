@@ -39,7 +39,7 @@ const tap = (key, mods = {}) => input({ Tap: { key, mods: { ...NONE, ...mods } }
 const device = () => {
   const u = navigator.userAgent;
   const b = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Tarayıcı';
-  return `Tarayıcı (${b})`;
+  return `${en ? 'Browser' : 'Tarayıcı'} (${b})`;
 };
 
 async function videoWorks() {
@@ -244,7 +244,10 @@ const on = {
     navigator.clipboard?.writeText(t).catch(() => {}); // sayfa odakta değilse izin verilmez
   },
   latency(me, ms) { me.latency = ms; },
-  notice: (me, x) => note(t(x)),
+  notice(me, x) {
+    note(t(x));
+    if (x.startsWith('Dosya kaydedildi') && !$('dosyalar').hidden) go(me.folder?.path ?? '');
+  },
   blank(me, on) {
     $('karart').ariaPressed = on;
     $('karart').ariaLabel = $('karart').title = t(on ? 'Karşı ekranı geri aç' : 'Karşı ekranı karart');
@@ -807,7 +810,6 @@ async function give(all) {
   if (me.putting || me.get) return note(t('Önce süren aktarım bitsin'));
   me.putting = true;
   try { await upload(me, link, all, $('dosyalar').hidden ? '' : me.folder?.path ?? ''); } finally { me.putting = false; if (s === me) progress(); }
-  if (s === me && !$('dosyalar').hidden) go(me.folder?.path ?? '');
 }
 async function upload(me, link, all, dir) {
   for (const f of all) {
@@ -818,7 +820,9 @@ async function upload(me, link, all, dir) {
       if (!await link.put(JSON.stringify(head), new Uint8Array())) return;
       for (let i = 0; i < f.size; i += 131072) {
         const part = new Uint8Array(await f.slice(i, i + 131072).arrayBuffer());
-        if (s !== me || me.link !== link || !await link.put(undefined, part)) return;
+        for (let k = 0; k < part.length; k += 16384) {
+          if (s !== me || me.link !== link || !await link.put(undefined, part.subarray(k, k + 16384))) return;
+        }
         progress(`${text} · ${en ? '' : '%'}${Math.floor(i * 100 / f.size)}${en ? '%' : ''}`);
       }
       await link.put('"FileEnd"', new Uint8Array());

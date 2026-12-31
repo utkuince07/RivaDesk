@@ -244,7 +244,7 @@ impl App {
                         let (r, _) = ui.allocate_exact_size(Vec2::splat(26.0), Sense::hover());
                         ui.painter().circle_filled(r.center(), 13.0, p.accent_soft);
                         ui.painter().text(r.center(), Align2::CENTER_CENTER, n, semi(13.0), p.accent_text);
-                        ui.label(RichText::new(name).font(semi(14.0)).color(p.text));
+                        ui.label(RichText::new(tr(name)).font(semi(14.0)).color(p.text));
                     });
                     muted(ui, text);
                 });

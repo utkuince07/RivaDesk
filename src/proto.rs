@@ -11,7 +11,7 @@ pub const MAX_FRAME: usize = 8 * 1024 * 1024;
 /// Aktarıcı kontrol mesajlarının en büyük boyu.
 pub const MAX_RELAY_FRAME: usize = 1024;
 pub const MAX_CLIPBOARD: usize = 1024 * 1024;
-pub const FILE_CHUNK: usize = 128 * 1024;
+pub const FILE_CHUNK: usize = 16 * 1024;
 pub const MAX_CHAT: usize = 4000;
 pub const MAX_DIM: u32 = 16384;
 pub const PING_EVERY: Duration = Duration::from_secs(5);
@@ -142,6 +142,8 @@ pub enum ToHost {
     Draw { begin: bool, points: Vec<(u16, u16)> },
     /// Karşı tarafın monitörünü karart; bağlanan görmeyi sürdürür. Yanıtı `ToViewer::Blank`.
     Blank(bool),
+    /// Oturumun başından beri alınan `FileChunk` baytları.
+    Took(u64),
 }
 
 /// Bir `Draw` mesajındaki en çok nokta.
@@ -157,7 +159,7 @@ impl ToHost {
             Got(_) => 5,
             Rate(_) => 6,
             Rtc(_) => 7,
-            Draw { .. } | Blank(_) => 8,
+            Draw { .. } | Blank(_) | Took(_) => 8,
             _ => 4,
         }
     }
@@ -235,6 +237,8 @@ pub enum ToViewer {
     Rtc(String),
     /// Karşı tarafın monitörü şu an karartılmış mı.
     Blank(bool),
+    /// Oturumun başından beri alınan `FileChunk` baytları; yalnızca sürüm 8 ve sonrasına.
+    Took(u64),
 }
 
 /// Sürüm 3 ve öncesi, tanımadığı `version` değerini geri çevirir ve tanımadığı mesajda kopar.

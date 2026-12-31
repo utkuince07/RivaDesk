@@ -346,6 +346,10 @@ async fn wait_msg<T>(r: &mut RawIn, w: &mut RawOut, what: &str, mut f: impl FnMu
             if let ToViewer::FrameEnd(n) = m {
                 w.send(&ToHost::Ack(n)).await.unwrap();
             }
+            if let ToViewer::FileChunk(_) = m {
+                // Hepsini aldı sayılır.
+                w.send(&ToHost::Took(u64::MAX)).await.unwrap();
+            }
             if let Some(x) = f(m) {
                 return x;
             }
@@ -469,6 +473,65 @@ async fn new_features_work_and_respect_permissions() {
     }
     assert_eq!(*powers.lock().unwrap(), [Power::Lock]);
     assert!(!dir.join("proje/d.txt").exists());
+}
+
+/// Çizilen noktaları ve karartma isteklerini yazar.
+struct FakeOverlay(Arc<Mutex<Vec<String>>>);
+impl rivadesk::host::Overlay for FakeOverlay {
+    fn draw(&mut self, begin: bool, points: Vec<(i32, i32)>) -> anyhow::Result<()> {
+        self.0.lock().unwrap().push(format!("{begin} {points:?}"));
+        Ok(())
+    }
+    fn blank(&mut self, on: bool) -> anyhow::Result<()> {
+        self.0.lock().unwrap().push(format!("karart {on}"));
+        Ok(())
+    }
+}
+impl Drop for FakeOverlay {
+    fn drop(&mut self) {
+        self.0.lock().unwrap().push("kapandı".into());
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn drawing_and_blanking_respect_the_permission_and_leave_no_trace() {
+    let (h, _i) = host(true, String::new());
+    let mut h = Arc::into_inner(h).unwrap();
+    let seen = Arc::new(Mutex::new(vec![]));
+    let s = seen.clone();
+    h.overlay = Box::new(move |_| Ok(Box::new(FakeOverlay(s.clone()))));
+    let h = Arc::new(h);
+    let (mut r, mut w) = raw(&direct(&h).await, true).await;
+    wait_msg(&mut r, &mut w, "kare", |m| matches!(m, ToViewer::FrameEnd(_)).then_some(())).await;
+
+    // Ekran 300×200.
+    w.send(&ToHost::Draw { begin: true, points: vec![(0, 0), (32768, 65535)] }).await.unwrap();
+    until("çizim", || seen.lock().unwrap().contains(&"true [(0, 0), (150, 199)]".to_string()).then_some(())).await;
+
+    // İzin baştan kapalıdır.
+    let blank = |m| match m {
+        ToViewer::Blank(b) => Some(b),
+        _ => None,
+    };
+    w.send(&ToHost::Blank(true)).await.unwrap();
+    assert!(!wait_msg(&mut r, &mut w, "ret", blank).await);
+    assert!(!seen.lock().unwrap().contains(&"karart true".to_string()));
+
+    h.update(|s| s.perms.blank = true);
+    w.send(&ToHost::Blank(true)).await.unwrap();
+    assert!(wait_msg(&mut r, &mut w, "karartma", blank).await);
+    // İzin geri alınınca ekran kendiliğinden açılır.
+    h.update(|s| s.perms.blank = false);
+    w.send(&ToHost::Ping(1)).await.unwrap();
+    assert!(!wait_msg(&mut r, &mut w, "geri açma", blank).await);
+    assert_eq!(seen.lock().unwrap().last().unwrap(), "kapandı");
+
+    // Bağlantı kopunca da.
+    h.update(|s| s.perms.blank = true);
+    w.send(&ToHost::Blank(true)).await.unwrap();
+    assert!(wait_msg(&mut r, &mut w, "yeniden karartma", blank).await);
+    drop((r, w));
+    until("temizlik", || (seen.lock().unwrap().iter().filter(|s| *s == "kapandı").count() == 2).then_some(())).await;
 }
 
 #[tokio::test(flavor = "multi_thread")]

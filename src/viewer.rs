@@ -302,7 +302,9 @@ impl Net {
 
         let epoch = Instant::now();
         let (draw_tx, mut draw_rx) = mpsc::channel::<Draw>(64);
-        let (got_tx, mut got_rx) = mpsc::unbounded_channel::<u64>();
+        let (got_tx, mut got_rx) = mpsc::unbounded_channel::<ToHost>();
+        let flow = crate::flow::Flow::default();
+        let ms = || epoch.elapsed().as_millis() as u64;
         let writer = async {
             let mut ping = tokio::time::interval(Duration::from_secs(2));
             loop {
@@ -313,10 +315,14 @@ impl Net {
                         None => return Ok(()),
                     },
                     _ = ping.tick() => ToHost::Ping(epoch.elapsed().as_micros() as u64),
-                    Some(n) = got_rx.recv() => ToHost::Got(n),
+                    Some(m) = got_rx.recv() => m,
                     Some(t) = clip_rx.recv() => ToHost::Clipboard(t),
-                    Some(m) = chunk_rx.recv() => m,
+                    _ = flow.wait(), if !flow.open() => continue,
+                    Some(m) = chunk_rx.recv(), if flow.open() => m,
                 };
+                if let ToHost::FileChunk(d) = &msg {
+                    flow.sent(d.len(), ms());
+                }
                 // Eski sürüm tanımadığı mesajda bağlantıyı koparır.
                 if msg.level() > self.state.lock().unwrap().features.as_ref().map_or(0, |f| f.version) {
                     continue;
@@ -379,6 +385,7 @@ impl Net {
             let mut size = (0u32, 0u32);
             let (mut pending, mut videos) = (vec![], vec![]);
             let mut incoming: Option<Incoming> = None;
+            let mut took = 0;
             loop {
                 let msg = tokio::time::timeout(DEAD_AFTER, r.recv())
                     .await
@@ -411,7 +418,7 @@ impl Net {
                     ToViewer::FrameEnd(n) => {
                         // Çizimden önce: hattın hızı bununla ölçülür.
                         if self.state.lock().unwrap().features.as_ref().is_some_and(|f| f.version >= 5) {
-                            let _ = got_tx.send(n);
+                            let _ = got_tx.send(ToHost::Got(n));
                         }
                         let (batch, frames) = (std::mem::take(&mut pending), std::mem::take(&mut videos));
                         let _ = draw_tx.send(Draw::Frame { n, batch, frames }).await;
@@ -428,7 +435,13 @@ impl Net {
                     }
                     ToViewer::Notice(t) => self.notice(t),
                     ToViewer::Blank(on) => self.with(|s| s.blank = on),
-                    ToViewer::Features(f) => self.with(|s| s.features = Some(f)),
+                    ToViewer::Features(f) => {
+                        if f.version >= 8 && !flow.on() {
+                            flow.start();
+                        }
+                        self.with(|s| s.features = Some(f))
+                    }
+                    ToViewer::Took(n) => flow.took(n, ms()),
                     ToViewer::Chat(t) => {
                         self.with(|s| s.chat.push((false, t.chars().take(MAX_CHAT).collect())))
                     }
@@ -459,6 +472,10 @@ impl Net {
                         self.with(|s| s.download = Some((name, 0, size)));
                     }
                     ToViewer::FileChunk(d) => {
+                        took += d.len() as u64;
+                        if flow.on() {
+                            let _ = got_tx.send(ToHost::Took(took));
+                        }
                         if let Some(Err(e)) = incoming.as_mut().map(|f| f.chunk(&d)) {
                             incoming = None;
                             self.notice(format!("Dosya kaydedilemedi: {e:#}"));
