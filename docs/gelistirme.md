@@ -48,6 +48,10 @@ Dağıtım paketleri Linux'ta üretilir. Her betiğin başında gerekenler yazar
 | `src/desktop/setup.rs` | Windows'a kurma, onarma ve kaldırma (`install`, `uninstall` alt komutları) |
 | `src/pace.rs` | Bit hızını ve kare akışını hatta uydurma |
 | `src/update.rs` | Güncelleme denetimi, indirme, doğrulama ve yerine koyma |
+| `src/flow.rs` | Dosya parçalarını hattın hızında gönderme |
+| `src/dil.rs`, `assets/en.txt` | İngilizce. Metinler kodda ve hatta Türkçedir, gösterilirken çevrilir; `{}` yerine gelen de çevrilir, `{!}` olduğu gibi kalır. Eksik çevirileri `python3 paket/dil.py` listeler |
+| `src/report.rs`, `src/desktop/gui/report.rs` | "Sorun bildir": bilgileri toplama, kimlik ve adresleri gizleme, çökme kaydı |
+| `src/desktop/overlay.rs` | Ekranın üstüne çizim ve monitörü karartma (Android'de çizim: `Pen.java`) |
 | `src/files.rs`, `src/sound.rs` | Dosya aktarımı ve klasör listesi; ses yakalama, kodlama, çalma |
 | `src/desktop/record.rs` | Oturumu WebM olarak kaydetme |
 | `src/video/` | VP9 kodlama ve çözme (libvpx) |
@@ -61,5 +65,5 @@ Dağıtım paketleri Linux'ta üretilir. Her betiğin başında gerekenler yazar
 
 Kaynak `site/` klasöründedir. Yeni sürümün notları önce `site/surumler.json` başına eklenir;
 kurulu uygulamalar güncellemeyi yayımlanan `surum.json` dosyasından öğrenir. `python3 site/hazirla.py`, `dagitim/` içindeki dosyalardan sürümü,
-boyutları ve SHA-256 özetlerini yazıp yayına hazır siteyi `yayin/` içine koyar. Vercel `vercel.json`
+boyutları ve SHA-256 özetlerini yazıp yayına hazır siteyi `yayin/` içine koyar. İngilizce sayfalar (`yayin/en/`) aynı kaynaktan `site/en.txt` sözlüğüyle üretilir (`site/ingilizce.py`); çevirisi eksik metin varsa betik durur. Vercel `vercel.json`
 sayesinde bu klasörü olduğu gibi yayımlar; `main` dalına her gönderimde site yenilenir.

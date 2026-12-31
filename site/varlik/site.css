@@ -94,6 +94,7 @@ footer{background:var(--night);color:#bcc5d9}footer .in{display:grid;grid-templa
 @media (max-width:560px){.fe,.get{grid-template-columns:minmax(0,1fr)}.fe{gap:32px}footer .in{grid-template-columns:1fr 1fr}}
 
 /* tema seçimi, başa dön */
+.dil{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:6px;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s var(--ease)}.dil:hover{background:var(--grey)}.dil:active{transform:scale(.94)}
 .tema{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--line);border-radius:6px;background:none;transition:background .2s,transform .2s var(--ease)}.tema:hover{background:var(--grey)}.tema:active{transform:scale(.94)}
 .tema .ic{grid-area:1/1;width:20px;transition:transform .5s var(--yay),opacity .2s}html:not([data-theme=dark]) .tema .ic+.ic,[data-theme=dark] .tema .ic:first-child{opacity:0;transform:rotate(-90deg) scale(.4)}
 .seg{position:relative;display:inline-flex;margin-top:22px;padding:4px;border:1px solid #2f3a57;border-radius:8px}.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:0;background:none;font-size:15px;color:#bcc5d9;transition:color .25s}.seg button:hover,.seg [aria-checked=true]{color:#fff}.seg .ic{width:17px;height:17px}
@@ -169,7 +170,7 @@ h1 .w>span{animation:wrise .9s var(--sus) both;animation-delay:calc(var(--i)*55m
 h2:after{animation:hbar linear both;animation-timeline:view();animation-range:entry 30% entry 90%}
 :is(.nums,.fe,.get)>:nth-child(2){animation-range:entry 6% entry 62%!important}:is(.nums,.fe,.get)>:nth-child(3){animation-range:entry 12% entry 70%!important}:is(.nums,.get)>:nth-child(4){animation-range:entry 18% entry 78%!important}}}
 [data-theme=dark] .row:nth-child(3) .pic{background:#2c3b66}
-@media (max-width:760px){header nav{left:-16px;right:-16px}.hov,.ind{display:none}header .in{gap:8px}.tema{border:0}}
+@media (max-width:760px){header nav{left:-16px;right:-16px}.hov,.ind{display:none}header .in{gap:8px}.tema,.dil{border:0}.dil{width:36px}}
 @media (max-width:370px){header .logo{font-size:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}.tilt:hover,.btn:hover{transform:none!important}.rip{display:none}}
 .iki{display:flex;flex-wrap:wrap;gap:14px}.btn.k{background:#ffffff24;box-shadow:inset 0 0 0 2px #fff}.btn.k:hover{background:#ffffff3d}

@@ -89,6 +89,9 @@ for page in ("index.html", "yardim.html", "baglan.html"):
     text = dil.page(page_html)
     # Bir alt klasörde durur; varlıklar ve indirmeler ortaktır.
     text = re.sub(r'((?:href|src)=")(varlik/|@(?:WIN|MAC|APK|LIN)@")', r"\1../\2", text)
+    # İngilizce ekran görüntüsü olanlar.
+    for f in (ROOT / "site/varlik").glob("*-en.webp"):
+        text = text.replace(f"varlik/{f.name.replace('-en', '')}", f"varlik/{f.name}")
     text = text.replace(link, link.replace(SITE, SITE + "en/")).replace(f'og:url" content="{SITE}', f'og:url" content="{SITE}en/')
     yaz(text, english | {"ANA": ana, "DIL-YOL": f"../{page}", "DIL-KOD": "tr", "DIL-AD": "Türkçe", "DIL-KISA": "TR"}, OUT / "en" / page)
 dil.check()

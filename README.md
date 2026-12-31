@@ -14,7 +14,8 @@
   <a href="https://rivadesk.vercel.app/baglan.html">Tarayıcıdan bağlan</a> ·
   <a href="https://rivadesk.vercel.app/yardim.html">Yardım</a> ·
   <a href="#kurulum">Kurulum</a> ·
-  <a href="docs/gelistirme.md">Geliştirme</a>
+  <a href="docs/gelistirme.md">Geliştirme</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
 # Riva Desk
@@ -47,9 +48,13 @@ Kendi bilgisayarınıza sabit parola koyarsanız, başında kimse yokken de bağ
 |---|---|
 | **Çözünürlük** | 480p, 720p, 1080p, 1440p ya da özgün |
 | **Akıcı görüntü** | Saniyede 60 kareye kadar VP9 video; hız hattınıza göre ayarlanır, ekran durunca görüntü keskinleşir |
-| **Tarayıcıdan bağlanma** | Program kurmadan izleme ve kontrol, pano, ses, sohbet, dosya gönderme ([ayrıntılar](#program-kurmadan-tarayıcıdan)) |
+| **Tarayıcıdan bağlanma** | Program kurmadan izleme ve kontrol, pano, ses, sohbet, çizim, dosya alma ve gönderme ([ayrıntılar](#program-kurmadan-tarayıcıdan)) |
 | **Az pil** | Duran ekran yeniden kopyalanmaz ve gönderilmez; istenirse kare hızı 30 ile sınırlanır, Android'de pil tasarrufu açıkken bu kendiliğinden olur |
 | **Dosyalar** | Karşı bilgisayarın klasörlerinde gezinme, iki yönlü dosya ve klasör aktarımı |
+| **Çizim** | Karşı ekranın üstüne kalemle çizerek gösterme; çizgiler birkaç saniyede silinir |
+| **Yazdırma** | Karşı bilgisayardaki belgeyi tek düğmeyle kendi yazıcınıza gönderme |
+| **Ekran karartma** | Siz çalışırken karşı monitör kararır; baştan kapalıdır, yalnızca karşı bilgisayarın Ayarlar'ından açılır |
+| **Dil** | Türkçe ve İngilizce |
 | **Ses** | Windows ve Linux bilgisayarda çalan sesi duyma |
 | **Sohbet ve kayıt** | Oturum içinde yazışma; bilgisayarda oturumu WebM videoya kaydetme |
 | **Uzaktan güç** | Kilitleme, yeniden başlatma, kapatma ve aynı ağdaki bilgisayarı uyandırma |
@@ -63,7 +68,7 @@ Kendi bilgisayarınıza sabit parola koyarsanız, başında kimse yokken de bağ
 
 [rivadesk.vercel.app/baglan.html](https://rivadesk.vercel.app/baglan.html) sayfasını açıp kimliği ve
 parolayı yazın; Riva Desk yalnızca bağlanılacak cihazda kurulu olur. Güncel Chrome ya da Edge önerilir,
-Firefox'ta da denendi. Safari'nin kendisi denenmedi, yalnızca Linux'taki motoru (WebKit).
+Firefox'ta da denendi. Klasörler tek bir zip olarak iner; tarayıcıya en çok 2 GB indirilebilir. Safari'nin kendisi denenmedi, yalnızca Linux'taki motoru (WebKit).
 
 Oturum aktarıcıdan başlar, birkaç saniyede iki cihaz arasında doğrudan yola (WebRTC) geçer. İki ev ağının
 benzetildiği denemede hareketli görüntü doğrudan yolda yaklaşık 55, aktarıcıda yaklaşık 2 kare/sn çıktı.
@@ -161,11 +166,19 @@ Bağlantılar uçtan uca şifrelidir: SPAKE2 ile el sıkışma, ChaCha20-Poly130
   uzaktan yönetici işi yaptırmayacaksanız kurmayın.
 - Telefonda dokunma, kullanıcının açtığı bir erişilebilirlik hizmetiyle uygulanır. Hizmet, kabul
   edilmiş bir oturum yokken hiçbir şey yapmaz. Telefonda onaysız bağlanma seçeneği yoktur.
+- Ekran karartma izni bağlantı penceresinde sorulmaz, yalnızca Ayarlar > Güvenlik'ten açılır; dolandırıcılar
+  yaptıklarını gizlemek için bunu ister. Windows'ta karartılmış bilgisayarın başındaki kişi Esc'ye üç kez
+  basınca bağlantı kesilir ve bilgisayar kilitlenir. Bağlantı biterse ya da program çökerse ekran geri açılır.
+- "Sorun bildir" hiçbir şeyi kendiliğinden göndermez; metni siz görüp gönderirsiniz.
 - Sabit parola, ayar dosyasında düz metin durur (Unix'te yalnızca sahibi okuyabilir).
 
 ## Sınırlar
 
-- Uzaktan yazdırma, ekran karartma ve ekran üzerine çizim yok. macOS kendi sesini paylaşamaz.
+- Karşıdaki bir programın "Yazdır" penceresinde sizin yazıcınız görünmez; belge Dosyalar penceresinden yazdırılır.
+- macOS kendi sesini paylaşamaz. Mac'in ve Wayland oturumunun ekranına çizilemez; Wayland'da ve telefonda ekran
+  karartılamaz. Windows'ta karartma Windows 10 2004 ister. Windows ve macOS'ta karartma gerçek bir monitörle
+  henüz denenmedi.
+- Çizim ve karartma iki tarafta da 0.11 ister. Ortak aktarıcıda dosya aktarımı yavaştır (saniyede yaklaşık 40 KB).
 - Yeni özellikler iki tarafta da 0.7 ister; 0.6 ile bağlantı onlarsız çalışmaya devam eder.
 - Video işlemcide kodlanır. 4 çekirdek 2,1 GHz'de 1080p 60 kareye ulaşır, 1440p
   40-50 karede kalır; 4K ekranda ve eski işlemcilerde kare hızı daha düşük olur.
