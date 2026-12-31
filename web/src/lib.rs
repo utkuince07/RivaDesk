@@ -3,6 +3,8 @@
 #![allow(dead_code)]
 #[path = "../../src/crypto.rs"]
 mod crypto;
+#[path = "../../src/dil.rs"]
+mod dil;
 #[path = "../../src/proto.rs"]
 mod proto;
 mod channel;
@@ -23,6 +25,13 @@ use tokio::sync::mpsc;
 use wasm_bindgen::prelude::*;
 
 const ALPN: &[u8] = b"rivadesk/1";
+
+/// Metnin İngilizcesi; sözlük uygulamanınkidir.
+#[wasm_bindgen]
+pub fn english(s: &str) -> String {
+    dil::set_english(true);
+    dil::t(s).into_owned()
+}
 
 /// Açık oturum. Olaylar `on(ad, ...)` ile bildirilir; sonuncusu hep `end`dir.
 #[wasm_bindgen]
@@ -289,6 +298,7 @@ async fn session(
                 ToViewer::FileChunk(d) => on.call("chunk", &[Uint8Array::from(d.as_slice()).into()]),
                 ToViewer::FileEnd => on.call("fileEnd", &[]),
                 ToViewer::GetDone(e) => on.call("getDone", &[e.map_or(JsValue::NULL, Into::into)]),
+                ToViewer::Blank(b) => on.call("blank", &[b.into()]),
                 ToViewer::Rtc(sdp) => on.call("rtc", &[sdp.into()]),
                 ToViewer::Rejected(why) => bail!(Fatal(why)),
                 ToViewer::Ping | ToViewer::Accepted(_) | ToViewer::Clipboard(_) => {}

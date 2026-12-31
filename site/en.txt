@@ -1,0 +1,952 @@
+# Sitenin İngilizcesi: Türkçe parça, altında karşılığı (site/ingilizce.py).
+
+Windows, macOS ve Linux bilgisayarları ve Android telefonları başka bir cihazdan görün ve yönetin. Süre sınırı ve üyelik yok.
+See and control Windows, macOS and Linux computers and Android phones from another device. No time limit, no account.
+
+Riva Desk uzak masaüstü
+Riva Desk remote desktop
+
+Bilgisayarınıza ya da Android telefonunuza başka bir cihazdan, isterseniz program kurmadan tarayıcıdan bağlanın. Süre sınırı ve üyelik yok.
+Connect to your computer or Android phone from another device, or from a browser without installing anything. No time limit, no account.
+
+Riva Desk: dizüstü bilgisayarda ve telefonda uzak masaüstü
+Riva Desk: remote desktop on a laptop and a phone
+
+Ana menü
+Main menu
+
+Koyu temaya geç
+Switch to dark theme
+
+Menü
+Menu
+
+Riva Desk penceresinde uzak bilgisayarın masaüstü ve açık bir gider tablosu
+A remote computer's desktop in the Riva Desk window, with an expense sheet open
+
+Aynı bilgisayarın ekranı Android telefonda
+The same computer's screen on an Android phone
+
+Bağlantı isteği penceresi: izin düğmeleri, Reddet ve Kabul et
+Connection request window: permission switches, Decline and Accept
+
+Riva Desk ana ekranı: bağlanma alanı, kimlik ve parola, izinler, kayıtlı cihazlar
+Riva Desk home screen: connect form, ID and password, permissions, saved devices
+
+Telefonda uzak bilgisayar, özel tuşlar ve ekran klavyesi
+A remote computer on a phone, with special keys and the on-screen keyboard
+
+Bilgisayardaki Riva Desk penceresinde Android telefonun ekranı
+An Android phone's screen in the Riva Desk window on a computer
+
+Tarayıcı penceresinde uzak bilgisayarın masaüstü ve açık bir gider tablosu
+A remote computer's desktop in a browser window, with an expense sheet open
+
+Şifreli veri iki cihaz arasında gidip gelir
+Encrypted data travels between two devices
+
+Tema
+Theme
+
+Başa dön
+Back to top
+
+İçeriğe geç
+Skip to content
+
+Riva Desk
+Riva Desk
+
+Kullanım
+How it's used
+
+Özellikler
+Features
+
+Güvenlik
+Security
+
+Yardım
+Help
+
+İndir
+Download
+
+Uzaktaki
+Use
+
+bilgisayarı
+a remote
+
+kendi
+computer
+
+ekranınızdan
+from your
+
+kullanın
+own screen
+
+Windows, macOS, Linux ve Android cihazlara bilgisayardan, Android telefondan ya da tarayıcıdan bağlanın.
+Connect to Windows, macOS, Linux and Android devices from a computer, an Android phone or a browser.
+
+Programı indir
+Download the program
+
+Tarayıcıdan bağlan
+Connect from your browser
+
+Sürüm @SURUM@. Süre sınırı ve üyelik yok. <a>Tüm sürümler</a>
+Version @SURUM@. No time limit, no account. <a>All versions</a>
+
+Windows
+Windows
+
+Android
+Android
+
+macOS
+macOS
+
+Linux
+Linux
+
+Küçük program, akıcı görüntü
+Small program, smooth picture
+
+kare/sn
+fps
+
+Görüntünün çıkabildiği en yüksek hız. Bağlantınıza göre değişir.
+The highest rate the picture can reach. It depends on your connection.
+
+MB
+MB
+
+Windows indirme dosyası. Kurulum gerekmez, çift tıklayınca açılır.
+The Windows download. No installation needed, double-click to open.
+
+hane
+digits
+
+Karşı bilgisayarı bulmak için yazdığınız kimlik numarası.
+The ID number you enter to find the other computer.
+
+dakika
+minutes
+
+İnternet kesilirse bu süre içinde kendiliğinden geri bağlanır.
+If the internet drops, it reconnects by itself within this time.
+
+Yakınlarınızın bilgisayarına yardım edin
+Help family and friends with their computers
+
+Size 9 haneli kimliği ve parolayı söylemeleri yeterli. İsteği kabul edince ekranları sizde açılır.
+All they need to do is tell you the 9-digit ID and the password. Once they accept, their screen opens on yours.
+
+“Daveti kopyala” ikisini tek mesajda hazırlar
+“Copy invitation” puts both in a single message
+
+Fare, dosya ve ses gibi her izin ayrı ayrı kapatılabilir
+Mouse, files, sound and every other permission can be turned off separately
+
+Siz bağlıyken ekranlarında uyarı şeridi durur
+A notice bar stays on their screen while you're connected
+
+Evdeki ya da ofisteki bilgisayarınıza ulaşın
+Reach your computer at home or at the office
+
+Kendi bilgisayarınıza sabit parola koyun, başında kimse yokken de bağlanın.
+Set a permanent password on your own computer and connect even when nobody is there.
+
+Bilgisayar açılınca program da başlar
+The program starts together with the computer
+
+Kayıtlı cihazlarınız ana ekranda listelenir
+Your saved devices are listed on the home screen
+
+Shift + F11 ile tam ekran çalışırsınız
+Work in full screen with Shift + F11
+
+Bilgisayar yanınızda değilse telefon yeter
+No computer around? Your phone is enough
+
+Android uygulaması parmağınızı fareye çevirir.
+The Android app turns your finger into a mouse.
+
+Bir dokunuş tıklar, uzun basış sağ tıklar
+A tap clicks, a long press right-clicks
+
+İki parmakla kaydırır ve yakınlaştırırsınız
+Scroll and zoom with two fingers
+
+Ctrl, Alt, Win ve Esc klavyenin üstünde durur
+Ctrl, Alt, Win and Esc sit above the keyboard
+
+Telefonunuzu bilgisayardan kullanın
+Use your phone from your computer
+
+Android telefonun ekranı bilgisayarınızda açılır, fare parmağınız olur.
+The Android phone's screen opens on your computer and the mouse becomes your finger.
+
+Mesajları bilgisayarın klavyesiyle yazarsınız
+Type messages with the computer's keyboard
+
+Geri, Ana ekran ve Son uygulamalar düğmeleri üst çubuktadır
+Back, Home and Recent apps buttons are on the top bar
+
+Fotoğraf ve dosyaları iki yönde aktarırsınız
+Move photos and files in both directions
+
+Nasıl yapılır
+How to do it
+
+Program kurmadan tarayıcıdan bağlanın
+Connect from a browser without installing
+
+Başkasının bilgisayarındaysanız sayfayı açıp kimliği ve parolayı yazmanız yeterli. Riva Desk yalnızca bağlanacağınız cihazda kurulu olur.
+On someone else's computer, just open the page and enter the ID and password. Riva Desk only needs to be installed on the device you connect to.
+
+Ağlar izin veriyorsa birkaç saniyede hızlı yola geçer
+Switches to the fast path within seconds if the networks allow it
+
+Pano, ses, sohbet, dosya alma ve gönderme çalışır
+Clipboard, sound, chat, and sending and getting files work
+
+Telefonun tarayıcısında dokunarak kullanılır
+Works by touch in a phone's browser
+
+Uzakta çalışırken ihtiyacınız olanlar
+What you need when working remotely
+
+Çözünürlük seçimi
+Choose the resolution
+
+480p, 720p, 1080p, 1440p ya da özgün. Yavaş internette düşürün, akıcı kalsın.
+480p, 720p, 1080p, 1440p or original. Lower it on slow internet to keep things smooth.
+
+İki yönlü dosya aktarımı
+Two-way file transfer
+
+Karşı bilgisayarın klasörlerinde gezin, dosya ve klasör alın ya da gönderin.
+Browse the other computer's folders and get or send files and folders.
+
+Karşı tarafın sesi
+The other side's sound
+
+Windows ve Linux bilgisayarlarda çalan sesi kendi cihazınızda duyun.
+Hear what's playing on Windows and Linux computers on your own device.
+
+Sohbet
+Chat
+
+Bağlıyken karşı tarafla yazışın. Oturumu videoya da kaydedebilirsiniz.
+Write to the other side while connected. You can also record the session as a video.
+
+Uzaktan açma ve kapatma
+Remote power control
+
+Bilgisayarı kilitleyin, yeniden başlatın, kapatın. Aynı ağdaysa uyandırın.
+Lock, restart or shut down the computer. Wake it up if it's on the same network.
+
+İçeriden güncelleme
+Updates from inside
+
+Yeni sürüm çıkınca bildirim gelir, tek düğmeyle güncellersiniz.
+You get a notification when a new version is out and update with one button.
+
+Süre sınırı yok
+No time limit
+
+Oturum siz kapatana kadar sürer, bu sırada bilgisayar uyumaz.
+A session lasts until you close it, and the computer doesn't sleep meanwhile.
+
+Ortak pano
+Shared clipboard
+
+Bir tarafta kopyaladığınız metni öbür tarafta yapıştırın.
+Paste on one side what you copied on the other.
+
+Birden çok ekran, özel tuşlar
+Several screens, special keys
+
+Ekranlar arasında geçin, Alt + Tab gibi tuşları karşıya yollayın.
+Switch between screens and send keys such as Alt + Tab to the other side.
+
+Ekran üzerine çizim
+Draw on the screen
+
+Nereye basılacağını karşı ekranda çizerek gösterin. Çizgi birkaç saniyede silinir.
+Show where to click by drawing on the other screen. Lines disappear after a few seconds.
+
+Uzaktaki belgeyi yazdırma
+Print a remote document
+
+Karşı bilgisayardaki PDF, resim ya da belgeyi kendi yazıcınızdan çıkarın.
+Print a PDF, picture or document from the other computer on your own printer.
+
+Karşı ekranı karartma
+Blank the other screen
+
+Kendi bilgisayarınızda çalışırken başındakiler ekranı görmez. İzin baştan kapalıdır.
+People near your own computer can't see the screen while you work. This permission is off by default.
+
+Kimin bağlanacağına siz karar verirsiniz
+You decide who connects
+
+Programın hangi adreslere bağlandığını ve ne gönderdiğini <a>açıkça yazdık</a>.
+We <a>wrote down plainly</a> which addresses the program contacts and what it sends.
+
+Uçtan uca şifreli
+End-to-end encrypted
+
+Görüntüyü ve tuşları yalnızca iki uçtaki cihaz açabilir.
+Only the two devices at each end can open the picture and the keystrokes.
+
+Parola ağa çıkmaz
+The password never goes out
+
+İki cihaz aynı parolayı bildiğini onu göndermeden kanıtlar.
+Both devices prove they know the same password without sending it.
+
+Önce size sorulur
+You are asked first
+
+Siz kabul etmeden ekranınız açılmaz. Sabit parolayla onaysız bağlanmayı isterseniz siz açarsınız.
+Your screen doesn't open until you accept. Connecting without approval using a permanent password is something you turn on yourself.
+
+Kullanım verisi toplanmaz
+No usage data is collected
+
+Kayıtlı bilgisayarlar ve görüntüleri yalnızca cihazınızda kalır.
+Saved computers and their pictures stay only on your device.
+
+Riva Desk’i indirin
+Download Riva Desk
+
+Bağlanacağınız ve bağlandığınız cihazların ikisine de kurun. Sürüm @SURUM@.
+Install it on both the device you connect to and the one you connect from. Version @SURUM@.
+
+Windows 10 ve üstü, 64 bit
+Windows 10 or newer, 64-bit
+
+Android 8 ve üstü. Hem bağlanır hem de kendi ekranını paylaşır.
+Android 8 or newer. It connects to others and shares its own screen.
+
+12.3 ve üstü, Intel ve Apple Silicon. Deneme sürümü.
+12.3 or newer, Intel and Apple Silicon. Trial version.
+
+Bütün dağıtımlar için tek dosya. Ubuntu 22.04, Debian 12, Fedora 36 ve üstü, 64 bit.
+One file for every distribution. Ubuntu 22.04, Debian 12, Fedora 36 or newer, 64-bit.
+
+Yenilikler
+What's new
+
+Kurulu uygulama yeni sürümü kendisi bildirir, “Güncelle” deyince yenilenir.
+The installed app tells you about a new version itself; press “Update” and it's renewed.
+
+Sık sorulan sorular
+Frequently asked questions
+
+Adım adım anlatım <a>yardım sayfasında</a>.
+Step-by-step instructions are on the <a>help page</a>.
+
+İlk açılışta neden uyarı çıkıyor?
+Why is there a warning at first launch?
+
+Program henüz Microsoft ve Apple sertifikasıyla imzalı değil. Windows'ta “Ek bilgi”, sonra “Yine de çalıştır” deyin. Mac'te Sistem Ayarları, Gizlilik ve Güvenlik bölümünden “Yine de Aç” deyin. <a>Adım adım kurulum</a>
+The program isn't signed with Microsoft and Apple certificates yet. On Windows, choose “More info”, then “Run anyway”. On a Mac, choose “Open Anyway” in System Settings, Privacy &amp; Security. <a>Step-by-step installation</a>
+
+Farklı evlerdeki iki bilgisayar nasıl bağlanır?
+How do two computers in different homes connect?
+
+Karşı tarafın 9 haneli kimliğini ve parolasını yazmanız yeterli. İki tarafın da internete bağlı olması gerekir. <a>Ayrıntılar</a>
+Just enter the other side's 9-digit ID and password. Both sides need to be connected to the internet. <a>Details</a>
+
+Kimlik numarası çıkmıyor, ne yapmalıyım?
+The ID number doesn't show up. What should I do?
+
+İnternet sağlayıcınız kimlik hizmetinin adresini engelliyor olabilir. Bilgisayarı telefonunuzun internetine bağlayıp programı yeniden açın. <a>Diğer çözümler</a>
+Your internet provider may be blocking the ID service's address. Connect the computer to your phone's internet and reopen the program. <a>Other solutions</a>
+
+Kendi bilgisayarıma başında kimse yokken bağlanabilir miyim?
+Can I connect to my own computer when nobody is there?
+
+Evet. Ayarlar'dan sabit parola belirleyin, onaysız kabul etmeyi ve sistemle birlikte başlatmayı açın. <a>Nasıl yapılır</a>
+Yes. In Settings, set a permanent password and turn on accepting without approval and starting with the system. <a>How to do it</a>
+
+Yönetici onayı penceresini ve kilit ekranını uzaktan kullanabilir miyim?
+Can I use administrator prompts and the lock screen remotely?
+
+Evet, Windows'ta. Bağlanılacak bilgisayarda Ayarlar'dan “Kur” deyin; Windows bir kez yönetici onayı ister. <a>Ayrıntılar</a>
+Yes, on Windows. On the computer you'll connect to, press “Install” in Settings; Windows asks for administrator approval once. <a>Details</a>
+
+Bilgisayardan telefona bağlanabilir miyim?
+Can I connect from a computer to a phone?
+
+Evet, Android telefonlara. Telefonda “Bu telefon” sekmesinden paylaşımı başlatın, çıkan adresi ve parolayı bilgisayarda yazın. <a>Adım adım</a>
+Yes, to Android phones. Start sharing from the “This phone” tab on the phone, then enter the address and password it shows on the computer. <a>Step by step</a>
+
+Program nasıl güncellenir?
+How is the program updated?
+
+0.7.0 ve sonrası yeni sürümü kendisi bulup bildirir, “Güncelle” deyince iner ve yeniden açılır. 0.6.0 ve öncesinde bu özellik yoktur; yeni sürümü bir kez buradan indirin. <a>Ayrıntılar</a>
+Version 0.7.0 and later find new versions and tell you; press “Update” and it downloads and reopens. 0.6.0 and earlier don't have this; download the new version here once. <a>Details</a>
+
+Henüz neler yok?
+What's missing for now?
+
+iPhone uygulaması yok. Karşıdaki bir programdan doğrudan sizin yazıcınıza yazdırılamaz; dosyayı seçip yazdırırsınız. Mac kendi sesini paylaşamaz, ekranının üstüne çizilemez. Ctrl+Alt+Del gönderilemez.
+There is no iPhone app. A program on the other side can't print directly to your printer; you pick the file and print it. A Mac can't share its own sound and its screen can't be drawn on. Ctrl+Alt+Del can't be sent.
+
+İndirdiğim dosyanın doğru olduğunu nasıl anlarım?
+How do I know the file I downloaded is right?
+
+Dosyanın SHA-256 özetini aşağıdakiyle karşılaştırın.
+Compare the file's SHA-256 hash with the one below.
+
+Bu site çerez kullanmaz ve ziyaretçileri izlemez.
+This site uses no cookies and doesn't track visitors.
+
+Açık
+Light
+
+Koyu
+Dark
+
+Sistem
+System
+
+Kurulum
+Installation
+
+İlk bağlantı
+First connection
+
+Sorun giderme
+Troubleshooting
+
+Proje
+Project
+
+Kaynak kodu
+Source code
+
+Açık kaynak lisansları
+Open source licenses
+
+Riva Desk kurulumu, ilk bağlantı, internet üzerinden bağlanma ve sorun giderme.
+Installing Riva Desk, the first connection, connecting over the internet and troubleshooting.
+
+Riva Desk yardım
+Riva Desk help
+
+Bu sayfada
+On this page
+
+Kurulumdan internet üzerinden bağlanmaya kadar gereken adımlar.
+The steps you need, from installing to connecting over the internet.
+
+Güncelleme
+Updating
+
+İnternet üzerinden
+Over the internet
+
+Telefona bağlanma
+Connecting to a phone
+
+Tarayıcıdan bağlanma
+From a browser
+
+Kendi bilgisayarınız
+Your own computer
+
+Yönetici onayı
+Administrator approval
+
+Oturum araçları
+Session tools
+
+Kısayollar
+Shortcuts
+
+Veri ve gizlilik
+Data and privacy
+
+Zip dosyasını açın, RivaDesk.exe'yi istediğiniz klasöre taşıyın.
+Open the zip file and move RivaDesk.exe to any folder you like.
+
+Çift tıklayın. Mavi uyarı çıkarsa “Ek bilgi”, sonra “Yine de çalıştır” deyin.
+Double-click it. If a blue warning appears, choose “More info”, then “Run anyway”.
+
+Güvenlik duvarı sorarsa özel ağlar için izin verin.
+If the firewall asks, allow private networks.
+
+Zip'i açın, Riva Desk'i Uygulamalar klasörüne taşıyıp açın.
+Open the zip, move Riva Desk to the Applications folder and open it.
+
+Engellenirse Sistem Ayarları, Gizlilik ve Güvenlik bölümünde en alttaki “Yine de Aç” düğmesine basın.
+If it's blocked, press “Open Anyway” at the bottom of System Settings, Privacy &amp; Security.
+
+Bu Mac'e bağlanılacaksa aynı bölümden Ekran Kaydı ve Erişilebilirlik iznini verip programı yeniden açın.
+If others will connect to this Mac, allow Screen Recording and Accessibility in the same place and reopen the program.
+
+Programı güncelleyince bu iki izin yeniden istenir. macOS sürümü deneme aşamasındadır.
+These two permissions are asked for again after an update. The macOS version is in a trial stage.
+
+Bütün dağıtımlar için tek dosya vardır. İndirdiğiniz klasörde uçbirime şunu yazın:
+There is one file for every distribution. In the folder you downloaded it to, type this in a terminal:
+
+Kopyala
+Copy
+
+Dosya yöneticisinden de yapabilirsiniz: dosyaya sağ tıklayıp özelliklerinden çalıştırma iznini verin, sonra çift tıklayın. İlk açılışta uygulama menüsüne eklenir. Dosyayı kalıcı duracağı bir klasöre koyun.
+You can also do it from the file manager: right-click the file, allow running it in its properties, then double-click. It's added to the app menu at first launch. Keep the file in a folder where it can stay.
+
+Eskiden deb ya da rpm kurduysanız önce <code>sudo apt remove rivadesk</code> ya da <code>sudo dnf remove rivadesk</code> ile kaldırın. Ayarlarınız ve kimliğiniz kalır.
+If you installed a deb or rpm before, first remove it with <code>sudo apt remove rivadesk</code> or <code>sudo dnf remove rivadesk</code>. Your settings and ID are kept.
+
+APK dosyasını telefona indirip açın.
+Download the APK file to the phone and open it.
+
+Telefon sorarsa tarayıcınıza “bilinmeyen uygulama yükleme” izni verin.
+If the phone asks, give your browser permission to “install unknown apps”.
+
+Riva Desk yeni sürüm olup olmadığına kendisi bakar ve çıkınca bildirim gösterir. Hiçbir şey siz istemeden inmez. “Güncelle” deyince dosyayı indirir, doğrular, eskisinin yerine koyar ve yeniden açılır. Ayarlarınız, kimliğiniz ve listeniz kalır.
+Riva Desk checks for new versions itself and shows a notification when there is one. Nothing is downloaded unless you ask. When you press “Update”, it downloads the file, verifies it, replaces the old one and reopens. Your settings, ID and list are kept.
+
+Bu özellik 0.7.0 ile geldi. 0.6.0 ve öncesini kullanıyorsanız yeni sürümü bir kez siteden indirin. Denetimi Ayarlar'dan kapatabilirsiniz.
+This came with 0.7.0. If you use 0.6.0 or earlier, download the new version from the site once. You can turn the check off in Settings.
+
+Android'de telefon ilk seferde Riva Desk'e uygulama yükleme izni vermenizi ister.
+On Android, the phone asks you once to let Riva Desk install apps.
+
+İki cihaz da aynı Wi-Fi veya kablolu ağdaysa ek ayar gerekmez.
+If both devices are on the same Wi-Fi or wired network, nothing else needs to be set up.
+
+Karşı bilgisayarda Riva Desk'i açın. Mavi kartta “Yerel ağ adresi” ve parola yazar.
+Open Riva Desk on the other computer. The blue card shows the “Local network address” and the password.
+
+Kendi cihazınızda bunları yazıp Bağlan'a basın.
+Enter these on your own device and press Connect.
+
+Karşı tarafta çıkan pencerede “Kabul et” denince ekran açılır.
+When “Accept” is pressed in the window on the other side, the screen opens.
+
+Linux'ta Wayland oturumu varsa sistem ayrıca neyin paylaşılacağını sorar. Fareyi kullanabilmek için o pencerede uzaktan etkileşimi de açın.
+In a Wayland session on Linux, the system also asks what to share. To use the mouse, turn on remote interaction in that window too.
+
+İnternet üzerinden bağlanma
+Connecting over the internet
+
+Ayar gerekmez. Program internete bağlanınca ana ekrandaki mavi kartta 9 haneli kimliğiniz görünür.
+Nothing to set up. Once the program is online, your 9-digit ID appears on the blue card on the home screen.
+
+Karşı taraf size kimliğini ve parolasını göndersin. “Daveti kopyala” ikisini de tek mesajda hazırlar.
+Ask the other side for their ID and password. “Copy invitation” puts both in a single message.
+
+Kimliği ve parolayı yazıp Bağlan'a basın.
+Enter the ID and password and press Connect.
+
+Karşı taraf “Kabul et” deyince ekran açılır.
+When the other side presses “Accept”, the screen opens.
+
+Cihazlar çoğunlukla doğrudan birbirine bağlanır. Ağ buna izin vermezse şifreli veri ortak bir aktarıcıdan geçer. Ortak aktarıcının hızı düşüktür: görüntü belirgin biçimde yavaşlar ve program bunu ekranda bildirir. Böyle bir durumda çözünürlüğü 720p ya da 480p yapın ya da cihazlardan birini başka bir ağa, örneğin telefonun internetine bağlayın. Aktarıcı içeriği göremez, ancak cihazların IP adreslerini ve aktarılan veri miktarını görür. Bu aktarıcıları iroh adlı açık kaynak projenin ekibi (n0.computer) işletir.
+Devices mostly connect directly to each other. If the network doesn't allow it, the encrypted data goes through a shared relay. The shared relay is slow: the picture slows down noticeably and the program tells you so on the screen. In that case set the resolution to 720p or 480p, or connect one of the devices to another network, such as your phone's internet. The relay can't see the content, but it sees the devices' IP addresses and how much data is transferred. These relays are run by the team behind the open source project iroh (n0.computer).
+
+Kendi aktarıcınız (isteğe bağlı)
+Your own relay (optional)
+
+Bir Linux sunucunuz varsa bütün trafiği kendi sunucunuzdan geçirebilirsiniz. Sunucuda şu komutu çalıştırın:
+If you have a Linux server, you can send all traffic through it. Run this command on the server:
+
+TCP 7419 numaralı kapıyı açın ve sunucunun adresini her cihazda Ayarlar'daki “Aktarıcı sunucu” alanına yazın. Bilgisayarlar o sunucuda yeni birer kimlik alır. Sunucudaki <code>/var/lib/rivadesk</code> klasörünü silmeyin, silinirse kimlikler değişir.
+Open TCP port 7419 and enter the server's address in the “Relay server” field in Settings on each device. Computers get a new ID on that server. Don't delete the <code>/var/lib/rivadesk</code> folder on the server, or the IDs will change.
+
+Bilgisayardan telefona bağlanma
+Connecting from a computer to a phone
+
+Android telefonun ekranını bilgisayardan ya da başka bir telefondan görüp kontrol edebilirsiniz. Telefonda 0.9.0 ve üstü gerekir.
+You can see and control an Android phone's screen from a computer or another phone. The phone needs 0.9.0 or newer.
+
+Telefonda Riva Desk'i açıp “Bu telefon” sekmesine geçin.
+Open Riva Desk on the phone and go to the “This phone” tab.
+
+“Uzaktan dokunma”ya basın, açılan ayarlarda “Riva Desk uzaktan dokunma”yı açın. Samsung'da önce “Yüklü uygulamalar”a girin. Bunu bir kez yapmak yeter.
+Tap “Remote touch” and turn on “Riva Desk remote touch” in the settings that open. On Samsung, go to “Installed apps” first. You only need to do this once.
+
+Geri dönüp “Paylaşımı başlat”a basın ve ekran paylaşımına izin verin.
+Go back, tap “Start sharing” and allow screen sharing.
+
+Çıkan adresi ve parolayı bilgisayardaki Riva Desk'e yazıp Bağlan'a basın.
+Enter the address and password shown into Riva Desk on the computer and press Connect.
+
+Telefonda “Kabul et” deyin.
+Tap “Accept” on the phone.
+
+“Kısıtlanmış ayar” uyarısı çıkıyor
+A “Restricted setting” warning appears
+
+Android 13 ve sonrası, siteden kurulan uygulamalarda bu izni ilk başta engeller. Telefonun Ayarlar, Uygulamalar, Riva Desk sayfasını açın, sağ üstteki üç noktadan “Kısıtlanmış ayarlara izin ver”i seçin ve 2. adımı yineleyin.
+Android 13 and later block this permission at first for apps installed from a website. On the phone open Settings, Apps, Riva Desk, choose “Allow restricted settings” from the three dots at the top right, and repeat step 2.
+
+Bilgisayardan kullanma
+Using it from the computer
+
+Sol tık dokunur, basılı tutup çekmek kaydırır, tekerlek de kaydırır. Sağ tık ya da Esc geri gider, orta tuş ana ekrana döner. Telefonun ekranı kapalıysa ilk tıklama ekranı açar. Klavyeyle yazmak için önce telefondaki yazı kutusuna tıklayın.
+Left-click taps, holding and dragging swipes, and the wheel scrolls. Right-click or Esc goes back, the middle button goes home. If the phone's screen is off, the first click turns it on. To type, first click the text box on the phone.
+
+Uzaktan dokunma kapalıysa ekran yalnızca izlenir. Banka uygulamaları gibi korumalı ekranlar siyah görünür. Yeni telefonlarda ekran kilitlenince paylaşım biter, yeniden başlatmanız gerekir.
+If remote touch is off, the screen can only be watched. Protected screens such as banking apps look black. On newer phones, sharing ends when the screen locks and you need to start it again.
+
+Program kurulu olmayan bir cihazdan <a>Tarayıcıdan bağlan</a> sayfasını açıp kimliği ve parolayı yazın. Bağlanacağınız cihazda Riva Desk açık ve internete bağlı olmalıdır.
+On a device without the program, open the <a>Connect from your browser</a> page and enter the ID and password. Riva Desk must be open and online on the device you connect to.
+
+Güncel Chrome ya da Edge önerilir.
+An up-to-date Chrome or Edge is recommended.
+
+Telefonda dokunmak tıklar, uzun basmak sağ tıklar, iki parmak kaydırır ya da büyütür.
+On a phone, a tap clicks, a long press right-clicks, and two fingers scroll or zoom.
+
+Görüntü, tuşlar, pano, ses, sohbet ve çizim çalışır. Klasör düğmesinden karşıdaki dosyaları indirir ya da oraya gönderirsiniz. Klasörler tek bir zip olarak iner, tarayıcıya en çok 2 GB indirilebilir.
+Picture, keys, clipboard, sound, chat and drawing work. Use the folder button to download the other side's files or send files there. Folders are downloaded as a single zip, and a browser can download at most 2 GB.
+
+Oturum ortak aktarıcıdan başlar, birkaç saniye içinde iki cihaz arasında doğrudan yola geçer. Üstteki satırda “doğrudan” yazıyorsa hızlı yoldasınız. “aktarıcı” yazısı kalıyorsa ağlardan biri doğrudan yola izin vermiyor ya da karşı cihazdaki Riva Desk 0.10.0'dan eskidir; görüntü o zaman yavaştır.
+The session starts on a shared relay and moves to a direct path between the two devices within seconds. If the line at the top says “direct”, you're on the fast path. If it stays on “relay”, one of the networks doesn't allow a direct path or Riva Desk on the other device is older than 0.10.0; the picture is slow then.
+
+Kendi bilgisayarınıza onaysız bağlanma
+Connecting to your own computer without approval
+
+Başında kimsenin olmadığı bir bilgisayar için Ayarlar'dan sabit parola belirleyin, onay istemeden kabul etmeyi ve sistemle birlikte başlatmayı açın. Uzun ve başka yerde kullanmadığınız bir parola seçin: bilen herkes bağlanabilir.
+For a computer nobody sits at, set a permanent password in Settings and turn on accepting without asking and starting with the system. Pick a long password you don't use anywhere else: anyone who knows it can connect.
+
+Windows'ta yönetici onayı ve kilit ekranı
+Administrator approval and the lock screen on Windows
+
+Windows, yönetici onayı pencerelerini ve kilit ekranını sıradan programlara göstermez. Bunları uzaktan görüp kullanmak için bağlanılacak bilgisayarda bir kez kurulum yapın (0.8.0 ve üstü):
+Windows doesn't show administrator prompts and the lock screen to ordinary programs. To see and use them remotely, install once on the computer you'll connect to (0.8.0 or newer):
+
+Ayarlar'da “Yönetici pencereleri ve kilit ekranı” bölümünü bulup “Kur”a basın.
+In Settings, find “Administrator windows and lock screen” and press “Install”.
+
+Windows'un sorduğu yönetici onayını verin. Program yeniden açılır, kimliğiniz ve ayarlarınız aynı kalır. Güvenlik duvarı yeniden sorarsa izin verin.
+Give the administrator approval Windows asks for. The program reopens and your ID and settings stay the same. If the firewall asks again, allow it.
+
+İsterseniz kilit ekranını kendiniz deneyin: bağlıyken üç nokta menüsünden kilitleyin, sonra parolayı yazıp açın.
+Try the lock screen yourself if you like: while connected, lock it from the three-dot menu, then type the password to unlock it.
+
+Kurulumdan sonra güncellemeler de yönetici onayı ister. Aynı bölümdeki “Kaldır” ile ya da Windows'un uygulama listesinden kaldırabilirsiniz. Bilgisayar açıldıktan sonra ilk oturum açma ekranı görülemez, çünkü Riva Desk oturumunuzla birlikte başlar.
+After installing, updates also ask for administrator approval. You can remove it with “Uninstall” in the same place or from Windows' list of apps. The first sign-in screen after the computer starts can't be seen, because Riva Desk starts together with your session.
+
+Bunların çoğu için iki cihazda da 0.7.0 ve üstü gerekir. Çizim ve karartma için 0.11.0 gerekir.
+Most of these need 0.7.0 or newer on both devices. Drawing and blanking need 0.11.0.
+
+Çözünürlük
+Resolution
+
+Üst çubuktaki kalite menüsünden 480p, 720p, 1080p, 1440p ya da Özgün seçin. Görüntü karşı ekranın kendi çözünürlüğünden büyük olamaz. Seçiminiz sonraki oturumda da geçerlidir.
+Choose 480p, 720p, 1080p, 1440p or Original from the quality menu on the top bar. The picture can't be larger than the other screen's own resolution. Your choice is kept for the next session.
+
+Dosyalar
+Files
+
+Karşı bilgisayarın klasörlerini açar. Dosya ya da klasör indirebilir, açık olan klasöre gönderebilirsiniz.
+Opens the other computer's folders. You can download files or folders, or send to the open folder.
+
+Yazdırma
+Printing
+
+Dosyalar penceresinde belgenin yanındaki yazıcı düğmesine basın. Dosya iner ve kendi bilgisayarınızın yazıcısına gönderilir. Karşıdaki bir programın “Yazdır” penceresinde sizin yazıcınız görünmez.
+In the Files window, press the printer button next to a document. The file is downloaded and sent to your own computer's printer. Your printer doesn't show up in the “Print” window of a program on the other side.
+
+Çizim
+Drawing
+
+Kalem düğmesi açıkken fareyi basılı tutup karşı ekranın üstüne çizersiniz, karşı taraf da görür. Çizgiler birkaç saniyede silinir, Esc kalemi bırakır. Karşı bilgisayar Mac ise ya da Linux'ta Wayland oturumundaysa çalışmaz.
+While the pen button is on, hold the mouse and draw on the other screen; the other side sees it too. Lines disappear after a few seconds and Esc puts the pen down. It doesn't work if the other computer is a Mac or uses a Wayland session on Linux.
+
+Ekranı karartma
+Blanking the screen
+
+Üç nokta menüsündedir. Karşı bilgisayarın ekranı kararır, siz görmeyi sürdürürsünüz. Önce o bilgisayarda Ayarlar, Güvenlik bölümünden izin verilmelidir. Oradaki kişi Esc'ye üç kez basarsa bağlantı kesilir ve bilgisayar kilitlenir. <b>Size “banka” ya da “destek” diyerek bağlanan biri bu izni isterse açmayın.</b>
+It's in the three-dot menu. The other computer's screen goes black while you keep seeing it. It must first be allowed on that computer in Settings, Security. If someone there presses Esc three times, the connection is cut and the computer is locked. <b>If someone who connects to you as “the bank” or “support” asks for this permission, don't turn it on.</b>
+
+Ses
+Sound
+
+Hoparlör düğmesi karşı bilgisayarın sesini açar. Mac'in sesi paylaşılamaz.
+The speaker button turns on the other computer's sound. A Mac's sound can't be shared.
+
+İki taraf da yazabilir. Yazılanlar oturum bitince silinir.
+Both sides can write. Messages are deleted when the session ends.
+
+Üç nokta menüsü
+Three-dot menu
+
+Ekran görüntüsü, videoya kaydetme, yalnızca izleme, kilitleme, yeniden başlatma ve kapatma.
+Screenshot, video recording, watch only, lock, restart and shut down.
+
+Uyandır
+Wake up
+
+Kayıtlı bilgisayarın menüsündedir. Aynı yerel ağda olmanız ve o bilgisayarda Wake-on-LAN'ın açık olması gerekir.
+It's in a saved computer's menu. You need to be on the same local network and Wake-on-LAN must be on for that computer.
+
+Shift + F11
+Shift + F11
+
+Tam ekranı açar, kapatır
+Turns full screen on and off
+
+Tuş gönder
+Send keys
+
+Alt + Tab, Alt + F4, Ctrl + Shift + Esc gibi, kendi bilgisayarınızın yakalayacağı tuşları karşıya yollar
+Sends keys your own computer would catch, such as Alt + Tab, Alt + F4 and Ctrl + Shift + Esc, to the other side
+
+Dosyayı pencereye bırakmak
+Dropping a file on the window
+
+Dosyalar penceresinde açık olan klasöre, kapalıysa İndirilenler klasörüne gönderir
+Sends it to the folder open in the Files window, or to Downloads if that's closed
+
+Kimlik numarası çıkmıyor ya da site açılmıyor
+The ID number doesn't show up or the site doesn't open
+
+İnternet sağlayıcınız <code>rivadesk.vercel.app</code> adresini engelliyor olabilir. Bilgisayarı telefonunuzun internetine bağlayıp programı yeniden açın. Numara orada çıkıyorsa sorun ev internetinizdedir. Windows sürümünü <a>GitHub'dan da indirebilirsiniz</a>. İki cihaz aynı ağdaysa kimlik olmadan, mavi karttaki yerel ağ adresiyle bağlanabilirsiniz.
+Your internet provider may be blocking <code>rivadesk.vercel.app</code>. Connect the computer to your phone's internet and reopen the program. If the number appears there, the problem is your home internet. You can also <a>download the Windows version from GitHub</a>. If both devices are on the same network, you can connect without an ID using the local network address on the blue card.
+
+Aynı ağda bağlanamıyorum
+I can't connect on the same network
+
+Karşı bilgisayarın güvenlik duvarında TCP 7420 açık olmalı. Misafir Wi-Fi ağları cihazları birbirinden ayırabilir; ana ağa geçin.
+TCP 7420 must be open in the other computer's firewall. Guest Wi-Fi networks may keep devices apart; switch to the main network.
+
+“Port 7420 başka bir programda açık” yazıyor
+It says “Port 7420 is in use by another program”
+
+Riva Desk iki kez açılmış olabilir. Diğer pencereyi kapatın.
+Riva Desk may be open twice. Close the other window.
+
+Ekranı görüyorum ama fare çalışmıyor
+I can see the screen but the mouse doesn't work
+
+Karşı tarafta “Fare ve klavye” izni kapalı olabilir. Mac'te Erişilebilirlik iznini, Wayland'da uzaktan etkileşim seçeneğini de kontrol edin. Karşısı telefonsa orada “Uzaktan dokunma” açık olmalı. Windows'un yönetici pencereleri için o bilgisayarda <a>kurulum</a> gerekir.
+“Mouse and keyboard” may be turned off on the other side. Also check the Accessibility permission on a Mac and the remote interaction option on Wayland. If the other side is a phone, “Remote touch” must be on there. For Windows' administrator windows, that computer needs the <a>installation</a>.
+
+Bazı harfler yazılmıyor
+Some letters aren't typed
+
+Wayland kullanan Linux'ta yalnızca o bilgisayarın klavye düzenindeki harfler yazılabilir. Türkçe harfler için orada Türkçe klavye düzenini ekleyip seçin.
+On Linux with Wayland, only letters in that computer's keyboard layout can be typed. For other letters, add and select a layout that has them there.
+
+Sorununuz burada yok mu?
+Your problem isn't listed here?
+
+Programda Ayarlar'ın altındaki “Sorun bildir” gereken bilgileri toplar, kopyalayabilir ya da GitHub'da açabilirsiniz. Göndermeden önce ne gideceğini görürsünüz; kimlik, parola ve adresler eklenmez. GitHub'a yazdığınız herkese açıktır.
+“Report a problem” at the bottom of Settings gathers the details needed; you can copy them or open them on GitHub. You see what will be sent before sending; IDs, passwords and addresses are not included. What you write on GitHub is public.
+
+Görüntü takılıyor
+The picture stutters
+
+Önce iki cihazı da güncelleyin: 0.9.1 görüntüyü belirgin biçimde hızlandırır. Yetmezse kalite menüsünden 1080p, 720p ya da 480p seçin. Üst çubuktaki “kare/sn” sayısı en çok 60 olur, karşı ekran dururken 0 görünmesi normaldir. Çok büyük ekranlarda ve eski işlemcilerde sayı daha düşük kalır.
+First update both devices: 0.9.1 makes the picture noticeably faster. If that isn't enough, choose 1080p, 720p or 480p from the quality menu. The “fps” number on the top bar goes up to 60, and 0 is normal while the other screen is still. It stays lower on very large screens and old processors.
+
+Pil çabuk bitiyor
+The battery drains quickly
+
+İki cihazı da 0.9.2 sürümüne güncelleyin. Oturum menüsünden (bilgisayarda kalite menüsünden) kare hızını 30 yapabilirsiniz. Android telefonda sistemin pil tasarrufu açıkken Riva Desk bunu kendisi yapar. Telefonunuzu paylaşıyorsanız ve pil tasarrufu açıksa, bağlı kimse yokken telefon uykuya geçebilir; o sırada bağlanmak zor olursa ekranını açın ya da pil tasarrufunu kapatın.
+Update both devices to 0.9.2. You can set the frame rate to 30 from the session menu (the quality menu on a computer). On an Android phone with battery saver on, Riva Desk does this itself. If you share your phone with battery saver on, it may go to sleep while nobody is connected; if connecting is hard then, turn its screen on or turn battery saver off.
+
+Program nereye bağlanır?
+What does the program connect to?
+
+Parolanız, kullanım istatistiği, e-posta ya da telefon numarası hiçbir yere gönderilmez.
+Your password, usage statistics, e-mail or phone number aren't sent anywhere.
+
+Nereye
+Where
+
+Ne zaman
+When
+
+Ne gider
+What is sent
+
+Bağlandığınız bilgisayar
+The computer you connect to
+
+Oturum boyunca
+During the session
+
+Cihazınızın adı, ekran, fare, tuşlar, pano metni, ses, sohbet ve aktardığınız dosyalar. Hepsi uçtan uca şifrelidir.
+Your device's name, the screen, mouse, keys, clipboard text, sound, chat and the files you transfer. All of it is end-to-end encrypted.
+
+Kimlik hizmeti (rivadesk.vercel.app)
+ID service (rivadesk.vercel.app)
+
+Program açılınca ve kimlik yazıp bağlanırken
+When the program opens and when you connect with an ID
+
+Cihazınıza hep aynı numarayı veren gizli kod ya da aradığınız kimlik, bir de IP adresiniz. Parolanız gitmez.
+A secret code that always gives your device the same number, or the ID you're looking for, and your IP address. Your password isn't sent.
+
+Güncelleme denetimi (rivadesk.vercel.app, açılmazsa GitHub)
+Update check (rivadesk.vercel.app, or GitHub if it doesn't open)
+
+Program açıkken arada bir
+Now and then while the program is open
+
+Yalnızca IP adresiniz. Ayarlar'dan kapatılabilir.
+Only your IP address. Can be turned off in Settings.
+
+Ortak aktarıcı (iroh, n0.computer)
+Shared relay (iroh, n0.computer)
+
+Program internetteyken
+While the program is online
+
+Cihazların IP adresleri. Doğrudan bağlantı kurulamazsa şifreli veri de buradan geçer.
+The devices' IP addresses. If a direct connection can't be made, the encrypted data goes through here too.
+
+Adres sorma (STUN: Cloudflare, Google)
+Address lookup (STUN: Cloudflare, Google)
+
+Yalnızca tarayıcıdan bağlanırken
+Only when connecting from a browser
+
+İki cihazın IP adresi. Doğrudan yol kurmak için gerekir, başka veri gitmez.
+The two devices' IP addresses. Needed to set up a direct path; nothing else is sent.
+
+Kendi aktarıcınız
+Your own relay
+
+Yalnızca siz ayarlarsanız
+Only if you set one up
+
+Trafik ortak aktarıcı yerine sizin sunucunuzdan geçer.
+Traffic goes through your server instead of the shared relay.
+
+Program kurmadan, tarayıcınızdan kimlik ve parolayla uzaktaki bilgisayara ya da telefona bağlanın.
+Connect to a distant computer or phone with an ID and password, right from your browser, without installing anything.
+
+Tarayıcıdan bağlan | Riva Desk
+Connect from your browser | Riva Desk
+
+Uzak ekran
+Remote screen
+
+Ekran
+Screen
+
+Görüntü kalitesi
+Picture quality
+
+Klavyeyi aç
+Open the keyboard
+
+Sesi aç
+Turn sound on
+
+Karşı ekranın üstüne çiz
+Draw on the other screen
+
+Karşı ekranı karart
+Blank the other screen
+
+Tam ekran
+Full screen
+
+Uzak bilgisayara yazılacaklar
+Text to type on the remote computer
+
+Mesaj
+Message
+
+Mesaj yazın
+Type a message
+
+Üst klasör
+Parent folder
+
+Başlangıç yerleri
+Places
+
+Yenile
+Refresh
+
+Kapat
+Close
+
+Program kurmadan, bu sayfadan uzaktaki cihaza bağlanın.
+Connect to a distant device from this page, without installing anything.
+
+Kimlik
+ID
+
+Parola
+Password
+
+Bağlan
+Connect
+
+Nasıl yapılır?
+How does it work?
+
+Bağlanacağınız cihazda Riva Desk'i açın.
+Open Riva Desk on the device you'll connect to.
+
+Orada görünen 9 haneli kimliği ve parolayı buraya yazın.
+Enter the 9-digit ID and password shown there here.
+
+Karşı taraf onaylayınca ekranı burada açılır.
+Once the other side approves, its screen opens here.
+
+Görüntü ve tuşlar uçtan uca şifrelidir. Parola bu sayfadan çıkmaz ve saklanmaz.
+The picture and keys are end-to-end encrypted. The password doesn't leave this page and isn't stored.
+
+Bağlantı birkaç saniyede doğrudan yola geçer ve hızlanır. Bunun için karşı cihazda Riva Desk 0.10.0 ya da yenisi olmalıdır. Sık bağlanıyorsanız <a>programı kurun</a>.
+The connection moves to a direct path within seconds and speeds up. For that, the other device needs Riva Desk 0.10.0 or newer. If you connect often, <a>install the program</a>.
+
+Bir şey çalışmıyor mu? <a>Sorun bildirin</a>. Kimlik ve parola eklenmez.
+Something not working? <a>Report a problem</a>. Your ID and password aren't included.
+
+Geri
+Back
+
+Ana ekran
+Home
+
+Son uygulamalar
+Recent apps
+
+Özgün
+Original
+
+1080p
+1080p
+
+720p
+720p
+
+480p
+480p
+
+Hızlı
+Fast
+
+Dengeli
+Balanced
+
+En iyi
+Best
+
+Vazgeç
+Cancel
+
+Gönder
+Send
+
+Dosya gönder
+Send file

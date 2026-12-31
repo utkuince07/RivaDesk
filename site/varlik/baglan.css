@@ -25,3 +25,12 @@ html.bagli{overflow:hidden}
 @media (hover:hover) and (pointer:fine){#klavye{display:none}}
 @media (max-width:760px){.giris{grid-template-columns:minmax(0,1fr);gap:48px;padding-block:40px 64px}.cubuk #hiz{display:none}.cubuk b{display:none}.cubuk .son{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.bekle>i{animation:none!important}}
+/* Dosyalar */
+.cubuk #dosya[aria-expanded=true],.cubuk #kalem[aria-pressed=true],.cubuk #karart[aria-pressed=true]{background:#2350dc}
+.sahne.ciz{cursor:crosshair}
+.dosyalar{width:min(460px,calc(100% - 24px));font-size:15px}.konus .ic{width:20px;height:20px}
+.dosyalar .bas,.dosyalar .alt{display:flex;align-items:center;gap:8px;padding:10px}.dosyalar .bas{border-bottom:1px solid #2b364f}.dosyalar .alt{border-top:1px solid #2b364f}
+#yol{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#aktarim{flex:1;min-width:0;overflow-wrap:anywhere;color:#a9b3c8;font-variant-numeric:tabular-nums}#gonder,#iptal{padding:0 14px}
+#dhata{padding:10px 14px;color:#ff9c94}#liste{flex:1;overflow:auto;padding:6px;margin:0;list-style:none}
+#liste li{display:flex;align-items:center;gap:4px;border-radius:6px}#liste li:hover{background:#1d2539}#liste li.boskla{padding:14px;color:#a9b3c8}
+#liste button{background:none}#liste button:hover{background:#31405f}#liste .ac{flex:1;min-width:0;justify-content:flex-start;gap:10px;text-align:left}#liste .ac span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#liste small{color:#a9b3c8;font-variant-numeric:tabular-nums}#liste .klasor .ic{color:#86a5ff}

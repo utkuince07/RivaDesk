@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connect from your browser | Riva Desk</title>
+<meta name="description" content="Connect to a distant computer or phone with an ID and password, right from your browser, without installing anything.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riva Desk">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://rivadesk.vercel.app/en/baglan.html">
+<meta property="og:title" content="Connect from your browser | Riva Desk">
+<meta property="og:description" content="Connect to a distant computer or phone with an ID and password, right from your browser, without installing anything.">
+<meta property="og:image" content="https://rivadesk.vercel.app/varlik/paylas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riva Desk: remote desktop on a laptop and a phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rivadesk.vercel.app/en/baglan.html">
+<link rel="alternate" hreflang="tr" href="https://rivadesk.vercel.app/baglan.html">
+<link rel="alternate" hreflang="en" href="https://rivadesk.vercel.app/en/baglan.html">
+<link rel="alternate" hreflang="x-default" href="https://rivadesk.vercel.app/baglan.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: wss:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<script>{let t='light';try{t=localStorage.getItem('riva.tema')||t}catch{}if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="../varlik/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../varlik/simge-256.png">
+<link rel="preload" href="../varlik/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../varlik/site.css">
+<link rel="stylesheet" href="../varlik/baglan.css">
+<script type="module" src="../varlik/site.js"></script>
+<script type="module" src="../varlik/baglan.js"></script>
+</head>
+<body>
+<a class="skip" href="#icerik">Skip to content</a>
+<header><div class="in">
+  <a class="logo" href="index.html"><img src="../varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a>
+  <nav id="menu" aria-label="Main menu"><i class="hov"></i><i class="ind"></i><a href="index.html#kullanim" style="--k:0;--an:nlift"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg>How it's used</a><a href="index.html#ozellikler" style="--k:1;--an:nspin"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yildiz"/></svg>Features</a><a href="index.html#guvenlik" style="--k:2;--an:npulse"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#kalkan"/></svg>Security</a><a href="yardim.html" style="--k:3;--an:ntilt"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#soru"/></svg>Help</a></nav>
+  <a class="dil" href="../baglan.html" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
+  <button class="tema" type="button" aria-label="Switch to dark theme"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ay"/></svg><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#gunes"/></svg></button>
+  <a class="btn" href="index.html#indir">Download</a>
+  <button class="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="bmi"><i></i><i></i><i></i></span></button>
+</div><i class="shine"></i><i class="prog"></i></header>
+<main id="icerik">
+<div class="ust"><div class="in"><h1>Connect from your browser</h1><p>Connect to a distant device from this page, without installing anything.</p></div></div>
+<div class="in giris">
+  <form id="form" autocomplete="off">
+    <label>ID<input id="kimlik" inputmode="numeric" placeholder="123 456 789" maxlength="15" required></label>
+    <label>Password<input id="parola" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <button disabled class="btn" type="submit"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg><span>Connect</span></button>
+    <p class="hata" id="hata" role="alert"></p>
+  </form>
+  <div class="bilgi">
+    <h2>How does it work?</h2>
+    <ol><li>Open Riva Desk on the device you'll connect to.</li><li>Enter the 9-digit ID and password shown there here.</li><li>Once the other side approves, its screen opens here.</li></ol>
+    <p>The picture and keys are end-to-end encrypted. The password doesn't leave this page and isn't stored.</p>
+    <p>The connection moves to a direct path within seconds and speeds up. For that, the other device needs Riva Desk 0.10.0 or newer. If you connect often, <a href="index.html#indir">install the program</a>.</p>
+    <p>Something not working? <a id="bildir" href="https://github.com/utkuince07/RivaDesk/issues/new" target="_blank" rel="noopener">Report a problem</a>. Your ID and password aren't included.</p>
+  </div>
+</div>
+</main>
+<section id="oturum" hidden aria-label="Remote screen">
+  <div class="cubuk" id="cubuk">
+    <b id="ad"></b><span id="hiz"></span>
+    <span class="tus" id="telefon" hidden><button type="button" data-k="Escape">Back</button><button type="button" data-k="Meta">Home</button><button type="button" data-k="Tab" data-alt>Recent apps</button></span>
+    <select id="ekranlar" aria-label="Screen" hidden></select>
+    <select id="boyut" aria-label="Resolution"><option value="0">Original</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select>
+    <select id="kalite" aria-label="Picture quality"><option value="Fast">Fast</option><option value="Balanced">Balanced</option><option value="Best">Best</option></select>
+    <button type="button" id="klavye" aria-label="Open the keyboard"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#klavye"/></svg></button>
+    <button type="button" id="ses" aria-label="Turn sound on" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ses"/></svg></button>
+    <button type="button" id="sohbet" aria-label="Chat" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#sohbet"/></svg></button>
+    <button type="button" id="dosya" aria-label="Files" title="Files" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#klasor"/></svg></button>
+    <button type="button" id="kalem" aria-label="Draw on the other screen" title="Draw on the other screen" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#kalem"/></svg></button>
+    <button type="button" id="karart" aria-label="Blank the other screen" title="Blank the other screen" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#karart"/></svg></button>
+    <button type="button" id="tam" aria-label="Full screen"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg></button>
+    <button type="button" id="kapat" class="son">Close</button>
+  </div>
+  <div class="sahne" id="sahne"><canvas id="tuval"></canvas>
+    <textarea id="yazi" aria-label="Text to type on the remote computer" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="bekle" id="bekle"><i></i><b id="durum" role="status"></b><button type="button" class="btn w" id="vazgec">Cancel</button></div>
+    <div class="konus" id="konus" hidden><div id="satirlar" role="log"></div><form id="soyle"><input id="mesaj" aria-label="Message" placeholder="Type a message" maxlength="1000" autocomplete="off"><button type="submit">Send</button></form></div>
+    <div class="konus dosyalar" id="dosyalar" hidden>
+      <div class="bas"><button type="button" id="ust" aria-label="Parent folder"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yukari"/></svg></button><button type="button" id="bas" aria-label="Places"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ev"/></svg></button><button type="button" id="yenile" aria-label="Refresh"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yenile"/></svg></button><b id="yol"></b><button type="button" id="dkapat" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#kapat"/></svg></button></div>
+      <p id="dhata" role="alert" hidden></p>
+      <ul id="liste"></ul>
+      <div class="alt"><span id="aktarim" role="status"></span><button type="button" id="iptal" hidden>Cancel</button><button type="button" id="gonder">Send file</button></div>
+    </div>
+    <div class="not" id="not" role="status"></div>
+  </div>
+  <input type="file" id="sec" multiple hidden>
+</section>
+<footer><div class="in">
+  <div><a class="logo" href="index.html"><img src="../varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a><p>This site uses no cookies and doesn't track visitors.</p>
+    <div class="seg" role="radiogroup" aria-label="Theme"><span class="lqd"><i></i><b></b></span><button type="button" role="radio" aria-checked="false" data-t="light"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#gunes"/></svg>Light</button><button type="button" role="radio" aria-checked="false" data-t="dark"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ay"/></svg>Dark</button><button type="button" role="radio" aria-checked="false" data-t="system"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg>System</button></div></div>
+  <div><h3>Download</h3><ul><li><a href="../indir/RivaDesk-Windows.zip" download>Windows</a></li><li><a href="../indir/RivaDesk.apk" download>Android</a></li><li><a href="../indir/RivaDesk-macOS.zip" download>macOS</a></li><li><a href="../indir/RivaDesk-Linux.AppImage" download>Linux</a></li></ul></div>
+  <div><h3>Help</h3><ul><li><a href="yardim.html#kurulum">Installation</a></li><li><a href="yardim.html#baglanti">First connection</a></li><li><a href="baglan.html">Connect from your browser</a></li><li><a href="yardim.html#sorun">Troubleshooting</a></li><li><a href="index.html#yenilikler">What's new</a></li></ul></div>
+  <div><h3>Project</h3><ul><li><a href="https://github.com/utkuince07/RivaDesk">Source code</a></li><li><a href="https://github.com/utkuince07/RivaDesk/tree/main/assets">Open source licenses</a></li></ul></div>
+</div></footer>
+<button class="top" type="button" aria-label="Back to top" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yukari"/></svg></button>
+</body>
+</html>
+

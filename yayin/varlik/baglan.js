@@ -14,8 +14,17 @@ globalThis.WebSocket = class extends Socket { constructor(u, p) { super(plain(u)
 globalThis.fetch = (r, o) => r instanceof Request
   ? get(plain(r.url) === r.url ? r : new Request(plain(r.url), r), o) : get(plain(r), o);
 
+// Metinler Türkçedir; İngilizce sayfada çekirdekteki sözlükle, gösterilirken çevrilir.
+const en = document.documentElement.lang === 'en';
+let words = null;
+const EARLY = {
+  'Bağlanılıyor…': 'Connecting…',
+  'Bağlantı bölümü yüklenemedi. Sayfayı yenileyin, olmazsa tarayıcınızı güncelleyin.': "The connection part couldn't be loaded. Reload the page; if that doesn't help, update your browser.",
+};
+const t = x => !en ? x : EARLY[x] ?? words?.(x) ?? x;
+
 let core; // bir kez yüklenir
-const load = () => core ??= import('./cekirdek.js').then(async m => { await m.default(); return m; })
+const load = () => core ??= import('./cekirdek.js').then(async m => { await m.default(); words = m.english; return m; })
   .catch(e => { core = null; throw e; });
 
 /** Süren oturum; yoksa null. */
@@ -61,12 +70,14 @@ form.onsubmit = async e => {
   e.preventDefault();
   const id = idBox.value.replace(/\D/g, ''), password = $('parola').value.trim();
   $('hata').textContent = '';
+  if (en) await load().catch(() => {});
   if (!/^[1-9]\d{8}$/.test(id)) { fail('Kimlik 9 haneli olmalı'); idBox.focus(); return; }
   const me = s = {
     id, password, resume: new Uint8Array(), attempt: 0, level: 0, info: null, w: 0, h: 0,
     queue: Promise.resolve(), frames: 0, bytes: 0, latency: 0, zoom: 1, px: 0, py: 0,
   };
   $('oturum').hidden = false;
+  progress();
   document.documentElement.classList.add('bagli');
   busy('Bağlanılıyor…');
   $('satirlar').replaceChildren();
@@ -115,7 +126,7 @@ async function direct(me) {
 
 /** Kanal açıldı: aynı oturum buradan sürdürülür. Yenisi kabul edilene kadar eskisi çalışır. */
 async function shift(me, pc, ch) {
-  while (me.putting) await new Promise(ok => setTimeout(ok, 300)); // dosya yarım kalmasın
+  while (me.putting || me.get) await new Promise(ok => setTimeout(ok, 300)); // dosya yarım kalmasın
   if (s !== me || me.pc !== pc || !me.link || ch.readyState !== 'open') return;
   const old = me.link;
   const link = me.Link.direct(ch, me.password, device(), me.video, me.resume, (what, ...a) => {
@@ -134,10 +145,11 @@ async function shift(me, pc, ch) {
 }
 
 function busy(text) {
-  $('durum').textContent = text ?? '';
+  $('durum').textContent = t(text ?? '');
   $('bekle').hidden = !text;
 }
-const fail = t => { $('hata').textContent = t; };
+const fail = x => { $('hata').textContent = t(x); lastError = x || lastError; };
+let lastError = '';
 
 function leave(why = '') {
   const old = s;
@@ -149,10 +161,12 @@ function leave(why = '') {
   // Veda mesajı gitsin diye hemen kapatılmaz.
   if (old?.pc) setTimeout(() => old.pc.close(), 500);
   $('oturum').hidden = true;
-  $('konus').hidden = true;
+  $('konus').hidden = $('dosyalar').hidden = true;
+  $('dosya').ariaExpanded = 'false';
+  pen(false);
   $('sohbet').ariaExpanded = $('ses').ariaPressed = 'false';
   document.documentElement.classList.remove('bagli');
-  document.title = 'Tarayıcıdan bağlan | Riva Desk';
+  document.title = t('Tarayıcıdan bağlan | Riva Desk');
   if (document.fullscreenElement) document.exitFullscreen();
   canvas.width = canvas.height = 1;
   fail(why);
@@ -176,8 +190,9 @@ const on = {
     $('ad').textContent = name;
     document.title = `${name} | Riva Desk`;
     $('telefon').hidden = os !== 'android';
+    $('kalem').hidden = $('karart').hidden = true;
     const m = $('ekranlar'), at = me.monitor ?? 0;
-    m.replaceChildren(...monitors.map((t, i) => new Option(t, i, false, i === at)));
+    m.replaceChildren(...monitors.map((m, i) => new Option(t(m), i, false, i === at)));
     m.hidden = monitors.length < 2;
     if (!me.direct) busy('Görüntü bekleniyor…');
     const q = $('kalite').value;
@@ -189,6 +204,8 @@ const on = {
     me.level = JSON.parse(json).version;
     send({ Limit: +$('boyut').value });
     if (me.sound) send({ Sound: true });
+    $('kalem').hidden = me.level < 8;
+    $('karart').hidden = me.level < 8 || me.info.os === 'android';
     if (me.level >= 7) direct(me);
   },
   rtc(me, sdp) { me.pc?.setRemoteDescription({ type: 'answer', sdp }).catch(e => console.warn(e)); },
@@ -227,14 +244,26 @@ const on = {
     navigator.clipboard?.writeText(t).catch(() => {}); // sayfa odakta değilse izin verilmez
   },
   latency(me, ms) { me.latency = ms; },
-  notice: (me, t) => note(t),
-  chat(me, t) {
-    line(t, false);
-    if ($('konus').hidden) note(`${me.info.name}: ${t}`);
+  notice: (me, x) => note(t(x)),
+  blank(me, on) {
+    $('karart').ariaPressed = on;
+    $('karart').ariaLabel = $('karart').title = t(on ? 'Karşı ekranı geri aç' : 'Karşı ekranı karart');
+  },
+  listing(me, json) { show(me, JSON.parse(json)); },
+  file(me, name, size) { me.get?.begin(name, size); },
+  chunk(me, data) { me.get?.add(data); },
+  fileEnd(me) { me.get?.end(); },
+  getDone(me, why) { finish(me, why); },
+  chat(me, text) {
+    line(text, false);
+    if ($('konus').hidden) note(`${me.info.name}: ${text}`);
   },
   sound(me, pcm) { play(me, pcm); },
   end(me, why, again) {
+    lastError = why;
     if (!again || !me.resume.length) return leave(why);
+    if (me.get) finish(me, 'Bağlantı koptu');
+    on.blank(me, false);
     me.link.free();
     me.link = null;
     if (me.direct && Date.now() - me.since < 30000) me.fails = (me.fails ?? 0) + 1;
@@ -281,14 +310,19 @@ async function film(me, data, areas) {
 
 setInterval(() => {
   if (!s?.info) return;
-  $('hiz').textContent = `${Math.round(s.latency)} ms · ${s.frames} kare/sn · ${(s.bytes * 8e-6).toFixed(1).replace('.', ',')} Mbit/sn · ${s.direct ? 'doğrudan' : 'aktarıcı'}`;
+  const rate = decimal((s.bytes * 8e-6).toFixed(1)), way = s.direct ? 'doğrudan' : 'aktarıcı';
+  $('hiz').textContent = `${Math.round(s.latency)} ms · ` + (en
+    ? `${s.frames} fps · ${rate} Mbit/s · ${s.direct ? 'direct' : 'relay'}`
+    : `${s.frames} kare/sn · ${rate} Mbit/sn · ${way}`);
   s.frames = s.bytes = 0;
   // Karşı taraf en geç iki saniyede bir ses verir. Doğrudan yol sustuysa kopmuştur, aktarıcıya dönülür.
   if (s.direct && s.link && s.quiet++ >= 5) on.end(s, 'Doğrudan yol koptu', true);
 }, 1000);
 
-function note(t) {
-  const p = Object.assign(document.createElement('p'), { textContent: t });
+const decimal = x => en ? x : x.replace('.', ',');
+
+function note(text) {
+  const p = Object.assign(document.createElement('p'), { textContent: text });
   $('not').append(p);
   while ($('not').children.length > 3) $('not').firstChild.remove();
   setTimeout(() => p.remove(), 6000);
@@ -339,6 +373,27 @@ const mods = e => ({ command: mac ? e.metaKey : e.ctrlKey, ctrl: mac && e.ctrlKe
 const ready = () => s?.w && $('bekle').hidden;
 const onScreen = e => e.target === canvas || e.target === stage;
 
+/** Kalem açıkken fare ve tek parmak karşı ekranın üstüne çizer. */
+let drawing = false, stroke = false, dots = [], begun = false;
+function pen(on) {
+  drawing = on;
+  stroke = false;
+  dots = [];
+  stage.classList.toggle('ciz', on);
+  $('kalem').ariaPressed = on;
+  $('kalem').ariaLabel = $('kalem').title = t(on ? 'Çizimi bitir' : 'Karşı ekranın üstüne çiz');
+}
+function dot(e) {
+  for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = spot(c); dots.push([p.x, p.y]); }
+  if (dots.length === 1 || dots.length > 200) return ink();
+  if (!dot.wait) dot.wait = requestAnimationFrame(() => { dot.wait = 0; ink(); });
+}
+function ink() {
+  if (dots.length) send({ Draw: { begin: begun, points: dots.splice(0, 512) } });
+  begun = false;
+}
+const startStroke = e => { ink(); stroke = begun = true; dot(e); };
+
 /** Ekrandaki parmaklar ve o anki hareketin türü. */
 const fingers = new Map();
 let gesture = null;
@@ -349,12 +404,16 @@ stage.addEventListener('pointerdown', e => {
   stage.setPointerCapture(e.pointerId);
   if (e.pointerType !== 'touch') {
     box.focus({ preventScroll: true });
+    if (drawing) { if (e.button === 0) startStroke(e); return; }
     move(e);
     if (BUTTONS[e.button]) press(BUTTONS[e.button], true, mods(e));
     return;
   }
   fingers.set(e.pointerId, e);
-  if (fingers.size === 1) {
+  if (fingers.size === 1 && drawing) {
+    gesture = { kind: 'draw', start: e };
+    startStroke(e);
+  } else if (fingers.size === 1) {
     gesture = { kind: 'wait', start: e, timer: setTimeout(() => {
       if (gesture?.kind !== 'wait') return;
       gesture.kind = 'done';
@@ -365,6 +424,7 @@ stage.addEventListener('pointerdown', e => {
   } else if (fingers.size === 2 && gesture) {
     clearTimeout(gesture.timer);
     release();
+    stroke = false;
     gesture = { kind: 'two', ...pair(), rest: 0 };
     gesture.span0 = gesture.span;
   }
@@ -378,6 +438,8 @@ function pair() {
 
 stage.addEventListener('pointermove', e => {
   if (!ready()) return;
+  if (stroke && e.pointerType !== 'touch') return dot(e);
+  if (drawing && e.pointerType !== 'touch') return;
   if (e.pointerType !== 'touch') { if (held.size || onScreen(e)) move(e); return; }
   if (!fingers.has(e.pointerId) || !gesture) return;
   fingers.set(e.pointerId, e);
@@ -388,6 +450,7 @@ stage.addEventListener('pointermove', e => {
     move(g.start);
     press('Left', true);
   }
+  if (g.kind === 'draw') return dot(e);
   if (g.kind === 'drag') move(e);
   if (fingers.size !== 2) return;
   const p = pair();
@@ -410,6 +473,7 @@ stage.addEventListener('pointermove', e => {
 });
 
 function lift(e) {
+  if (stroke) { stroke = false; ink(); }
   if (e.pointerType !== 'touch') { if (BUTTONS[e.button]) press(BUTTONS[e.button], false); return; }
   if (!fingers.delete(e.pointerId) || !gesture) return;
   clearTimeout(gesture.timer);
@@ -441,6 +505,7 @@ const KEYS = { Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace', Escape: 'Esca
   ArrowLeft: 'Left', ArrowRight: 'Right', ArrowUp: 'Up', ArrowDown: 'Down' };
 
 box.addEventListener('keydown', e => {
+  if (drawing && e.key === 'Escape') { e.preventDefault(); return pen(false); }
   if (!ready() || e.isComposing) return;
   const m = mods(e), text = [...e.key].length === 1;
   const chord = !e.getModifierState('AltGraph') && (m.command || m.ctrl || (m.alt && !mac));
@@ -514,7 +579,7 @@ $('ekranlar').onchange = () => { s.monitor = +$('ekranlar').value; send({ Monito
 $('ses').onclick = () => {
   s.sound = !s.sound;
   $('ses').ariaPressed = s.sound;
-  $('ses').ariaLabel = s.sound ? 'Sesi kapat' : 'Sesi aç';
+  $('ses').ariaLabel = t(s.sound ? 'Sesi kapat' : 'Sesi aç');
   // Tarayıcı sesi ancak tıklamayla açtırır.
   if (s.sound) { s.audio ??= new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }); s.audio.resume(); }
   send({ Sound: s.sound });
@@ -546,40 +611,231 @@ function line(t, mine) {
 $('sohbet').onclick = () => {
   const open = $('konus').hidden;
   $('konus').hidden = !open;
+  if (open) files(false);
   $('sohbet').ariaExpanded = open;
   if (open) $('mesaj').focus(); else back();
 };
 $('soyle').onsubmit = e => {
   e.preventDefault();
-  const t = $('mesaj').value.trim();
-  if (!t) return;
-  if (s.level < 4) { note('Karşı taraftaki Riva Desk eski, sohbet desteklemiyor.'); return; }
-  send({ Chat: t });
-  line(t, true);
+  const text = $('mesaj').value.trim();
+  if (!text) return;
+  if (s.level < 4) { note(t('Karşı taraftaki Riva Desk eski, sohbet desteklemiyor.')); return; }
+  send({ Chat: text });
+  line(text, true);
   $('mesaj').value = '';
 };
 
-$('dosya').onclick = () => $('sec').click();
-$('sec').onchange = async () => {
-  const me = s, link = s?.link, files = [...$('sec').files];
-  $('sec').value = '';
-  if (!link || !ready()) return;
-  me.putting = true;
-  try { await upload(me, link, files); } finally { me.putting = false; }
+$('kalem').onclick = () => { pen(!drawing); back(); };
+$('karart').onclick = () => { send({ Blank: $('karart').ariaPressed !== 'true' }); back(); };
+
+// ---- Dosyalar ----
+
+const size = n => {
+  let u = 0;
+  while (n >= 1000 && u < 4) { n /= 1000; u++; }
+  return `${decimal(n.toFixed(u && n < 100 ? 1 : 0))} ${['B', 'KB', 'MB', 'GB', 'TB'][u]}`;
 };
-async function upload(me, link, files) {
-  for (const f of files) {
-    note(`Gönderiliyor: ${f.name}`);
+const icons = new URL('ikon.svg', import.meta.url).pathname;
+function button(cls, icon, label, act) {
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: cls, onclick: act });
+  b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="${icons}#${icon}"/></svg>`;
+  if (label) b.ariaLabel = b.title = label;
+  return b;
+}
+
+const go = path => { send({ List: path }); $('dosyalar').ariaBusy = 'true'; };
+function files(open) {
+  $('dosyalar').hidden = !open;
+  $('dosya').ariaExpanded = open;
+  if (!open) return;
+  $('konus').hidden = true;
+  $('sohbet').ariaExpanded = 'false';
+  go(s.folder?.path ?? '');
+}
+$('dosya').onclick = () => {
+  if (!ready()) return;
+  // Eski sürüm klasör göstermez, yalnızca dosya alır.
+  if (s.level < 4) return $('sec').click();
+  files($('dosyalar').hidden);
+  if ($('dosyalar').hidden) back();
+};
+$('dkapat').onclick = () => { files(false); back(); };
+$('ust').onclick = () => go(s.folder.parent);
+$('bas').onclick = () => go('');
+$('yenile').onclick = () => go(s.folder?.path ?? '');
+
+const MOST = 2000;
+function show(me, l) {
+  $('dosyalar').ariaBusy = 'false';
+  $('dhata').hidden = !l.error;
+  $('dhata').textContent = t(l.error ?? '');
+  // Açılamayan klasör için eskisi yerinde kalır.
+  if (l.error && me.folder) return;
+  me.folder = l;
+  $('ust').disabled = l.parent == null;
+  $('yol').textContent = l.path || t('Başlangıç yerleri');
+  const rows = l.entries.slice(0, MOST).map(e => {
+    const row = document.createElement('li'), name = l.path ? e.name : t(e.name);
+    const main = button('ac', 'belge', '', () => e.dir ? go(e.path) : take(me, e));
+    main.append(Object.assign(document.createElement('span'), { textContent: name }));
+    if (!e.dir) main.append(Object.assign(document.createElement('small'), { textContent: size(e.size) }));
+    if (e.dir) { row.className = 'klasor'; main.querySelector('use').setAttribute('href', `${icons}#klasor`); }
+    row.append(main);
+    if (l.path) row.append(button('', 'indir', en ? `Download ${name}` : `${name} indir`, () => take(me, e)));
+    return row;
+  });
+  const info = l.entries.length > MOST ? t(`Yalnızca ilk ${MOST} öğe gösteriliyor`) : l.entries.length || l.error ? '' : t('Klasör boş.');
+  if (info) rows.push(Object.assign(document.createElement('li'), { className: 'boskla', textContent: info }));
+  $('liste').replaceChildren(...rows);
+  $('liste').scrollTop = 0;
+}
+
+function progress(text = '', stop = false) {
+  $('aktarim').textContent = text;
+  $('iptal').hidden = !stop;
+}
+$('iptal').onclick = () => { if (s?.get) send('GetCancel'); };
+
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n;
+});
+// Zip'in ve tarayıcı belleğinin rahat taşıdığı sınır.
+const LIMIT = 2e9;
+
+/** Gelen dosyaları toplar. Klasör, sıkıştırmasız tek bir .zip olur. */
+class Take {
+  constructor(me, entry) { Object.assign(this, { me, entry, parts: [], fresh: [], held: 0, total: 0, files: [] }); }
+  begin(name, size) {
+    this.now = { name, size, crc: -1, at: this.total, got: 0 };
+    if (this.entry.dir) this.push(new Uint8Array(30 + new TextEncoder().encode(name).length));
+    this.now.head = this.fresh.length - 1;
+    this.step(true);
+    if (this.total + size > LIMIT) this.stop('Tarayıcıya en çok 2 GB indirilebilir, daha büyüğü için programı kullanın');
+  }
+  stop(why) { if (!this.why) { this.why = why; send('GetCancel'); } }
+  push(b) { this.fresh.push(b); this.held += b.length; this.total += b.length; }
+  add(b) {
+    if (this.why || !this.now) return;
+    if (this.entry.dir) {
+      let c = this.now.crc;
+      for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+      this.now.crc = c;
+    }
+    this.now.got += b.length;
+    this.push(b);
+    if (this.total > LIMIT) this.stop('Tarayıcıya en çok 2 GB indirilebilir, daha büyüğü için programı kullanın');
+    this.step();
+  }
+  step(now) {
+    const at = performance.now();
+    if (!now && at - (this.last ?? 0) < 200) return;
+    this.last = at;
+    const { name, got, size: all } = this.now;
+    progress(t(`Alınıyor: ${name}`) + (all ? ` · ${en ? '' : '%'}${Math.floor(got * 100 / all)}${en ? '%' : ''}` : ''), true);
+  }
+  end() {
+    const f = this.now;
+    if (this.why || !f) return;
+    if (this.entry.dir) {
+      f.crc = ~f.crc >>> 0;
+      this.fresh[f.head] = this.header(f, false);
+      this.files.push(f);
+    }
+    // Biriken parçalar blob'a geçer: tarayıcı onu diske alabilir.
+    if (this.held > 3e7) { this.parts.push(new Blob(this.fresh)); this.fresh = []; this.held = 0; }
+  }
+  /** Zip'in dosya başlığı ya da sondaki dizindeki karşılığı. */
+  header(f, index) {
+    const name = new TextEncoder().encode(f.name), n = index ? 46 : 30;
+    const b = new Uint8Array(n + name.length), v = new DataView(b.buffer), o = index ? 2 : 0;
+    v.setUint32(0, index ? 0x02014b50 : 0x04034b50, true);
+    if (index) v.setUint16(4, 20, true);
+    v.setUint16(4 + o, 20, true);
+    v.setUint16(6 + o, 0x800, true); // adlar UTF-8
+    v.setUint16(12 + o, 0x21, true); // tarih: 1980-01-01
+    v.setUint32(14 + o, f.crc, true);
+    v.setUint32(18 + o, f.got, true);
+    v.setUint32(22 + o, f.got, true);
+    v.setUint16(26 + o, name.length, true);
+    if (index) v.setUint32(42, f.at, true);
+    b.set(name, n);
+    return b;
+  }
+  save() {
+    if (this.entry.dir) {
+      const at = this.total;
+      for (const f of this.files) this.push(this.header(f, true));
+      const e = new DataView(new ArrayBuffer(22));
+      e.setUint32(0, 0x06054b50, true);
+      e.setUint16(8, this.files.length, true);
+      e.setUint16(10, this.files.length, true);
+      e.setUint32(12, this.total - at, true);
+      e.setUint32(16, at, true);
+      this.push(new Uint8Array(e.buffer));
+    }
+    const name = this.entry.name + (this.entry.dir ? '.zip' : '');
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([...this.parts, ...this.fresh])), download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return name;
+  }
+}
+function take(me, entry) {
+  if (me.get || me.putting || !me.link) return note(t('Önce süren aktarım bitsin'));
+  me.get = new Take(me, entry);
+  progress(t(`Alınıyor: ${entry.name}`), true);
+  send({ Get: entry.path });
+}
+function finish(me, why) {
+  const g = me.get;
+  me.get = null;
+  progress();
+  if (!g) return;
+  why = g.why ?? why;
+  if (!why && g.files.length > 65535) why = 'klasörde çok fazla dosya var';
+  note(why ? t(`Dosya alınamadı: ${why}`) : t(`İndirildi: ${g.save()}`));
+}
+
+$('gonder').onclick = () => $('sec').click();
+$('sec').onchange = () => { const all = [...$('sec').files]; $('sec').value = ''; give(all); };
+stage.addEventListener('dragover', e => e.preventDefault());
+stage.addEventListener('drop', e => { e.preventDefault(); give([...e.dataTransfer.files]); });
+async function give(all) {
+  const me = s, link = s?.link;
+  if (!link || !ready() || !all.length) return;
+  if (me.putting || me.get) return note(t('Önce süren aktarım bitsin'));
+  me.putting = true;
+  try { await upload(me, link, all, $('dosyalar').hidden ? '' : me.folder?.path ?? ''); } finally { me.putting = false; if (s === me) progress(); }
+  if (s === me && !$('dosyalar').hidden) go(me.folder?.path ?? '');
+}
+async function upload(me, link, all, dir) {
+  for (const f of all) {
+    const text = t(`Gönderiliyor: ${f.name}`);
+    if ($('dosyalar').hidden) note(text);
     try {
-      if (!await link.put(JSON.stringify({ FileBegin: { name: f.name, size: f.size } }), new Uint8Array())) return;
+      const head = dir ? { Put: { dir, name: f.name, size: f.size } } : { FileBegin: { name: f.name, size: f.size } };
+      if (!await link.put(JSON.stringify(head), new Uint8Array())) return;
       for (let i = 0; i < f.size; i += 131072) {
         const part = new Uint8Array(await f.slice(i, i + 131072).arrayBuffer());
         if (s !== me || me.link !== link || !await link.put(undefined, part)) return;
+        progress(`${text} · ${en ? '' : '%'}${Math.floor(i * 100 / f.size)}${en ? '%' : ''}`);
       }
       await link.put('"FileEnd"', new Uint8Array());
     } catch (e) {
       console.warn(e);
-      note(`${f.name} gönderilemedi`);
+      note(t(`${f.name} gönderilemedi`));
     }
   }
 }
+
+// ---- Sorun bildirme ----
+// Yalnızca aşağıdakiler yazılır; kimlik ve parola eklenmez. Göndermeden önce kişi görür, düzeltir.
+$('bildir').onclick = e => {
+  const body = `${en ? 'What were you doing, and what happened?' : 'Ne yapıyordunuz, ne oldu?'}\n\n\n---\n`
+    + `${en ? 'Page' : 'Sayfa'}: ${location.pathname}\nUser-Agent: ${navigator.userAgent}\n`
+    + `VideoDecoder: ${'VideoDecoder' in globalThis}, WebRTC: ${'RTCPeerConnection' in globalThis}\n`
+    + (lastError ? `${en ? 'Last error' : 'Son hata'}: ${t(lastError)}\n` : '');
+  e.currentTarget.href = 'https://github.com/utkuince07/RivaDesk/issues/new?' + new URLSearchParams({ body });
+};
+if (en) load().catch(() => {});

@@ -44,7 +44,7 @@ SKIP = re.compile(
     r"|Software\\.*|Library/.*|WinSta0|Wayland|Windows|Linux|Video|Capture|Screen|Downloads?|Pictures|Documents|Publisher|English|Türkçe"
     r"|Download/.*|Edge|Opera|Firefox|Chrome|Safari|Full HD|(Alt|Ctrl) \+.*|Windows / Super|Ctrl|Alt|Shift|Esc|Tab|Win|Del|Home|End|Ins"
     r"|Balanced|Fast|Left|Middle|Right|Back|Forward|Enter|Backspace|Escape|Insert|Delete|Down|deprecation|Riva Desk \{\}( \{\})?(\.png|\\n.*)?"
-    r"|Son hata|Son olaylar|Çökme kaydı|Çizici|Riva Desk ağı|IP ile bağlantı|Görüntü|\{\}, sınır .*|, quoted.*|Pictures/.*"
+    r"|Connecting…|Bağlantı bölümü yüklenemedi.*|The connection part.*|doğrudan|aktarıcı|<svg.*|Download .*|VideoDecoder.*|Son hata|Son olaylar|Çökme kaydı|Çizici|Riva Desk ağı|IP ile bağlantı|Görüntü|\{\}, sınır .*|, quoted.*|Pictures/.*"
     r"| bağlı| bağlanmak istiyor|Ekran |ara kareyle başladı|çözücü yanıt vermiyor|\{\} [-|] Riva Desk|Android \{\}.*|RIVADESK_\w+)$"
 )
 

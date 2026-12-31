@@ -12,6 +12,8 @@ import pathlib
 import re
 import shutil
 
+import ingilizce
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT, DIST = ROOT / "yayin", ROOT / "dagitim"
 V = re.search(r'^version = "(.+?)"', (ROOT / "Cargo.toml").read_text(), re.M).group(1)
@@ -44,26 +46,52 @@ values["OZET"] = "".join(rows)
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 
 
-def tarih(t):
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def tarih(t, months=AYLAR):
     y, a, g = t.split("-")
-    return f"{int(g)} {AYLAR[int(a) - 1]} {y}"
+    return f"{int(g)} {months[int(a) - 1]} {y}"
+
+
+def yeniler(key, months):
+    return "".join(
+        f'<li><div><b>{n["surum"]}</b><time datetime="{n["tarih"]}">{tarih(n["tarih"], months)}</time></div><ul>'
+        + "".join(f"<li>{html.escape(x)}</li>" for x in n[key]) + "</ul></li>"
+        for n in NEWS[:3]
+    )
 
 
 # Ana sayfada son üç sürüm; daha eskisi uygulamanın kendi listesinde durur.
-values["YENI"] = "".join(
-    f'<li><div><b>{n["surum"]}</b><time datetime="{n["tarih"]}">{tarih(n["tarih"])}</time></div><ul>'
-    + "".join(f"<li>{html.escape(x)}</li>" for x in n["notlar"]) + "</ul></li>"
-    for n in NEWS[:3]
-)
+values["YENI"] = yeniler("notlar", AYLAR)
 values["WIN-SAYI"] = values["WIN-MB"].removesuffix(" MB")
+english = {k: v.replace(",", ".") if k.endswith(("-MB", "-SAYI")) else v for k, v in values.items()}
+english["YENI"] = yeniler("notlar_en", MONTHS)
 
+SITE = "https://rivadesk.vercel.app/"
+dil = ingilizce.Sozluk(ROOT / "site/en.txt")
+(OUT / "en").mkdir()
 for page in ("index.html", "yardim.html", "baglan.html"):
     page_html = (ROOT / "site" / page).read_text()
     for part, name in (("@UST@", "ust"), ("@ALT@", "alt")):
         page_html = page_html.replace(part, (ROOT / f"site/parca/{name}.html").read_text())
-    values["ANA"] = "" if page == "index.html" else "index.html"
-    page_html = re.sub(r"@([A-Z][A-Z-]*)@", lambda m: values[m[1]], page_html)
-    (OUT / page).write_text(page_html)
+    url = "" if page == "index.html" else page
+    link = f'<link rel="canonical" href="{SITE}{url}">'
+    assert link in page_html, page
+    page_html = page_html.replace(link, link + "".join(
+        f'\n<link rel="alternate" hreflang="{k}" href="{SITE}{u}{url}">' for k, u in (("tr", ""), ("en", "en/"), ("x-default", ""))))
+    ana = "" if page == "index.html" else "index.html"
+
+    def yaz(text, known, to):
+        to.write_text(re.sub(r"@([A-Z][A-Z-]*)@", lambda m: known[m[1]], text))
+
+    yaz(page_html, values | {"ANA": ana, "DIL-YOL": f"en/{page}", "DIL-KOD": "en", "DIL-AD": "English", "DIL-KISA": "EN"}, OUT / page)
+    text = dil.page(page_html)
+    # Bir alt klasörde durur; varlıklar ve indirmeler ortaktır.
+    text = re.sub(r'((?:href|src)=")(varlik/|@(?:WIN|MAC|APK|LIN)@")', r"\1../\2", text)
+    text = text.replace(link, link.replace(SITE, SITE + "en/")).replace(f'og:url" content="{SITE}', f'og:url" content="{SITE}en/')
+    yaz(text, english | {"ANA": ana, "DIL-YOL": f"../{page}", "DIL-KOD": "tr", "DIL-AD": "Türkçe", "DIL-KISA": "TR"}, OUT / "en" / page)
+dil.check()
 kur = (ROOT / "site/kur.sh").read_text()
 for key, arch in (("@OZET-X86@", "x86_64"), ("@OZET-ARM@", "aarch64")):
     name = f"rivadesk-aktarici-{arch}"

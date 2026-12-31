@@ -1,10 +1,36 @@
 [
  {
+  "surum": "0.11.0",
+  "tarih": "2026-12-31",
+  "notlar": [
+   "Çizim: kalem düğmesiyle karşı ekranın üstüne çizerek gösterin, çizgi birkaç saniyede silinir",
+   "Karşı bilgisayardaki belgeyi kendi yazıcınızdan yazdırın: Dosyalar penceresindeki yazıcı düğmesi",
+   "Karşı ekranı karartma (Windows ve Linux). Baştan kapalıdır; Ayarlar, Güvenlik bölümünden siz izin verirseniz çalışır",
+   "Tarayıcıdan bağlanınca karşıdaki dosya ve klasörleri indirebilir, seçtiğiniz klasöre gönderebilirsiniz",
+   "İngilizce: Ayarlar'dan dili seçin. Sitenin de İngilizcesi var",
+   "\"Sorun bildir\" düğmesi gereken bilgileri toplar; kimlik ve parola eklenmez",
+   "Çizim ve karartma için iki tarafı da güncelleyin"
+  ],
+  "notlar_en": [
+   "Drawing: point things out by drawing on the other screen with the pen button; lines disappear after a few seconds",
+   "Print a document from the other computer on your own printer: the printer button in the Files window",
+   "Blanking the other screen (Windows and Linux). It's off by default and works only if you allow it in Settings, Security",
+   "When connecting from a browser, you can download files and folders from the other side and send to the folder you choose",
+   "English: choose the language in Settings. The website is in English too",
+   "The \"Report a problem\" button gathers the details needed; your ID and password aren't included",
+   "Update both sides to use drawing and blanking"
+  ]
+ },
+ {
   "surum": "0.10.0",
   "tarih": "2026-12-28",
   "notlar": [
    "Tarayıcıdan bağlanma hızlandı: rivadesk.vercel.app/baglan.html sayfası artık cihaza doğrudan bağlanmayı dener, görüntü çok daha akıcı ve net olur. Bağlanılacak cihazda bu sürüm gerekir",
    "Doğrudan yol kurulamazsa ya da koparsa oturum kendiliğinden aktarıcıdan sürer"
+  ],
+  "notlar_en": [
+   "Connecting from a browser is faster: rivadesk.vercel.app/en/baglan.html now tries to connect directly to the device, for a much smoother and sharper picture. The device you connect to needs this version",
+   "If a direct path can't be made or breaks, the session continues over the relay by itself"
   ]
  },
  {
@@ -15,6 +41,12 @@
    "Yeni \"Kare hızı\" seçimi: 60 (en akıcı) ya da 30 (az pil harcar)",
    "Android: telefonun pil tasarrufu açıkken görüntü kendiliğinden daha az pil harcayan ayara geçer",
    "Android: ilk kurulumda görüntü 1080p ile sınırlı başlar, menüden \"Özgün\" seçilebilir"
+  ],
+  "notlar_en": [
+   "Less battery and processor use: the program hardly works while the screen is still and wakes up as soon as something changes. Update both sides to benefit",
+   "New \"Frame rate\" choice: 60 (smoothest) or 30 (saves battery)",
+   "Android: when the phone's battery saver is on, the picture switches to a setting that saves battery",
+   "Android: on a new install the picture starts limited to 1080p; \"Original\" can be chosen from the menu"
   ]
  },
  {

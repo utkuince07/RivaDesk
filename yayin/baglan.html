@@ -18,6 +18,9 @@
 <meta property="og:image:alt" content="Riva Desk: dizüstü bilgisayarda ve telefonda uzak masaüstü">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rivadesk.vercel.app/baglan.html">
+<link rel="alternate" hreflang="tr" href="https://rivadesk.vercel.app/baglan.html">
+<link rel="alternate" hreflang="en" href="https://rivadesk.vercel.app/en/baglan.html">
+<link rel="alternate" hreflang="x-default" href="https://rivadesk.vercel.app/baglan.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: wss:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <script>{let t='light';try{t=localStorage.getItem('riva.tema')||t}catch{}if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}</script>
@@ -34,6 +37,7 @@
 <header><div class="in">
   <a class="logo" href="index.html"><img src="varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a>
   <nav id="menu" aria-label="Ana menü"><i class="hov"></i><i class="ind"></i><a href="index.html#kullanim" style="--k:0;--an:nlift"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg>Kullanım</a><a href="index.html#ozellikler" style="--k:1;--an:nspin"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yildiz"/></svg>Özellikler</a><a href="index.html#guvenlik" style="--k:2;--an:npulse"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kalkan"/></svg>Güvenlik</a><a href="yardim.html" style="--k:3;--an:ntilt"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#soru"/></svg>Yardım</a></nav>
+  <a class="dil" href="en/baglan.html" hreflang="en" lang="en" aria-label="English">EN</a>
   <button class="tema" type="button" aria-label="Koyu temaya geç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ay"/></svg><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#gunes"/></svg></button>
   <a class="btn" href="index.html#indir">İndir</a>
   <button class="mn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span class="bmi"><i></i><i></i><i></i></span></button>
@@ -52,6 +56,7 @@
     <ol><li>Bağlanacağınız cihazda Riva Desk'i açın.</li><li>Orada görünen 9 haneli kimliği ve parolayı buraya yazın.</li><li>Karşı taraf onaylayınca ekranı burada açılır.</li></ol>
     <p>Görüntü ve tuşlar uçtan uca şifrelidir. Parola bu sayfadan çıkmaz ve saklanmaz.</p>
     <p>Bağlantı birkaç saniyede doğrudan yola geçer ve hızlanır. Bunun için karşı cihazda Riva Desk 0.10.0 ya da yenisi olmalıdır. Sık bağlanıyorsanız <a href="index.html#indir">programı kurun</a>.</p>
+    <p>Bir şey çalışmıyor mu? <a id="bildir" href="https://github.com/utkuince07/RivaDesk/issues/new" target="_blank" rel="noopener">Sorun bildirin</a>. Kimlik ve parola eklenmez.</p>
   </div>
 </div>
 </main>
@@ -65,7 +70,9 @@
     <button type="button" id="klavye" aria-label="Klavyeyi aç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#klavye"/></svg></button>
     <button type="button" id="ses" aria-label="Sesi aç" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ses"/></svg></button>
     <button type="button" id="sohbet" aria-label="Sohbet" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#sohbet"/></svg></button>
-    <button type="button" id="dosya" aria-label="Dosya gönder"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#dosya"/></svg></button>
+    <button type="button" id="dosya" aria-label="Dosyalar" title="Dosyalar" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#klasor"/></svg></button>
+    <button type="button" id="kalem" aria-label="Karşı ekranın üstüne çiz" title="Karşı ekranın üstüne çiz" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kalem"/></svg></button>
+    <button type="button" id="karart" aria-label="Karşı ekranı karart" title="Karşı ekranı karart" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#karart"/></svg></button>
     <button type="button" id="tam" aria-label="Tam ekran"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg></button>
     <button type="button" id="kapat" class="son">Kapat</button>
   </div>
@@ -73,6 +80,12 @@
     <textarea id="yazi" aria-label="Uzak bilgisayara yazılacaklar" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
     <div class="bekle" id="bekle"><i></i><b id="durum" role="status"></b><button type="button" class="btn w" id="vazgec">Vazgeç</button></div>
     <div class="konus" id="konus" hidden><div id="satirlar" role="log"></div><form id="soyle"><input id="mesaj" aria-label="Mesaj" placeholder="Mesaj yazın" maxlength="1000" autocomplete="off"><button type="submit">Gönder</button></form></div>
+    <div class="konus dosyalar" id="dosyalar" hidden>
+      <div class="bas"><button type="button" id="ust" aria-label="Üst klasör"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yukari"/></svg></button><button type="button" id="bas" aria-label="Başlangıç yerleri"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ev"/></svg></button><button type="button" id="yenile" aria-label="Yenile"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yenile"/></svg></button><b id="yol"></b><button type="button" id="dkapat" aria-label="Kapat"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kapat"/></svg></button></div>
+      <p id="dhata" role="alert" hidden></p>
+      <ul id="liste"></ul>
+      <div class="alt"><span id="aktarim" role="status"></span><button type="button" id="iptal" hidden>Vazgeç</button><button type="button" id="gonder">Dosya gönder</button></div>
+    </div>
     <div class="not" id="not" role="status"></div>
   </div>
   <input type="file" id="sec" multiple hidden>

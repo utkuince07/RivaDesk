@@ -44,6 +44,7 @@
     <ol><li>Bağlanacağınız cihazda Riva Desk'i açın.</li><li>Orada görünen 9 haneli kimliği ve parolayı buraya yazın.</li><li>Karşı taraf onaylayınca ekranı burada açılır.</li></ol>
     <p>Görüntü ve tuşlar uçtan uca şifrelidir. Parola bu sayfadan çıkmaz ve saklanmaz.</p>
     <p>Bağlantı birkaç saniyede doğrudan yola geçer ve hızlanır. Bunun için karşı cihazda Riva Desk 0.10.0 ya da yenisi olmalıdır. Sık bağlanıyorsanız <a href="index.html#indir">programı kurun</a>.</p>
+    <p>Bir şey çalışmıyor mu? <a id="bildir" href="https://github.com/utkuince07/RivaDesk/issues/new" target="_blank" rel="noopener">Sorun bildirin</a>. Kimlik ve parola eklenmez.</p>
   </div>
 </div>
 </main>
@@ -57,7 +58,9 @@
     <button type="button" id="klavye" aria-label="Klavyeyi aç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#klavye"/></svg></button>
     <button type="button" id="ses" aria-label="Sesi aç" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ses"/></svg></button>
     <button type="button" id="sohbet" aria-label="Sohbet" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#sohbet"/></svg></button>
-    <button type="button" id="dosya" aria-label="Dosya gönder"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#dosya"/></svg></button>
+    <button type="button" id="dosya" aria-label="Dosyalar" title="Dosyalar" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#klasor"/></svg></button>
+    <button type="button" id="kalem" aria-label="Karşı ekranın üstüne çiz" title="Karşı ekranın üstüne çiz" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kalem"/></svg></button>
+    <button type="button" id="karart" aria-label="Karşı ekranı karart" title="Karşı ekranı karart" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#karart"/></svg></button>
     <button type="button" id="tam" aria-label="Tam ekran"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg></button>
     <button type="button" id="kapat" class="son">Kapat</button>
   </div>
@@ -65,6 +68,12 @@
     <textarea id="yazi" aria-label="Uzak bilgisayara yazılacaklar" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
     <div class="bekle" id="bekle"><i></i><b id="durum" role="status"></b><button type="button" class="btn w" id="vazgec">Vazgeç</button></div>
     <div class="konus" id="konus" hidden><div id="satirlar" role="log"></div><form id="soyle"><input id="mesaj" aria-label="Mesaj" placeholder="Mesaj yazın" maxlength="1000" autocomplete="off"><button type="submit">Gönder</button></form></div>
+    <div class="konus dosyalar" id="dosyalar" hidden>
+      <div class="bas"><button type="button" id="ust" aria-label="Üst klasör"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yukari"/></svg></button><button type="button" id="bas" aria-label="Başlangıç yerleri"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ev"/></svg></button><button type="button" id="yenile" aria-label="Yenile"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yenile"/></svg></button><b id="yol"></b><button type="button" id="dkapat" aria-label="Kapat"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kapat"/></svg></button></div>
+      <p id="dhata" role="alert" hidden></p>
+      <ul id="liste"></ul>
+      <div class="alt"><span id="aktarim" role="status"></span><button type="button" id="iptal" hidden>Vazgeç</button><button type="button" id="gonder">Dosya gönder</button></div>
+    </div>
     <div class="not" id="not" role="status"></div>
   </div>
   <input type="file" id="sec" multiple hidden>

@@ -137,7 +137,7 @@ impl Explorer {
                     ui.painter().with_clip_rect(clip.intersect(ui.clip_rect())).text(
                         egui::pos2(r.left() + 38.0, y),
                         Align2::LEFT_CENTER,
-                        &e.name,
+                        if self.shown.path.is_empty() { tr(&e.name) } else { e.name.clone() },
                         body(14.0),
                         p.text,
                     );

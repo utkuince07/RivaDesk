@@ -1,3 +1,5 @@
+// İngilizce sayfada düğme yazıları
+const en = document.documentElement.lang === 'en';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // Telefonda menü
@@ -15,14 +17,14 @@ const card = os && $(`.get [data-os=${os}]`);
 if (card) {
   card.classList.add('me');
   const main = $('#ana-indir');
-  $('span', main).textContent = `${os} için indir`;
+  $('span', main).textContent = en ? `Download for ${os}` : `${os} için indir`;
   main.href = $('a', card).href; main.download = '';
 }
 
 // Yardım: komut kopyalama ve bulunulan bölüm
 $$('.code button').forEach(b => { b.onclick = async () => {
-  try { await navigator.clipboard.writeText($('code', b.parentElement).textContent); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı'; }
-  setTimeout(() => { b.textContent = 'Kopyala'; }, 1600);
+  try { await navigator.clipboard.writeText($('code', b.parentElement).textContent); b.textContent = en ? 'Copied' : 'Kopyalandı'; } catch { b.textContent = en ? 'Not copied' : 'Kopyalanamadı'; }
+  setTimeout(() => { b.textContent = en ? 'Copy' : 'Kopyala'; }, 1600);
 }; });
 const side = $$('.doc aside a');
 if (side.length) {
@@ -74,7 +76,7 @@ function liquid(el, a, b, icon) {
 const paint = () => {
   if (isDark()) root.dataset.theme = 'dark'; else delete root.dataset.theme;
   $('meta[name=theme-color]').content = isDark() ? '#0f1524' : '#ffffff';
-  toggle.setAttribute('aria-label', isDark() ? 'Açık temaya geç' : 'Koyu temaya geç');
+  toggle.setAttribute('aria-label', en ? `Switch to ${isDark() ? 'light' : 'dark'} theme` : isDark() ? 'Açık temaya geç' : 'Koyu temaya geç');
   opts.forEach(b => { b.setAttribute('aria-checked', b.dataset.t === choice); b.tabIndex = b.dataset.t === choice ? 0 : -1; });
 };
 const setTheme = (value, from) => {

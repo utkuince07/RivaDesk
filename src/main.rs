@@ -104,6 +104,7 @@ fn run() -> Result<()> {
             let _ = enigo::set_dpi_awareness();
             let cfg = Config::load()?;
             let host = Arc::new(Host::new(password, true, p2p::or_builtin(&cfg.relay), cfg.direct));
+            host.state.lock().unwrap().perms.blank = cfg.perms.blank;
             *host.on_id.lock().unwrap() = Box::new(|id| {
                 println!("kimlik: {}", proto::format_id(id));
                 if let Ok(mut c) = Config::load() {

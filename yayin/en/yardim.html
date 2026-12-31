@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riva Desk help</title>
+<meta name="description" content="Installing Riva Desk, the first connection, connecting over the internet and troubleshooting.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riva Desk">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://rivadesk.vercel.app/en/yardim.html">
+<meta property="og:title" content="Riva Desk help">
+<meta property="og:description" content="Installing Riva Desk, the first connection, connecting over the internet and troubleshooting.">
+<meta property="og:image" content="https://rivadesk.vercel.app/varlik/paylas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riva Desk: remote desktop on a laptop and a phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rivadesk.vercel.app/en/yardim.html">
+<link rel="alternate" hreflang="tr" href="https://rivadesk.vercel.app/yardim.html">
+<link rel="alternate" hreflang="en" href="https://rivadesk.vercel.app/en/yardim.html">
+<link rel="alternate" hreflang="x-default" href="https://rivadesk.vercel.app/yardim.html">
+<meta name="theme-color" content="#ffffff">
+<script>{let t='light';try{t=localStorage.getItem('riva.tema')||t}catch{}if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" href="../varlik/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../varlik/simge-256.png">
+<link rel="preload" href="../varlik/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../varlik/site.css">
+<script type="module" src="../varlik/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#icerik">Skip to content</a>
+<header><div class="in">
+  <a class="logo" href="index.html"><img src="../varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a>
+  <nav id="menu" aria-label="Main menu"><i class="hov"></i><i class="ind"></i><a href="index.html#kullanim" style="--k:0;--an:nlift"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg>How it's used</a><a href="index.html#ozellikler" style="--k:1;--an:nspin"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yildiz"/></svg>Features</a><a href="index.html#guvenlik" style="--k:2;--an:npulse"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#kalkan"/></svg>Security</a><a href="yardim.html" style="--k:3;--an:ntilt"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#soru"/></svg>Help</a></nav>
+  <a class="dil" href="../yardim.html" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
+  <button class="tema" type="button" aria-label="Switch to dark theme"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ay"/></svg><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#gunes"/></svg></button>
+  <a class="btn" href="index.html#indir">Download</a>
+  <button class="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="bmi"><i></i><i></i><i></i></span></button>
+</div><i class="shine"></i><i class="prog"></i></header>
+<main id="icerik">
+<div class="ust"><div class="in"><h1>Help</h1><p>The steps you need, from installing to connecting over the internet.</p></div></div>
+<div class="in doc">
+  <aside><nav aria-label="On this page"><a href="#kurulum">Installation</a><a href="#guncelleme">Updating</a><a href="#baglanti">First connection</a><a href="#internet">Over the internet</a><a href="#telefon">Connecting to a phone</a><a href="#tarayici">From a browser</a><a href="#onaysiz">Your own computer</a><a href="#yonetici">Administrator approval</a><a href="#oturum">Session tools</a><a href="#kisayol">Shortcuts</a><a href="#sorun">Troubleshooting</a><a href="#veri">Data and privacy</a></nav></aside>
+  <div>
+    <section id="kurulum"><h2>Installation</h2>
+      <h3>Windows</h3>
+      <ol><li>Open the zip file and move RivaDesk.exe to any folder you like.</li><li>Double-click it. If a blue warning appears, choose “More info”, then “Run anyway”.</li><li>If the firewall asks, allow private networks.</li></ol>
+      <h3>macOS</h3>
+      <ol><li>Open the zip, move Riva Desk to the Applications folder and open it.</li><li>If it's blocked, press “Open Anyway” at the bottom of System Settings, Privacy &amp; Security.</li><li>If others will connect to this Mac, allow Screen Recording and Accessibility in the same place and reopen the program.</li></ol>
+      <p>These two permissions are asked for again after an update. The macOS version is in a trial stage.</p>
+      <h3>Linux</h3>
+      <p>There is one file for every distribution. In the folder you downloaded it to, type this in a terminal:</p><div class="code"><code>chmod +x RivaDesk-Linux.AppImage &amp;&amp; ./RivaDesk-Linux.AppImage</code><button type="button">Copy</button></div>
+      <p>You can also do it from the file manager: right-click the file, allow running it in its properties, then double-click. It's added to the app menu at first launch. Keep the file in a folder where it can stay.</p>
+      <p>If you installed a deb or rpm before, first remove it with <code>sudo apt remove rivadesk</code> or <code>sudo dnf remove rivadesk</code>. Your settings and ID are kept.</p>
+      <h3>Android</h3>
+      <ol><li>Download the APK file to the phone and open it.</li><li>If the phone asks, give your browser permission to “install unknown apps”.</li></ol>
+    </section>
+    <section id="guncelleme"><h2>Updating</h2>
+      <p>Riva Desk checks for new versions itself and shows a notification when there is one. Nothing is downloaded unless you ask. When you press “Update”, it downloads the file, verifies it, replaces the old one and reopens. Your settings, ID and list are kept.</p>
+      <p>This came with 0.7.0. If you use 0.6.0 or earlier, download the new version from the site once. You can turn the check off in Settings.</p>
+      <p>On Android, the phone asks you once to let Riva Desk install apps.</p>
+    </section>
+    <section id="baglanti"><h2>First connection</h2>
+      <p>If both devices are on the same Wi-Fi or wired network, nothing else needs to be set up.</p>
+      <ol><li>Open Riva Desk on the other computer. The blue card shows the “Local network address” and the password.</li><li>Enter these on your own device and press Connect.</li><li>When “Accept” is pressed in the window on the other side, the screen opens.</li></ol>
+      <p>In a Wayland session on Linux, the system also asks what to share. To use the mouse, turn on remote interaction in that window too.</p>
+    </section>
+    <section id="internet"><h2>Connecting over the internet</h2>
+      <p>Nothing to set up. Once the program is online, your 9-digit ID appears on the blue card on the home screen.</p>
+      <ol><li>Ask the other side for their ID and password. “Copy invitation” puts both in a single message.</li><li>Enter the ID and password and press Connect.</li><li>When the other side presses “Accept”, the screen opens.</li></ol>
+      <p>Devices mostly connect directly to each other. If the network doesn't allow it, the encrypted data goes through a shared relay. The shared relay is slow: the picture slows down noticeably and the program tells you so on the screen. In that case set the resolution to 720p or 480p, or connect one of the devices to another network, such as your phone's internet. The relay can't see the content, but it sees the devices' IP addresses and how much data is transferred. These relays are run by the team behind the open source project iroh (n0.computer).</p>
+      <h3>Your own relay (optional)</h3>
+      <p>If you have a Linux server, you can send all traffic through it. Run this command on the server:</p>
+      <div class="code"><code>curl -fsSL https://rivadesk.vercel.app/kur.sh | sudo bash</code><button type="button">Copy</button></div>
+      <p>Open TCP port 7419 and enter the server's address in the “Relay server” field in Settings on each device. Computers get a new ID on that server. Don't delete the <code>/var/lib/rivadesk</code> folder on the server, or the IDs will change.</p>
+    </section>
+    <section id="telefon"><h2>Connecting from a computer to a phone</h2>
+      <p>You can see and control an Android phone's screen from a computer or another phone. The phone needs 0.9.0 or newer.</p>
+      <ol><li>Open Riva Desk on the phone and go to the “This phone” tab.</li><li>Tap “Remote touch” and turn on “Riva Desk remote touch” in the settings that open. On Samsung, go to “Installed apps” first. You only need to do this once.</li><li>Go back, tap “Start sharing” and allow screen sharing.</li><li>Enter the address and password shown into Riva Desk on the computer and press Connect.</li><li>Tap “Accept” on the phone.</li></ol>
+      <h3>A “Restricted setting” warning appears</h3><p>Android 13 and later block this permission at first for apps installed from a website. On the phone open Settings, Apps, Riva Desk, choose “Allow restricted settings” from the three dots at the top right, and repeat step 2.</p>
+      <h3>Using it from the computer</h3><p>Left-click taps, holding and dragging swipes, and the wheel scrolls. Right-click or Esc goes back, the middle button goes home. If the phone's screen is off, the first click turns it on. To type, first click the text box on the phone.</p>
+      <p>If remote touch is off, the screen can only be watched. Protected screens such as banking apps look black. On newer phones, sharing ends when the screen locks and you need to start it again.</p>
+    </section>
+    <section id="tarayici"><h2>From a browser</h2>
+      <p>On a device without the program, open the <a href="baglan.html">Connect from your browser</a> page and enter the ID and password. Riva Desk must be open and online on the device you connect to.</p>
+      <ol><li>An up-to-date Chrome or Edge is recommended.</li><li>On a phone, a tap clicks, a long press right-clicks, and two fingers scroll or zoom.</li><li>Picture, keys, clipboard, sound, chat and drawing work. Use the folder button to download the other side's files or send files there. Folders are downloaded as a single zip, and a browser can download at most 2 GB.</li></ol>
+      <p>The session starts on a shared relay and moves to a direct path between the two devices within seconds. If the line at the top says “direct”, you're on the fast path. If it stays on “relay”, one of the networks doesn't allow a direct path or Riva Desk on the other device is older than 0.10.0; the picture is slow then.</p>
+    </section>
+    <section id="onaysiz"><h2>Connecting to your own computer without approval</h2>
+      <p>For a computer nobody sits at, set a permanent password in Settings and turn on accepting without asking and starting with the system. Pick a long password you don't use anywhere else: anyone who knows it can connect.</p>
+    </section>
+    <section id="yonetici"><h2>Administrator approval and the lock screen on Windows</h2>
+      <p>Windows doesn't show administrator prompts and the lock screen to ordinary programs. To see and use them remotely, install once on the computer you'll connect to (0.8.0 or newer):</p>
+      <ol><li>In Settings, find “Administrator windows and lock screen” and press “Install”.</li><li>Give the administrator approval Windows asks for. The program reopens and your ID and settings stay the same. If the firewall asks again, allow it.</li><li>Try the lock screen yourself if you like: while connected, lock it from the three-dot menu, then type the password to unlock it.</li></ol>
+      <p>After installing, updates also ask for administrator approval. You can remove it with “Uninstall” in the same place or from Windows' list of apps. The first sign-in screen after the computer starts can't be seen, because Riva Desk starts together with your session.</p>
+    </section>
+    <section id="oturum"><h2>Session tools</h2>
+      <p>Most of these need 0.7.0 or newer on both devices. Drawing and blanking need 0.11.0.</p>
+      <table class="tb"><tr><td>Resolution</td><td>Choose 480p, 720p, 1080p, 1440p or Original from the quality menu on the top bar. The picture can't be larger than the other screen's own resolution. Your choice is kept for the next session.</td></tr><tr><td>Files</td><td>Opens the other computer's folders. You can download files or folders, or send to the open folder.</td></tr><tr><td>Printing</td><td>In the Files window, press the printer button next to a document. The file is downloaded and sent to your own computer's printer. Your printer doesn't show up in the “Print” window of a program on the other side.</td></tr><tr><td>Drawing</td><td>While the pen button is on, hold the mouse and draw on the other screen; the other side sees it too. Lines disappear after a few seconds and Esc puts the pen down. It doesn't work if the other computer is a Mac or uses a Wayland session on Linux.</td></tr><tr><td>Blanking the screen</td><td>It's in the three-dot menu. The other computer's screen goes black while you keep seeing it. It must first be allowed on that computer in Settings, Security. If someone there presses Esc three times, the connection is cut and the computer is locked. <b>If someone who connects to you as “the bank” or “support” asks for this permission, don't turn it on.</b></td></tr><tr><td>Sound</td><td>The speaker button turns on the other computer's sound. A Mac's sound can't be shared.</td></tr><tr><td>Chat</td><td>Both sides can write. Messages are deleted when the session ends.</td></tr><tr><td>Three-dot menu</td><td>Screenshot, video recording, watch only, lock, restart and shut down.</td></tr><tr><td>Wake up</td><td>It's in a saved computer's menu. You need to be on the same local network and Wake-on-LAN must be on for that computer.</td></tr></table>
+    </section>
+    <section id="kisayol"><h2>Shortcuts</h2>
+      <table class="tb"><tr><td>Shift + F11</td><td>Turns full screen on and off</td></tr><tr><td>Send keys</td><td>Sends keys your own computer would catch, such as Alt + Tab, Alt + F4 and Ctrl + Shift + Esc, to the other side</td></tr><tr><td>Dropping a file on the window</td><td>Sends it to the folder open in the Files window, or to Downloads if that's closed</td></tr></table>
+    </section>
+    <section id="sorun"><h2>Troubleshooting</h2>
+      <h3>The ID number doesn't show up or the site doesn't open</h3><p>Your internet provider may be blocking <code>rivadesk.vercel.app</code>. Connect the computer to your phone's internet and reopen the program. If the number appears there, the problem is your home internet. You can also <a href="https://github.com/utkuince07/RivaDesk/raw/main/yayin/indir/RivaDesk-Windows.zip">download the Windows version from GitHub</a>. If both devices are on the same network, you can connect without an ID using the local network address on the blue card.</p>
+      <h3>I can't connect on the same network</h3><p>TCP 7420 must be open in the other computer's firewall. Guest Wi-Fi networks may keep devices apart; switch to the main network.</p>
+      <h3>It says “Port 7420 is in use by another program”</h3><p>Riva Desk may be open twice. Close the other window.</p>
+      <h3>I can see the screen but the mouse doesn't work</h3><p>“Mouse and keyboard” may be turned off on the other side. Also check the Accessibility permission on a Mac and the remote interaction option on Wayland. If the other side is a phone, “Remote touch” must be on there. For Windows' administrator windows, that computer needs the <a href="#yonetici">installation</a>.</p>
+      <h3>Some letters aren't typed</h3><p>On Linux with Wayland, only letters in that computer's keyboard layout can be typed. For other letters, add and select a layout that has them there.</p>
+      <h3>Your problem isn't listed here?</h3><p>“Report a problem” at the bottom of Settings gathers the details needed; you can copy them or open them on GitHub. You see what will be sent before sending; IDs, passwords and addresses are not included. What you write on GitHub is public.</p>
+      <h3>The picture stutters</h3><p>First update both devices: 0.9.1 makes the picture noticeably faster. If that isn't enough, choose 1080p, 720p or 480p from the quality menu. The “fps” number on the top bar goes up to 60, and 0 is normal while the other screen is still. It stays lower on very large screens and old processors.</p>
+      <h3>The battery drains quickly</h3><p>Update both devices to 0.9.2. You can set the frame rate to 30 from the session menu (the quality menu on a computer). On an Android phone with battery saver on, Riva Desk does this itself. If you share your phone with battery saver on, it may go to sleep while nobody is connected; if connecting is hard then, turn its screen on or turn battery saver off.</p>
+    </section>
+    <section id="veri"><h2>What does the program connect to?</h2>
+      <p>Your password, usage statistics, e-mail or phone number aren't sent anywhere.</p>
+      <table class="tb"><thead><tr><th scope="col">Where</th><th scope="col">When</th><th scope="col">What is sent</th></tr></thead><tbody><tr><td>The computer you connect to</td><td>During the session</td><td>Your device's name, the screen, mouse, keys, clipboard text, sound, chat and the files you transfer. All of it is end-to-end encrypted.</td></tr><tr><td>ID service (rivadesk.vercel.app)</td><td>When the program opens and when you connect with an ID</td><td>A secret code that always gives your device the same number, or the ID you're looking for, and your IP address. Your password isn't sent.</td></tr><tr><td>Update check (rivadesk.vercel.app, or GitHub if it doesn't open)</td><td>Now and then while the program is open</td><td>Only your IP address. Can be turned off in Settings.</td></tr><tr><td>Shared relay (iroh, n0.computer)</td><td>While the program is online</td><td>The devices' IP addresses. If a direct connection can't be made, the encrypted data goes through here too.</td></tr><tr><td>Address lookup (STUN: Cloudflare, Google)</td><td>Only when connecting from a browser</td><td>The two devices' IP addresses. Needed to set up a direct path; nothing else is sent.</td></tr><tr><td>Your own relay</td><td>Only if you set one up</td><td>Traffic goes through your server instead of the shared relay.</td></tr></tbody></table>
+    </section>
+  </div>
+</div></main>
+<footer><div class="in">
+  <div><a class="logo" href="index.html"><img src="../varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a><p>This site uses no cookies and doesn't track visitors.</p>
+    <div class="seg" role="radiogroup" aria-label="Theme"><span class="lqd"><i></i><b></b></span><button type="button" role="radio" aria-checked="false" data-t="light"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#gunes"/></svg>Light</button><button type="button" role="radio" aria-checked="false" data-t="dark"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ay"/></svg>Dark</button><button type="button" role="radio" aria-checked="false" data-t="system"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#ekran"/></svg>System</button></div></div>
+  <div><h3>Download</h3><ul><li><a href="../indir/RivaDesk-Windows.zip" download>Windows</a></li><li><a href="../indir/RivaDesk.apk" download>Android</a></li><li><a href="../indir/RivaDesk-macOS.zip" download>macOS</a></li><li><a href="../indir/RivaDesk-Linux.AppImage" download>Linux</a></li></ul></div>
+  <div><h3>Help</h3><ul><li><a href="yardim.html#kurulum">Installation</a></li><li><a href="yardim.html#baglanti">First connection</a></li><li><a href="baglan.html">Connect from your browser</a></li><li><a href="yardim.html#sorun">Troubleshooting</a></li><li><a href="index.html#yenilikler">What's new</a></li></ul></div>
+  <div><h3>Project</h3><ul><li><a href="https://github.com/utkuince07/RivaDesk">Source code</a></li><li><a href="https://github.com/utkuince07/RivaDesk/tree/main/assets">Open source licenses</a></li></ul></div>
+</div></footer>
+<button class="top" type="button" aria-label="Back to top" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="../varlik/ikon.svg#yukari"/></svg></button>
+</body>
+</html>

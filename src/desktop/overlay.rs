@@ -43,6 +43,7 @@ impl Strokes {
     }
 
     /// Sıradaki silmeye kalan süre.
+    #[cfg(target_os = "linux")]
     fn next(&self) -> Option<Duration> {
         self.0.iter().map(|s| FADE.saturating_sub(s.last.elapsed())).min()
     }

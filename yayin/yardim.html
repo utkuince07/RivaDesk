@@ -18,6 +18,9 @@
 <meta property="og:image:alt" content="Riva Desk: dizüstü bilgisayarda ve telefonda uzak masaüstü">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rivadesk.vercel.app/yardim.html">
+<link rel="alternate" hreflang="tr" href="https://rivadesk.vercel.app/yardim.html">
+<link rel="alternate" hreflang="en" href="https://rivadesk.vercel.app/en/yardim.html">
+<link rel="alternate" hreflang="x-default" href="https://rivadesk.vercel.app/yardim.html">
 <meta name="theme-color" content="#ffffff">
 <script>{let t='light';try{t=localStorage.getItem('riva.tema')||t}catch{}if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="varlik/simge.svg" type="image/svg+xml">
@@ -31,6 +34,7 @@
 <header><div class="in">
   <a class="logo" href="index.html"><img src="varlik/simge.svg" width="36" height="36" alt="">Riva Desk</a>
   <nav id="menu" aria-label="Ana menü"><i class="hov"></i><i class="ind"></i><a href="index.html#kullanim" style="--k:0;--an:nlift"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ekran"/></svg>Kullanım</a><a href="index.html#ozellikler" style="--k:1;--an:nspin"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#yildiz"/></svg>Özellikler</a><a href="index.html#guvenlik" style="--k:2;--an:npulse"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#kalkan"/></svg>Güvenlik</a><a href="yardim.html" style="--k:3;--an:ntilt"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#soru"/></svg>Yardım</a></nav>
+  <a class="dil" href="en/yardim.html" hreflang="en" lang="en" aria-label="English">EN</a>
   <button class="tema" type="button" aria-label="Koyu temaya geç"><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#ay"/></svg><svg class="ic" aria-hidden="true"><use href="varlik/ikon.svg#gunes"/></svg></button>
   <a class="btn" href="index.html#indir">İndir</a>
   <button class="mn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span class="bmi"><i></i><i></i><i></i></span></button>
@@ -81,7 +85,7 @@
     </section>
     <section id="tarayici"><h2>Tarayıcıdan bağlanma</h2>
       <p>Program kurulu olmayan bir cihazdan <a href="baglan.html">Tarayıcıdan bağlan</a> sayfasını açıp kimliği ve parolayı yazın. Bağlanacağınız cihazda Riva Desk açık ve internete bağlı olmalıdır.</p>
-      <ol><li>Güncel Chrome ya da Edge önerilir.</li><li>Telefonda dokunmak tıklar, uzun basmak sağ tıklar, iki parmak kaydırır ya da büyütür.</li><li>Görüntü, tuşlar, pano, ses, sohbet ve dosya gönderme çalışır. Karşıdan dosya almak için programı kullanın.</li></ol>
+      <ol><li>Güncel Chrome ya da Edge önerilir.</li><li>Telefonda dokunmak tıklar, uzun basmak sağ tıklar, iki parmak kaydırır ya da büyütür.</li><li>Görüntü, tuşlar, pano, ses, sohbet ve çizim çalışır. Klasör düğmesinden karşıdaki dosyaları indirir ya da oraya gönderirsiniz. Klasörler tek bir zip olarak iner, tarayıcıya en çok 2 GB indirilebilir.</li></ol>
       <p>Oturum ortak aktarıcıdan başlar, birkaç saniye içinde iki cihaz arasında doğrudan yola geçer. Üstteki satırda “doğrudan” yazıyorsa hızlı yoldasınız. “aktarıcı” yazısı kalıyorsa ağlardan biri doğrudan yola izin vermiyor ya da karşı cihazdaki Riva Desk 0.10.0'dan eskidir; görüntü o zaman yavaştır.</p>
     </section>
     <section id="onaysiz"><h2>Kendi bilgisayarınıza onaysız bağlanma</h2>
@@ -93,8 +97,8 @@
       <p>Kurulumdan sonra güncellemeler de yönetici onayı ister. Aynı bölümdeki “Kaldır” ile ya da Windows'un uygulama listesinden kaldırabilirsiniz. Bilgisayar açıldıktan sonra ilk oturum açma ekranı görülemez, çünkü Riva Desk oturumunuzla birlikte başlar.</p>
     </section>
     <section id="oturum"><h2>Oturum araçları</h2>
-      <p>Bunların çoğu için iki cihazda da 0.7.0 ve üstü gerekir.</p>
-      <table class="tb"><tr><td>Çözünürlük</td><td>Üst çubuktaki kalite menüsünden 480p, 720p, 1080p, 1440p ya da Özgün seçin. Görüntü karşı ekranın kendi çözünürlüğünden büyük olamaz. Seçiminiz sonraki oturumda da geçerlidir.</td></tr><tr><td>Dosyalar</td><td>Karşı bilgisayarın klasörlerini açar. Dosya ya da klasör indirebilir, açık olan klasöre gönderebilirsiniz.</td></tr><tr><td>Ses</td><td>Hoparlör düğmesi karşı bilgisayarın sesini açar. Mac'in sesi paylaşılamaz.</td></tr><tr><td>Sohbet</td><td>İki taraf da yazabilir. Yazılanlar oturum bitince silinir.</td></tr><tr><td>Üç nokta menüsü</td><td>Ekran görüntüsü, videoya kaydetme, yalnızca izleme, kilitleme, yeniden başlatma ve kapatma.</td></tr><tr><td>Uyandır</td><td>Kayıtlı bilgisayarın menüsündedir. Aynı yerel ağda olmanız ve o bilgisayarda Wake-on-LAN'ın açık olması gerekir.</td></tr></table>
+      <p>Bunların çoğu için iki cihazda da 0.7.0 ve üstü gerekir. Çizim ve karartma için 0.11.0 gerekir.</p>
+      <table class="tb"><tr><td>Çözünürlük</td><td>Üst çubuktaki kalite menüsünden 480p, 720p, 1080p, 1440p ya da Özgün seçin. Görüntü karşı ekranın kendi çözünürlüğünden büyük olamaz. Seçiminiz sonraki oturumda da geçerlidir.</td></tr><tr><td>Dosyalar</td><td>Karşı bilgisayarın klasörlerini açar. Dosya ya da klasör indirebilir, açık olan klasöre gönderebilirsiniz.</td></tr><tr><td>Yazdırma</td><td>Dosyalar penceresinde belgenin yanındaki yazıcı düğmesine basın. Dosya iner ve kendi bilgisayarınızın yazıcısına gönderilir. Karşıdaki bir programın “Yazdır” penceresinde sizin yazıcınız görünmez.</td></tr><tr><td>Çizim</td><td>Kalem düğmesi açıkken fareyi basılı tutup karşı ekranın üstüne çizersiniz, karşı taraf da görür. Çizgiler birkaç saniyede silinir, Esc kalemi bırakır. Karşı bilgisayar Mac ise ya da Linux'ta Wayland oturumundaysa çalışmaz.</td></tr><tr><td>Ekranı karartma</td><td>Üç nokta menüsündedir. Karşı bilgisayarın ekranı kararır, siz görmeyi sürdürürsünüz. Önce o bilgisayarda Ayarlar, Güvenlik bölümünden izin verilmelidir. Oradaki kişi Esc'ye üç kez basarsa bağlantı kesilir ve bilgisayar kilitlenir. <b>Size “banka” ya da “destek” diyerek bağlanan biri bu izni isterse açmayın.</b></td></tr><tr><td>Ses</td><td>Hoparlör düğmesi karşı bilgisayarın sesini açar. Mac'in sesi paylaşılamaz.</td></tr><tr><td>Sohbet</td><td>İki taraf da yazabilir. Yazılanlar oturum bitince silinir.</td></tr><tr><td>Üç nokta menüsü</td><td>Ekran görüntüsü, videoya kaydetme, yalnızca izleme, kilitleme, yeniden başlatma ve kapatma.</td></tr><tr><td>Uyandır</td><td>Kayıtlı bilgisayarın menüsündedir. Aynı yerel ağda olmanız ve o bilgisayarda Wake-on-LAN'ın açık olması gerekir.</td></tr></table>
     </section>
     <section id="kisayol"><h2>Kısayollar</h2>
       <table class="tb"><tr><td>Shift + F11</td><td>Tam ekranı açar, kapatır</td></tr><tr><td>Tuş gönder</td><td>Alt + Tab, Alt + F4, Ctrl + Shift + Esc gibi, kendi bilgisayarınızın yakalayacağı tuşları karşıya yollar</td></tr><tr><td>Dosyayı pencereye bırakmak</td><td>Dosyalar penceresinde açık olan klasöre, kapalıysa İndirilenler klasörüne gönderir</td></tr></table>
@@ -105,6 +109,7 @@
       <h3>“Port 7420 başka bir programda açık” yazıyor</h3><p>Riva Desk iki kez açılmış olabilir. Diğer pencereyi kapatın.</p>
       <h3>Ekranı görüyorum ama fare çalışmıyor</h3><p>Karşı tarafta “Fare ve klavye” izni kapalı olabilir. Mac'te Erişilebilirlik iznini, Wayland'da uzaktan etkileşim seçeneğini de kontrol edin. Karşısı telefonsa orada “Uzaktan dokunma” açık olmalı. Windows'un yönetici pencereleri için o bilgisayarda <a href="#yonetici">kurulum</a> gerekir.</p>
       <h3>Bazı harfler yazılmıyor</h3><p>Wayland kullanan Linux'ta yalnızca o bilgisayarın klavye düzenindeki harfler yazılabilir. Türkçe harfler için orada Türkçe klavye düzenini ekleyip seçin.</p>
+      <h3>Sorununuz burada yok mu?</h3><p>Programda Ayarlar'ın altındaki “Sorun bildir” gereken bilgileri toplar, kopyalayabilir ya da GitHub'da açabilirsiniz. Göndermeden önce ne gideceğini görürsünüz; kimlik, parola ve adresler eklenmez. GitHub'a yazdığınız herkese açıktır.</p>
       <h3>Görüntü takılıyor</h3><p>Önce iki cihazı da güncelleyin: 0.9.1 görüntüyü belirgin biçimde hızlandırır. Yetmezse kalite menüsünden 1080p, 720p ya da 480p seçin. Üst çubuktaki “kare/sn” sayısı en çok 60 olur, karşı ekran dururken 0 görünmesi normaldir. Çok büyük ekranlarda ve eski işlemcilerde sayı daha düşük kalır.</p>
       <h3>Pil çabuk bitiyor</h3><p>İki cihazı da 0.9.2 sürümüne güncelleyin. Oturum menüsünden (bilgisayarda kalite menüsünden) kare hızını 30 yapabilirsiniz. Android telefonda sistemin pil tasarrufu açıkken Riva Desk bunu kendisi yapar. Telefonunuzu paylaşıyorsanız ve pil tasarrufu açıksa, bağlı kimse yokken telefon uykuya geçebilir; o sırada bağlanmak zor olursa ekranını açın ya da pil tasarrufunu kapatın.</p>
     </section>

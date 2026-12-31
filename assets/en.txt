@@ -2144,3 +2144,12 @@ Screenshot saved to the gallery
 
 Tarayıcıdan bağlan | Riva Desk
 Connect from your browser | Riva Desk
+
+Önce süren aktarım bitsin
+Wait for the current transfer to finish
+
+Tarayıcıya en çok 2 GB indirilebilir, daha büyüğü için programı kullanın
+The browser can download at most 2 GB; use the program for larger files
+
+Bağlantı koptu
+Connection lost
