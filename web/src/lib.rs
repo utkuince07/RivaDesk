@@ -94,12 +94,14 @@ impl Link {
     }
 
     /// Dosyanın başı, parçası ya da sonu; sıra gelene kadar bekletir. Oturum kapandıysa `false`.
-    pub async fn put(&self, json: Option<String>, chunk: Vec<u8>) -> Result<bool, JsError> {
+    /// Söz `Link`e bağlı değildir: aktarım sürerken de oturum kapatılabilir (`free`).
+    pub fn put(&self, json: Option<String>, chunk: Vec<u8>) -> Result<js_sys::Promise, JsError> {
         let m = match json {
             Some(j) => serde_json::from_str(&j)?,
             None => ToHost::FileChunk(chunk),
         };
-        Ok(self.bulk.send(m).await.is_ok())
+        let bulk = self.bulk.clone();
+        Ok(wasm_bindgen_futures::future_to_promise(async move { Ok(bulk.send(m).await.is_ok().into()) }))
     }
 }
 

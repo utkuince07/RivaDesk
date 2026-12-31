@@ -246,7 +246,7 @@ const on = {
   latency(me, ms) { me.latency = ms; },
   notice(me, x) {
     note(t(x));
-    if (x.startsWith('Dosya kaydedildi') && !$('dosyalar').hidden) go(me.folder?.path ?? '');
+    if (/^Dosya kaydedildi/.test(x) && !$('dosyalar').hidden) go(me.folder?.path ?? '');
   },
   blank(me, on) {
     $('karart').ariaPressed = on;
