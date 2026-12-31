@@ -2153,3 +2153,6 @@ The browser can download at most 2 GB; use the program for larger files
 
 Bağlantı koptu
 Connection lost
+
+ornek.com
+example.com

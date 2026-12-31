@@ -423,6 +423,7 @@ public final class MainActivity extends Activity {
         EditText text = ui.input("", Core.report(system, lastError, names.toString()), false);
         text.setSingleLine(false);
         text.setTextSize(13);
+        text.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         LinearLayout col = ui.column();
         col.addView(ui.label("Yalnızca aşağıdakiler gönderilir. İsterseniz düzeltin ya da silin; GitHub'da herkes görebilir.",
                 14, ui.muted, false), ui.wide(0));
@@ -459,7 +460,8 @@ public final class MainActivity extends Activity {
 
         col.addView(ui.label("Dil", 15, ui.text, true), ui.wide(16));
         RadioGroup lang = new RadioGroup(this);
-        lang.setOrientation(LinearLayout.HORIZONTAL);
+        // Üçü yan yana dar telefonlara sığmaz.
+        lang.setOrientation(LinearLayout.VERTICAL);
         String[] codes = {"", "tr", "en"};
         choices(lang, new String[] {"Otomatik", "Türkçe", "English"}, 200, java.util.Arrays.asList(codes).indexOf(store.lang()));
         col.addView(lang, ui.wide(2));
