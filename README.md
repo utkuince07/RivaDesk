@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://rivadesk.vercel.app/">Web sitesi</a> ·
+  <a href="https://rivadesk.vercel.app/baglan.html">Tarayıcıdan bağlan</a> ·
   <a href="https://rivadesk.vercel.app/yardim.html">Yardım</a> ·
   <a href="#kurulum">Kurulum</a> ·
   <a href="docs/gelistirme.md">Geliştirme</a>
@@ -20,7 +21,8 @@
 
 Rust ile yazılmış uzak masaüstü programı. Bilgisayarlarda aynı program hem yardım alan hem yardım
 eden tarafta çalışır. Android uygulaması da iki yönlüdür: telefondan bilgisayara, bilgisayardan ya da
-başka bir telefondan bu telefona bağlanılır. Üyelik ve süre sınırı yok.
+başka bir telefondan bu telefona bağlanılır. Bağlanan taraf isterse program kurmadan tarayıcıyı
+kullanır. Üyelik ve süre sınırı yok.
 
 ## Nasıl çalışır?
 
@@ -45,7 +47,7 @@ Kendi bilgisayarınıza sabit parola koyarsanız, başında kimse yokken de bağ
 |---|---|
 | **Çözünürlük** | 480p, 720p, 1080p, 1440p ya da özgün |
 | **Akıcı görüntü** | Saniyede 60 kareye kadar VP9 video; hız hattınıza göre ayarlanır, ekran durunca görüntü keskinleşir |
-| **Tarayıcıdan bağlanma** | [rivadesk.vercel.app/baglan.html](https://rivadesk.vercel.app/baglan.html): program kurmadan izleme ve kontrol, pano, ses, sohbet, dosya gönderme. Aktarıcıdan başlar, birkaç saniyede doğrudan yola (WebRTC, `src/rtc.rs`) geçer; ağ izin vermezse aktarıcıda kalır ve yavaştır. Çekirdeği `web/` |
+| **Tarayıcıdan bağlanma** | Program kurmadan izleme ve kontrol, pano, ses, sohbet, dosya gönderme ([ayrıntılar](#program-kurmadan-tarayıcıdan)) |
 | **Az pil** | Duran ekran yeniden kopyalanmaz ve gönderilmez; istenirse kare hızı 30 ile sınırlanır, Android'de pil tasarrufu açıkken bu kendiliğinden olur |
 | **Dosyalar** | Karşı bilgisayarın klasörlerinde gezinme, iki yönlü dosya ve klasör aktarımı |
 | **Ses** | Windows ve Linux bilgisayarda çalan sesi duyma |
@@ -54,6 +56,19 @@ Kendi bilgisayarınıza sabit parola koyarsanız, başında kimse yokken de bağ
 | **Güncelleme** | Yeni sürümü bildirir; siz isteyince indirir, SHA-256 ile doğrular ve kurar |
 | **Kesintide geri dönme** | İnternet koparsa 15 dakika içinde yeniden onay istemeden bağlanır |
 | **Diğer** | Ortak metin panosu, çoklu monitör, tam ekran, yalnızca izleme, koyu ve açık tema |
+
+### Program kurmadan, tarayıcıdan
+
+[![Tarayıcı penceresinde uzak bilgisayarın masaüstü](docs/resim/tarayici.webp)](https://rivadesk.vercel.app/baglan.html)
+
+[rivadesk.vercel.app/baglan.html](https://rivadesk.vercel.app/baglan.html) sayfasını açıp kimliği ve
+parolayı yazın; Riva Desk yalnızca bağlanılacak cihazda kurulu olur. Güncel Chrome ya da Edge önerilir,
+Safari ve Firefox henüz denenmedi.
+
+Oturum aktarıcıdan başlar, birkaç saniyede iki cihaz arasında doğrudan yola (WebRTC) geçer. İki ev ağının
+benzetildiği denemede hareketli görüntü doğrudan yolda yaklaşık 55, aktarıcıda yaklaşık 2 kare/sn çıktı.
+Üstteki satırda “aktarıcı” yazısı kalıyorsa ağlardan biri doğrudan yola izin vermiyor ya da karşıdaki
+sürüm 0.10.0'dan eskidir. Kodu: `web/` (WebAssembly çekirdeği) ve `src/rtc.rs`.
 
 ### Bilgisayarlarınız bir arada
 
