@@ -196,7 +196,7 @@ const on = {
     // Sıradaki kareler eski boyuttadır: değişim de sıraya girer.
     me.queue = me.queue.then(() => {
       if (s !== me || (me.w === w && me.h === h)) return;
-      Object.assign(me, { w, h });
+      Object.assign(me, { w, h, renew: true });
       Object.assign(canvas, { width: w, height: h });
       fit();
     });
@@ -252,6 +252,9 @@ const on = {
 /** VP9 karesini çözüp yalnızca değişen bölgelerini çizer. */
 async function film(me, data, areas) {
   const key = !(data[0] & 4);
+  // Safari'nin çözücüsü boyut değişse de ilk boyutta kalır: yeni boyut yeni çözücüyle başlar.
+  if (key && me.renew) { me.decoder?.close(); me.decoder = null; }
+  if (key) me.renew = false;
   if (!me.decoder) {
     if (!key) throw Error('ara kareyle başladı');
     const d = me.decoder = new VideoDecoder({ output: f => me.got?.(f), error: e => me.lost?.(e) });

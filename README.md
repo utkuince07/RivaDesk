@@ -63,7 +63,7 @@ Kendi bilgisayarınıza sabit parola koyarsanız, başında kimse yokken de bağ
 
 [rivadesk.vercel.app/baglan.html](https://rivadesk.vercel.app/baglan.html) sayfasını açıp kimliği ve
 parolayı yazın; Riva Desk yalnızca bağlanılacak cihazda kurulu olur. Güncel Chrome ya da Edge önerilir,
-Safari ve Firefox henüz denenmedi.
+Firefox'ta da denendi. Safari'nin kendisi denenmedi, yalnızca Linux'taki motoru (WebKit).
 
 Oturum aktarıcıdan başlar, birkaç saniyede iki cihaz arasında doğrudan yola (WebRTC) geçer. İki ev ağının
 benzetildiği denemede hareketli görüntü doğrudan yolda yaklaşık 55, aktarıcıda yaklaşık 2 kare/sn çıktı.
