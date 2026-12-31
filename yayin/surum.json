@@ -2,23 +2,23 @@
  "dosyalar": {
   "windows": {
    "yol": "indir/RivaDesk-Windows.zip",
-   "boyut": 13896608,
-   "sha256": "826c1c03d07e7742510b0d8f110d46ed0d3b5481fcc77cceb818215c94d5146b"
+   "boyut": 14067235,
+   "sha256": "c99f1e47742f041837ab57c52a77eea382a3e7f3400023a08e4c54ded900e8c7"
   },
   "macos": {
    "yol": "indir/RivaDesk-macOS.zip",
-   "boyut": 25639788,
-   "sha256": "fdb0fc44dcb5cdc0136baff85bc5a745b7e7b3d02ab7e3c3d42a384028359ce3"
+   "boyut": 25819729,
+   "sha256": "d5eb96f79e91011ee4437f6c25bef7ed7a335032e122be8b85a0a648f67337b4"
   },
   "android": {
    "yol": "indir/RivaDesk.apk",
-   "boyut": 42382810,
-   "sha256": "c3e8df0fe402945fbe175ad71eaa47d3b2216bb1db803246f254f2b673076aff"
+   "boyut": 42706394,
+   "sha256": "3d9a3cbab7e0e80d158c566f2f45bd85264cbe9203b028e941b786a9547ad2d7"
   },
   "linux": {
    "yol": "indir/RivaDesk-Linux.AppImage",
-   "boyut": 17877496,
-   "sha256": "fbcb990d472616a822602da8ee2ffa627a451e8f46be9b5dc537ee56f567a422"
+   "boyut": 17959416,
+   "sha256": "a1f24b9b40f4e2c52e8219d16d680c7239f301cc0f155f0558125dd7010e8239"
   }
  },
  "surumler": [
