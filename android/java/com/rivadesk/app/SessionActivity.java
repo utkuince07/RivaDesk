@@ -60,6 +60,10 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
     private int mods, monitors = 1;
     /** Karşı taraf 0.7 ve sonrası: çözünürlük, ses, sohbet, dosyalar. */
     private boolean modern, sound;
+    /** Karşı tarafın protokol sürümü ve ekranının karartılmış olup olmadığı. */
+    private int level;
+    private boolean blank;
+    private View penOff;
     private Speaker speaker;
     private JSONArray chat = new JSONArray();
     private int chatSeen;
@@ -144,7 +148,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
         FrameLayout h = new FrameLayout(this);
         h.setBackground(ui.ripple(ui.box(0xb0191d26, 14, 0x40ffffff), 14));
         h.addView(up, new FrameLayout.LayoutParams(ui.dp(56), ui.dp(48)));
-        h.setContentDescription("Araç çubuğunu göster");
+        h.setContentDescription(Ui.t("Araç çubuğunu göster"));
         ui.button(h, () -> toolbar(true));
         h.setVisibility(View.GONE);
         handle = h;
@@ -152,6 +156,13 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         at.bottomMargin = ui.dp(8);
         stage.addView(handle, at);
+
+        penOff = ui.action("Çizimi bitir", true, () -> pen(false));
+        penOff.setVisibility(View.GONE);
+        FrameLayout.LayoutParams top = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        top.topMargin = ui.dp(12);
+        stage.addView(penOff, top);
 
         LinearLayout root = ui.column();
         root.setBackgroundColor(Color.BLACK);
@@ -223,9 +234,16 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
         if (!on) keyRow.setVisibility(View.GONE);
     }
 
+    /** Açıkken tek parmak, karşı ekranın üstüne çizer. */
+    private void pen(boolean on) {
+        view.pen = on;
+        penOff.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (on) toast("Parmağınızla çizin. Çizgiler birkaç saniye sonra silinir.");
+    }
+
     private void showMode() {
         modeButton.setText(String.valueOf(view.direct ? Ui.TAP : Ui.CURSOR));
-        modeButton.setContentDescription(view.direct ? "Kip: doğrudan dokunma" : "Kip: dokunmatik yüzey");
+        modeButton.setContentDescription(Ui.t(view.direct ? "Kip: doğrudan dokunma" : "Kip: dokunmatik yüzey"));
     }
 
     private View specialKeys() {
@@ -301,7 +319,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
     private void menu(View at) {
         PopupMenu m = new PopupMenu(this, at);
         if (modern) {
-            SubMenu r = m.getMenu().addSubMenu("Çözünürlük");
+            SubMenu r = m.getMenu().addSubMenu(Ui.t("Çözünürlük"));
             int[] sizes = {0, 1440, 1080, 720, 480};
             for (int n : sizes) {
                 choice(r, n == 0 ? "Özgün" : n + "p", store.limit() == n, () -> {
@@ -311,7 +329,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             }
         }
         if (modern) {
-            SubMenu r = m.getMenu().addSubMenu("Kare hızı");
+            SubMenu r = m.getMenu().addSubMenu(Ui.t("Kare hızı"));
             int[] rates = {0, 30};
             for (int n : rates) {
                 choice(r, n == 0 ? "60 (en akıcı)" : "30 (az pil harcar)", store.rate() == n, () -> {
@@ -320,7 +338,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
                 });
             }
         }
-        SubMenu q = m.getMenu().addSubMenu("Sıkıştırma");
+        SubMenu q = m.getMenu().addSubMenu(Ui.t("Sıkıştırma"));
         String[] names = {"Hızlı (yavaş bağlantı)", "Dengeli", "En iyi görüntü"};
         for (int i = 0; i < 3; i++) {
             int n = i;
@@ -330,7 +348,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             });
         }
         if (monitors > 1) {
-            SubMenu s = m.getMenu().addSubMenu("Ekran değiştir");
+            SubMenu s = m.getMenu().addSubMenu(Ui.t("Ekran değiştir"));
             for (int i = 0; i < monitors; i++) {
                 int n = i;
                 on(s, "Ekran " + (i + 1), () -> Core.monitor(session, n));
@@ -340,14 +358,19 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             on(m.getMenu(), sound ? "Sesi kapat" : "Sesi aç", this::toggleSound);
             on(m.getMenu(), "Sohbet", this::openChat);
             on(m.getMenu(), files(), this::openFiles);
+            if (level >= 8) {
+                on(m.getMenu(), view.pen ? "Çizimi bitir" : "Karşı ekranın üstüne çiz", () -> pen(!view.pen));
+                if (!view.phone) on(m.getMenu(), blank ? "Karşı ekranı geri aç" : "Karşı ekranı karart",
+                        () -> Core.blank(session, !blank));
+            }
             if (view.phone) {
                 on(m.getMenu(), "Bildirimleri aç", () -> Core.key(session, Core.META, Core.SHIFT));
                 on(m.getMenu(), "Karşı telefonu kilitle", () -> Core.power(session, Core.LOCK));
             } else {
-                SubMenu s = m.getMenu().addSubMenu("Bilgisayarı kilitle veya kapat");
+                SubMenu s = m.getMenu().addSubMenu(Ui.t("Bilgisayarı kilitle veya kapat"));
                 on(s, "Kilitle", () -> Core.power(session, Core.LOCK));
-                on(s, "Yeniden başlat", () -> askPower("yeniden başlatılsın", Core.RESTART));
-                on(s, "Kapat", () -> askPower("kapatılsın", Core.SHUT_DOWN));
+                on(s, "Yeniden başlat", () -> askPower(name + " yeniden başlatılsın mı?", Core.RESTART));
+                on(s, "Kapat", () -> askPower(name + " kapatılsın mı?", Core.SHUT_DOWN));
             }
         }
         on(m.getMenu(), "Dosya gönder", () -> {
@@ -366,22 +389,22 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
     }
 
     private static void on(Menu m, String name, Runnable tap) {
-        m.add(name).setOnMenuItemClickListener(i -> {
+        m.add(Ui.t(name)).setOnMenuItemClickListener(i -> {
             tap.run();
             return true;
         });
     }
 
     private static void choice(SubMenu m, String name, boolean on, Runnable tap) {
-        m.add(0, 0, 0, name).setCheckable(true).setChecked(on).setOnMenuItemClickListener(i -> {
+        m.add(0, 0, 0, Ui.t(name)).setCheckable(true).setChecked(on).setOnMenuItemClickListener(i -> {
             tap.run();
             return true;
         });
     }
 
     private void askPower(String what, int code) {
-        dialog().setMessage(name + " " + what + " mı? Kaydedilmemiş işler kaybolur.").setNegativeButton("Vazgeç", null)
-                .setPositiveButton("Evet", (d, w) -> Core.power(session, code)).show();
+        dialog().setMessage(Ui.t(what) + " " + Ui.t("Kaydedilmemiş işler kaybolur.")).setNegativeButton(Ui.t("Vazgeç"), null)
+                .setPositiveButton(Ui.t("Evet"), (d, w) -> Core.power(session, code)).show();
     }
 
     // ---- Ses ----
@@ -472,7 +495,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
         for (int i = 0; i < chat.length(); i++) {
             JSONArray l = chat.optJSONArray(i);
             boolean mine = l.optBoolean(0);
-            TextView t = ui.label(l.optString(1), 15, mine ? Color.WHITE : ui.text, false);
+            TextView t = ui.label(Ui.RAW + l.optString(1), 15, mine ? Color.WHITE : ui.text, false);
             t.setPadding(ui.dp(12), ui.dp(9), ui.dp(12), ui.dp(9));
             t.setBackground(ui.box(mine ? ui.accent : 0xff252b37, 12, 0));
             t.setTextIsSelectable(true);
@@ -494,7 +517,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
         f.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(4));
         f.addView(body, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 getResources().getDisplayMetrics().heightPixels * 55 / 100));
-        AlertDialog d = dialog().setTitle(title).setView(f).setPositiveButton("Kapat", null)
+        AlertDialog d = dialog().setTitle(Ui.t(title)).setView(f).setPositiveButton(Ui.t("Kapat"), null)
                 .setOnDismissListener(x -> closed.run()).create();
         d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         d.show();
@@ -536,7 +559,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             return;
         }
         folder = path;
-        fileTitle.setText(path.isEmpty() ? "Başlangıç yerleri" : path);
+        fileTitle.setText(path.isEmpty() ? Ui.t("Başlangıç yerleri") : path);
         JSONArray list = l.getJSONArray("entries");
         if (list.length() == 0) fileRows.addView(ui.label("Klasör boş", 14, ui.muted, false), ui.wide(12));
         // Telefonda binlerce satır işe yaramaz; en baştakiler gösterilir.
@@ -550,15 +573,15 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             row.setBackground(ui.ripple(null, 10));
             row.addView(ui.icon(dir ? Ui.FOLDER : Ui.PAGE, 21, dir ? ui.accentText : ui.muted),
                     new LinearLayout.LayoutParams(ui.dp(40), ui.dp(48)));
-            row.addView(Ui.oneLine(ui.label(title, 15, ui.text, false)), ui.rest());
+            row.addView(Ui.oneLine(ui.label(path.isEmpty() ? title : Ui.RAW + title, 15, ui.text, false)), ui.rest());
             if (!dir) {
                 row.addView(ui.label(android.text.format.Formatter.formatShortFileSize(this, e.getLong("size")), 12, ui.muted, false));
             }
             Runnable get = () -> Core.get(session, file);
             if (!path.isEmpty()) row.addView(ui.iconButton(Ui.DOWNLOAD, title + " indir", ui.muted, get));
             ui.button(row, dir ? () -> Core.list(session, file) : () ->
-                    dialog().setMessage(title + " telefona indirilsin mi?").setNegativeButton("Vazgeç", null)
-                            .setPositiveButton("İndir", (d, w) -> get.run()).show());
+                    dialog().setMessage(Ui.t(title + " telefona indirilsin mi?")).setNegativeButton(Ui.t("Vazgeç"), null)
+                            .setPositiveButton(Ui.t("İndir"), (d, w) -> get.run()).show());
             fileRows.addView(row);
         }
         if (list.length() > max) {
@@ -576,27 +599,27 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
 
     private void help() {
         if (view.phone) {
-            dialog().setTitle("Dokunma hareketleri").setMessage(
-                    "Parmağınız karşı telefona olduğu gibi geçer: dokunun, basılı tutun, kaydırın.\n\n"
-                    + "Yakınlaştırma: iki parmakla kıstırın\n"
-                    + "Geri, ana ekran ve son uygulamalar alttaki düğmelerdedir.\n\n"
-                    + "Dokunmalar geçmiyorsa karşı telefonda Riva Desk > Bu telefon > Uzaktan dokunma kapalıdır.")
-                    .setPositiveButton("Tamam", null).show();
+            dialog().setTitle(Ui.t("Dokunma hareketleri")).setMessage(
+                    Ui.t("Parmağınız karşı telefona olduğu gibi geçer: dokunun, basılı tutun, kaydırın.") + "\n\n"
+                    + Ui.t("Yakınlaştırma: iki parmakla kıstırın") + "\n"
+                    + Ui.t("Geri, ana ekran ve son uygulamalar alttaki düğmelerdedir.") + "\n\n"
+                    + Ui.t("Dokunmalar geçmiyorsa karşı telefonda Riva Desk > Bu telefon > Uzaktan dokunma kapalıdır."))
+                    .setPositiveButton(Ui.t("Tamam"), null).show();
             return;
         }
-        dialog().setTitle("Dokunma hareketleri").setMessage(
-                "Tıklama: bir kez dokunun\n"
-                + "Sağ tık: uzun basın veya iki parmakla dokunun\n"
-                + "Sürükleme: iki kez dokunup ikincisinde basılı tutun\n"
-                + "Sayfa kaydırma: iki parmakla kaydırın\n"
-                + "Yakınlaştırma: iki parmakla kıstırın\n\n"
-                + "Araç çubuğundaki imleç düğmesi iki kip arasında geçiş yapar: parmağınız imleci kaydırır "
-                + "ya da dokunduğunuz yere tıklanır.").setPositiveButton("Tamam", null).show();
+        dialog().setTitle(Ui.t("Dokunma hareketleri")).setMessage(
+                Ui.t("Tıklama: bir kez dokunun") + "\n"
+                + Ui.t("Sağ tık: uzun basın veya iki parmakla dokunun") + "\n"
+                + Ui.t("Sürükleme: iki kez dokunup ikincisinde basılı tutun") + "\n"
+                + Ui.t("Sayfa kaydırma: iki parmakla kaydırın") + "\n"
+                + Ui.t("Yakınlaştırma: iki parmakla kıstırın") + "\n\n"
+                + Ui.t("Araç çubuğundaki imleç düğmesi iki kip arasında geçiş yapar: parmağınız imleci kaydırır "
+                + "ya da dokunduğunuz yere tıklanır.")).setPositiveButton(Ui.t("Tamam"), null).show();
     }
 
     private void askClose() {
-        dialog().setMessage("Bağlantı kapatılsın mı?").setNegativeButton("Vazgeç", null)
-                .setPositiveButton("Kapat", (d, w) -> finish()).show();
+        dialog().setMessage(Ui.t("Bağlantı kapatılsın mı?")).setNegativeButton(Ui.t("Vazgeç"), null)
+                .setPositiveButton(Ui.t("Kapat"), (d, w) -> finish()).show();
     }
 
     @Override
@@ -606,7 +629,7 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
     }
 
     private void toast(String text) {
-        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, Ui.t(text), Toast.LENGTH_LONG).show();
     }
 
     // ---- Oturum ----
@@ -664,13 +687,13 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
         boolean active = state.equals("active");
         overlay.setVisibility(active ? View.GONE : View.VISIBLE);
         if (state.equals("ended")) {
-            MainActivity.error = s.getString("why");
+            MainActivity.error = MainActivity.lastError = s.getString("why");
             finish();
             return;
         }
-        status.setText(state.equals("waiting") ? "Karşı tarafın onayı bekleniyor…"
-                : state.equals("reconnecting") ? "Bağlantı koptu, yeniden bağlanılıyor…" : "Bağlanılıyor…");
-        detail.setText(state.equals("reconnecting") ? s.getString("why") : Ui.pretty(address));
+        status.setText(Ui.t(state.equals("waiting") ? "Karşı tarafın onayı bekleniyor…"
+                : state.equals("reconnecting") ? "Bağlantı koptu, yeniden bağlanılıyor…" : "Bağlanılıyor…"));
+        detail.setText(state.equals("reconnecting") ? Ui.t(s.getString("why")) : Ui.pretty(address));
         if (active) {
             name = s.optString("name");
             JSONArray m = s.optJSONArray("monitors");
@@ -700,6 +723,9 @@ public final class SessionActivity extends Activity implements Choreographer.Fra
             sendRate();
             if (sound) Core.sound(session, true);
         }
+        level = s.getInt("level");
+        blank = s.getBoolean("blank");
+        if (level < 8 && view.pen) pen(false);
         chat = s.getJSONArray("chat");
         if (chatLines != null) {
             if (chat.length() != chatSeen) showChat();

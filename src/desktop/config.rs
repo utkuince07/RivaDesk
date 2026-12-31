@@ -25,6 +25,9 @@ pub struct Config {
     pub auto_accept: bool,
     pub history: Vec<Recent>,
     pub light: bool,
+    /// Arayüz dili: "tr", "en"; boşsa sistemin dili. 0.11'den önceki ayarlarda yoktur, Türkçe kalır.
+    #[serde(default = "turkish")]
+    pub lang: String,
     /// Vurgu rengi; bkz. `gui::theme::ACCENTS`.
     pub accent: usize,
     /// Arayüz büyütmesi (1.0 = %100).
@@ -80,6 +83,7 @@ impl Default for Config {
             auto_accept: false,
             history: vec![],
             light: false,
+            lang: String::new(),
             accent: 0,
             scale: 1.0,
             previews: true,
@@ -137,12 +141,29 @@ fn adopt_old(new: &std::path::Path, old: &std::path::Path) -> std::io::Result<()
     std::fs::copy(old.join("config.json"), new).map(|_| ())
 }
 
+fn turkish() -> String {
+    "tr".into()
+}
+
+/// Son çökmenin kaydı (`report`).
+pub fn crash_path() -> Result<PathBuf> {
+    Ok(path()?.with_file_name("hata.txt"))
+}
+
 /// Çalışan kopyanın notu (`gui::single`).
 pub fn instance_path() -> Result<PathBuf> {
     Ok(path()?.with_file_name("calisan"))
 }
 
 impl Config {
+    pub fn english(&self) -> bool {
+        match self.lang.as_str() {
+            "tr" => false,
+            "en" => true,
+            _ => crate::dil::is_english(&sys_locale::get_locale().unwrap_or_else(|| "tr".into())),
+        }
+    }
+
     pub fn load() -> Result<Self> {
         let p = path()?;
         if std::env::var_os("RIVADESK_CONFIG").is_none() {

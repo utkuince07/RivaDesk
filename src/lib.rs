@@ -3,6 +3,7 @@
 pub mod android;
 pub mod clip;
 pub mod crypto;
+pub mod dil;
 pub mod files;
 pub mod frames;
 pub mod host;
@@ -10,6 +11,7 @@ pub mod pace;
 pub mod p2p;
 pub mod proto;
 pub mod relay;
+pub mod report;
 pub mod rtc;
 pub mod sound;
 pub mod update;
@@ -24,6 +26,7 @@ mod desktop {
     pub mod config;
     pub mod gui;
     pub mod input;
+    pub mod overlay;
     #[cfg(windows)]
     pub mod dxgi;
     pub mod platform;

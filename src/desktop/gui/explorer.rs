@@ -10,6 +10,8 @@ pub struct Explorer {
     shown: Listing,
     waiting: bool,
     search: String,
+    /// İnince yazdırılacak dosyanın adı.
+    print: Option<String>,
 }
 
 pub fn bytes(n: u64) -> String {
@@ -17,11 +19,22 @@ pub fn bytes(n: u64) -> String {
     for unit in ["B", "KB", "MB", "GB"] {
         if v < 1000.0 {
             let text = if unit == "B" || v >= 100.0 { format!("{v:.0} {unit}") } else { format!("{v:.1} {unit}") };
-            return text.replace('.', ",");
+            return decimal(text);
         }
         v /= 1000.0;
     }
-    format!("{v:.1} TB").replace('.', ",")
+    decimal(format!("{v:.1} TB"))
+}
+
+fn decimal(s: String) -> String {
+    if crate::dil::english() { s } else { s.replace('.', ",") }
+}
+
+/// Yazıcıya gönderilebilecek dosya türleri.
+fn printable(name: &str) -> bool {
+    let ext = name.rsplit_once('.').map(|e| e.1.to_lowercase()).unwrap_or_default();
+    ["pdf", "txt", "png", "jpg", "jpeg", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf"]
+        .contains(&ext.as_str())
 }
 
 impl Explorer {
@@ -55,7 +68,7 @@ impl Explorer {
         }
         let mut open = true;
         let screen = ctx.content_rect().size();
-        egui::Window::new("Karşı tarafın dosyaları")
+        egui::Window::new(tr("Karşı tarafın dosyaları"))
             .id(egui::Id::unique("dosyalar"))
             .open(&mut open)
             .collapsible(false)
@@ -68,7 +81,7 @@ impl Explorer {
 
     fn body(&mut self, ui: &mut egui::Ui, s: &Session, rt: &tokio::runtime::Handle) {
         let p = pal(ui);
-        let mut go = None;
+        let (mut go, mut print) = (None, None);
         ui.horizontal(|ui| {
             ui.add_enabled_ui(self.shown.parent.is_some(), |ui| {
                 if icon_button(ui, icon::UP, "Üst klasör").clicked() {
@@ -86,14 +99,14 @@ impl Explorer {
                 if self.waiting {
                     ui.add(egui::Spinner::new().size(18.0).color(p.accent));
                 }
-                let at = if self.shown.path.is_empty() { "Başlangıç yerleri" } else { &self.shown.path };
+                let at = if self.shown.path.is_empty() { tr("Başlangıç yerleri") } else { self.shown.path.clone() };
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                     ui.add(egui::Label::new(RichText::new(at).font(semi(13.5)).color(p.text)).truncate());
                 });
             });
         });
         if let Some(e) = &self.shown.error {
-            ui.colored_label(p.red, e);
+            ui.colored_label(p.red, tr(e));
         }
         ui.separator();
 
@@ -119,7 +132,7 @@ impl Explorer {
                     let y = r.center().y;
                     let (ico, color) = if e.dir { (icon::FOLDER, p.accent_text) } else { (icon::FILE, p.muted) };
                     ui.painter().text(egui::pos2(r.left() + 18.0, y), Align2::CENTER_CENTER, ico, icons(18.0), color);
-                    let info = r.right() - 220.0;
+                    let info = r.right() - 250.0;
                     let clip = egui::Rect::from_min_max(r.min, egui::pos2(info - 8.0, r.bottom()));
                     ui.painter().with_clip_rect(clip.intersect(ui.clip_rect())).text(
                         egui::pos2(r.left() + 38.0, y),
@@ -133,7 +146,7 @@ impl Explorer {
                         ui.painter().text(egui::pos2(info, y), Align2::LEFT_CENTER, ago(old), body(12.0), p.muted);
                     }
                     if !e.dir {
-                        let at = egui::pos2(r.right() - 44.0, y);
+                        let at = egui::pos2(r.right() - 76.0, y);
                         ui.painter().text(at, Align2::RIGHT_CENTER, bytes(e.size), body(12.0), p.muted);
                     }
                     // Başlangıç yerleri bütün hâlinde indirilmez.
@@ -143,6 +156,14 @@ impl Explorer {
                         let tip = if e.dir { "Klasörü bu bilgisayara indir" } else { "Bu bilgisayara indir" };
                         if icon_button(&mut c, icon::DOWNLOAD, tip).clicked() {
                             s.send(ToHost::Get(e.path.clone()));
+                        }
+                        if !e.dir && printable(&e.name) {
+                            let at = at.translate(egui::vec2(-34.0, 0.0));
+                            let mut c = ui.new_child(egui::UiBuilder::new().max_rect(at).id_salt((&e.path, "yazdir")));
+                            if icon_button(&mut c, icon::PRINTER, "Bu bilgisayarın yazıcısında yazdır").clicked() {
+                                print = Some(e.name.clone());
+                                s.send(ToHost::Get(e.path.clone()));
+                            }
                         }
                     }
                     if e.dir && resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
@@ -156,7 +177,7 @@ impl Explorer {
         ui.horizontal(|ui| {
             let to = self.shown.path.clone();
             for (ico, name, dir) in [(icon::FILE_UP, "Dosya gönder", false), (icon::FOLDER, "Klasör gönder", true)] {
-                if button(ui, Kind::Plain, Some(ico), name, None).on_hover_text("Açık olan klasöre gönderir").clicked() {
+                if button(ui, Kind::Plain, Some(ico), name, None).on_hover_text(tr("Açık olan klasöre gönderir")).clicked() {
                     pick(s, rt, &to, dir);
                 }
             }
@@ -167,6 +188,22 @@ impl Explorer {
         if let Some(path) = go {
             self.go(s, path);
         }
+        if print.is_some() {
+            self.print = print;
+        }
+    }
+
+    /// İnen dosya yazdırılmak üzere istendiyse `true`; her istek bir kez sayılır.
+    pub fn wants_print(&mut self, file: &std::path::Path) -> bool {
+        let Some(name) = &self.print else { return false };
+        let (want, got) = (std::path::Path::new(name), file);
+        // Aynı adlı dosya varsa inenin adına sayı eklenmiştir.
+        let stem = |p: &std::path::Path| p.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+        let same = want.extension() == got.extension() && stem(got).starts_with(&stem(want));
+        if same {
+            self.print = None;
+        }
+        same
     }
 }
 
@@ -176,9 +213,9 @@ pub fn pick(s: &Session, rt: &tokio::runtime::Handle, to: &str, dir: bool) {
     let d = rfd::AsyncFileDialog::new();
     let pick = async move {
         if dir {
-            d.set_title("Gönderilecek klasör").pick_folder().await.into_iter().collect()
+            d.set_title(tr("Gönderilecek klasör")).pick_folder().await.into_iter().collect()
         } else {
-            d.set_title("Gönderilecek dosyalar").pick_files().await.unwrap_or_default()
+            d.set_title(tr("Gönderilecek dosyalar")).pick_files().await.unwrap_or_default()
         }
     };
     rt.spawn(async move {

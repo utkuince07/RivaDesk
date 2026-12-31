@@ -112,13 +112,13 @@ final class Updater {
         if (MainActivity.visible) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(
-                new NotificationChannel(CHANNEL, "Güncellemeler", NotificationManager.IMPORTANCE_DEFAULT));
+                new NotificationChannel(CHANNEL, Ui.t("Güncellemeler"), NotificationManager.IMPORTANCE_DEFAULT));
         Intent open = new Intent(c, MainActivity.class).putExtra("update", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent tap = PendingIntent.getActivity(c, 0, open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         nm.notify(1, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(0xff2f5be7)
-                .setContentTitle("Riva Desk " + v + " çıktı")
-                .setContentText("Yenilikleri görmek ve güncellemek için dokunun.")
+                .setContentTitle(Ui.t("Riva Desk " + v + " çıktı"))
+                .setContentText(Ui.t("Yenilikleri görmek ve güncellemek için dokunun."))
                 .setAutoCancel(true).setContentIntent(tap).build());
     }
 

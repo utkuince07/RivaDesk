@@ -35,7 +35,7 @@ impl Chat {
         self.seen = lines.len();
         let mut send = None;
         let mut open = true;
-        egui::Window::new(format!("Sohbet: {with}"))
+        egui::Window::new(tr(&format!("Sohbet: {with}")))
             .id(egui::Id::unique("sohbet"))
             .open(&mut open)
             .collapsible(false)

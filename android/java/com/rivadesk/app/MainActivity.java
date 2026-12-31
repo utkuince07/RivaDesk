@@ -31,6 +31,8 @@ import java.util.List;
 public final class MainActivity extends Activity {
     /** Oturum ekranından dönen hata; bir kez gösterilir. */
     static String error;
+    /** Sorun bildiriminde yer alır. */
+    static String lastError = "";
     static volatile boolean visible;
     private boolean showUpdate;
 
@@ -48,6 +50,7 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         store = new Store(this);
+        Crash.watch(this);
         if (saved != null) {
             keepAddress = saved.getString("address", "");
             phone = saved.getBoolean("phone");
@@ -251,7 +254,7 @@ public final class MainActivity extends Activity {
     private View form() {
         LinearLayout card = ui.card();
         address = ui.input("123 456 789 veya 192.168.1.20", keepAddress, false);
-        address.setContentDescription("Adres");
+        address.setContentDescription(Ui.t("Adres"));
         address.setImeOptions(EditorInfo.IME_ACTION_NEXT);
         card.addView(address, ui.wide(0));
 
@@ -288,7 +291,7 @@ public final class MainActivity extends Activity {
     }
 
     private void show(String text) {
-        problem.setText(text);
+        problem.setText(Ui.t(text));
         problem.setVisibility(text == null || text.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
@@ -374,7 +377,7 @@ public final class MainActivity extends Activity {
 
     private void menu(View at, Store.Computer c) {
         PopupMenu m = new PopupMenu(this, at);
-        m.getMenu().add("Yeniden adlandır").setOnMenuItemClickListener(i -> {
+        m.getMenu().add(Ui.t("Yeniden adlandır")).setOnMenuItemClickListener(i -> {
             EditText e = ui.input("Örneğin: Annemin bilgisayarı", c.title(), false);
             e.setSelection(e.length());
             dialog("Yeniden adlandır", e, "Kaydet", () -> {
@@ -383,7 +386,7 @@ public final class MainActivity extends Activity {
             });
             return true;
         });
-        m.getMenu().add("Listeden kaldır").setOnMenuItemClickListener(i -> {
+        m.getMenu().add(Ui.t("Listeden kaldır")).setOnMenuItemClickListener(i -> {
             store.forget(c.address);
             build();
             return true;
@@ -395,8 +398,49 @@ public final class MainActivity extends Activity {
         FrameLayout f = new FrameLayout(this);
         f.setPadding(ui.dp(22), ui.dp(14), ui.dp(22), ui.dp(4));
         f.addView(body);
-        new AlertDialog.Builder(this, ui.dark ? R.style.DialogDark : R.style.DialogLight).setTitle(title).setView(f)
-                .setNegativeButton("Vazgeç", null).setPositiveButton(ok, (d, w) -> done.run()).show();
+        new AlertDialog.Builder(this, ui.dark ? R.style.DialogDark : R.style.DialogLight).setTitle(Ui.t(title)).setView(f)
+                .setNegativeButton(Ui.t("Vazgeç"), null).setPositiveButton(Ui.t(ok), (d, w) -> done.run()).show();
+    }
+
+    private void choices(RadioGroup g, String[] names, int id, int on) {
+        for (int i = 0; i < names.length; i++) {
+            RadioButton r = new RadioButton(this);
+            r.setId(id + i);
+            r.setText(Ui.t(names[i]));
+            r.setTextColor(ui.text);
+            r.setMinHeight(ui.dp(48));
+            r.setPadding(ui.dp(4), 0, ui.dp(14), 0);
+            g.addView(r);
+        }
+        g.check(id + Math.max(0, on));
+    }
+
+    /** Kişisel bilgi içermeyen tanı metni; önce kullanıcıya gösterilir. */
+    private void report() {
+        StringBuilder names = new StringBuilder(Store.device(this));
+        for (Store.Computer c : store.computers()) names.append('\n').append(c.name).append('\n').append(c.alias);
+        String system = "Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL;
+        EditText text = ui.input("", Core.report(system, lastError, names.toString()), false);
+        text.setSingleLine(false);
+        text.setTextSize(13);
+        LinearLayout col = ui.column();
+        col.addView(ui.label("Yalnızca aşağıdakiler gönderilir. İsterseniz düzeltin ya da silin; GitHub'da herkes görebilir.",
+                14, ui.muted, false), ui.wide(0));
+        col.addView(text, ui.wide(10));
+        col.addView(ui.action("Kopyala", false, () -> {
+            getSystemService(android.content.ClipboardManager.class)
+                    .setPrimaryClip(android.content.ClipData.newPlainText("Riva Desk", text.getText()));
+            toast("Kopyalandı");
+        }), ui.wide(10));
+        ScrollView s = new ScrollView(this);
+        s.addView(col);
+        dialog("Sorun bildir", s, "GitHub'da aç", () -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(Core.reportLink(text.getText().toString()))));
+            } catch (android.content.ActivityNotFoundException e) {
+                toast("Tarayıcı bulunamadı");
+            }
+        });
     }
 
     private void settings() {
@@ -410,32 +454,30 @@ public final class MainActivity extends Activity {
         col.addView(ui.label("Tema", 15, ui.text, true), ui.wide(20));
         RadioGroup theme = new RadioGroup(this);
         theme.setOrientation(LinearLayout.HORIZONTAL);
-        String[] names = {"Sistem", "Koyu", "Açık"};
-        for (int i = 0; i < names.length; i++) {
-            RadioButton r = new RadioButton(this);
-            r.setId(100 + i);
-            r.setText(names[i]);
-            r.setTextColor(ui.text);
-            r.setMinHeight(ui.dp(48));
-            r.setPadding(ui.dp(4), 0, ui.dp(14), 0);
-            theme.addView(r);
-        }
-        theme.check(100 + store.theme());
+        choices(theme, new String[] {"Sistem", "Koyu", "Açık"}, 100, store.theme());
         col.addView(theme, ui.wide(2));
 
+        col.addView(ui.label("Dil", 15, ui.text, true), ui.wide(16));
+        RadioGroup lang = new RadioGroup(this);
+        lang.setOrientation(LinearLayout.HORIZONTAL);
+        String[] codes = {"", "tr", "en"};
+        choices(lang, new String[] {"Otomatik", "Türkçe", "English"}, 200, java.util.Arrays.asList(codes).indexOf(store.lang()));
+        col.addView(lang, ui.wide(2));
+
         Switch shots = new Switch(this);
-        shots.setText("Ekran önizlemelerini bu telefonda sakla");
+        shots.setText(Ui.t("Ekran önizlemelerini bu telefonda sakla"));
         shots.setTextColor(ui.text);
         shots.setMinHeight(ui.dp(48));
         shots.setChecked(store.previews());
         col.addView(shots, ui.wide(10));
         Switch news = new Switch(this);
-        news.setText("Yeni sürüm çıkınca haber ver");
+        news.setText(Ui.t("Yeni sürüm çıkınca haber ver"));
         news.setTextColor(ui.text);
         news.setMinHeight(ui.dp(48));
         news.setChecked(store.updates());
         col.addView(news, ui.wide(4));
         col.addView(ui.action("Güncellemeleri denetle", false, this::checkNow), ui.wide(8));
+        col.addView(ui.action("Sorun bildir", false, this::report), ui.wide(8));
         String version = "";
         try {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -448,6 +490,7 @@ public final class MainActivity extends Activity {
         dialog("Ayarlar", s, "Kaydet", () -> {
             store.relay(relay.getText().toString());
             store.theme(theme.getCheckedRadioButtonId() - 100);
+            store.lang(codes[lang.getCheckedRadioButtonId() - 200]);
             if (shots.isChecked() != store.previews()) store.previews(shots.isChecked());
             store.updates(news.isChecked());
             Updater.schedule(this);
@@ -456,7 +499,7 @@ public final class MainActivity extends Activity {
     }
 
     private void toast(String text) {
-        android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show();
+        android.widget.Toast.makeText(this, Ui.t(text), android.widget.Toast.LENGTH_LONG).show();
     }
 
     private void checkNow() {
@@ -483,15 +526,16 @@ public final class MainActivity extends Activity {
         for (int i = 0; list != null && i < list.length(); i++) {
             org.json.JSONObject one = list.optJSONObject(i);
             if (list.length() > 1) t.append(one.optString("surum")).append('\n');
-            org.json.JSONArray notes = one.optJSONArray("notlar");
+            org.json.JSONArray notes = one.optJSONArray(Ui.t("notlar"));
+            if (notes == null || notes.length() == 0) notes = one.optJSONArray("notlar");
             for (int k = 0; notes != null && k < notes.length(); k++) t.append("• ").append(notes.optString(k)).append('\n');
             t.append('\n');
         }
         long mb = Math.round(u.optJSONObject("package").optLong("boyut") / 1e6);
-        t.append("İndirme boyutu ").append(mb).append(" MB. Ayarlarınız ve listeniz aynen kalır.");
+        t.append(Ui.t("İndirme boyutu " + mb + " MB. Ayarlarınız ve listeniz aynen kalır."));
         new AlertDialog.Builder(this, ui.dark ? R.style.DialogDark : R.style.DialogLight)
                 .setTitle("Riva Desk " + Updater.version()).setMessage(t.toString())
-                .setNegativeButton("Sonra", null).setPositiveButton("Güncelle", (d, w) -> install()).show();
+                .setNegativeButton(Ui.t("Sonra"), null).setPositiveButton(Ui.t("Güncelle"), (d, w) -> install()).show();
     }
 
     private void install() {
@@ -506,7 +550,7 @@ public final class MainActivity extends Activity {
         f.setPadding(ui.dp(22), ui.dp(14), ui.dp(22), ui.dp(10));
         f.addView(col);
         AlertDialog d = new AlertDialog.Builder(this, ui.dark ? R.style.DialogDark : R.style.DialogLight)
-                .setTitle("Güncelleniyor").setView(f).setPositiveButton("Gizle", null).show();
+                .setTitle(Ui.t("Güncelleniyor")).setView(f).setPositiveButton(Ui.t("Gizle"), null).show();
         f.post(new Runnable() {
             @Override
             public void run() {
@@ -514,7 +558,7 @@ public final class MainActivity extends Activity {
                 int p = Updater.progress;
                 bar.setIndeterminate(p > 100);
                 bar.setProgress(Math.max(0, p));
-                text.setText(p > 100 ? "Kuruluyor…" : "İndiriliyor… %" + Math.max(0, p));
+                text.setText(p > 100 ? Ui.t("Kuruluyor…") : Ui.t("İndiriliyor…") + " " + Math.max(0, p) + "%");
                 if (p < 0) {
                     d.dismiss();
                     if (!Updater.error.isEmpty()) toast(Updater.error);

@@ -43,6 +43,14 @@ pub struct View {
     recorder: Option<Recorder>,
     /// Onay bekleyen kapatma isteği.
     power: Option<Power>,
+    /// Karşı tarafın protokol sürümü; duyurmadıysa 0.
+    level: u32,
+    /// Fare, karşı ekranın üstüne çizer.
+    draw: bool,
+    /// Sol tuş basılı, çizgi sürüyor.
+    drawing: bool,
+    /// Çizilen çizginin henüz gönderilmemiş noktaları ve yeni başlayıp başlamadığı.
+    line: (bool, Vec<(u16, u16)>),
     monitor: usize,
     /// Küçültmeden, piksel piksel göster; taşan kısım fareyle kaydırılır.
     original: bool,
@@ -80,6 +88,10 @@ impl View {
             files: Explorer::default(),
             recorder: None,
             power: None,
+            level: 0,
+            draw: false,
+            drawing: false,
+            line: (false, vec![]),
             monitor: 0,
             original: false,
             fullscreen: false,
@@ -153,8 +165,23 @@ impl View {
         let (status, info, updates, notices, received, upload, download, latency, modern, chat) = {
             let mut s = self.session.state.lock().unwrap();
             for f in std::mem::take(&mut s.saved) {
+                if self.files.wants_print(&f) {
+                    let state = self.session.state.clone();
+                    let (ctx, f) = (ctx.clone(), f.clone());
+                    std::thread::spawn(move || {
+                        let name = f.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                        let text = match crate::platform::print(&f) {
+                            Ok(true) => format!("Yazıcıya gönderildi: {name}"),
+                            Ok(false) => format!("Dosya açıldı, oradan yazdırabilirsiniz: {name}"),
+                            Err(e) => format!("Yazdırılamadı: {e:#}"),
+                        };
+                        state.lock().unwrap().notices.push((Instant::now(), text));
+                        ctx.request_repaint();
+                    });
+                }
                 s.notices.push((Instant::now(), format!("İndirildi: {}", f.display())));
             }
+            self.level = s.features.as_ref().map_or(0, |f| f.version);
             // Klasör indirilirken her dosya için ayrı satır birikmesin.
             let extra = s.notices.len().saturating_sub(4);
             s.notices.drain(..extra);
@@ -221,7 +248,7 @@ impl View {
             let s = self.rate.0.elapsed().as_secs_f64();
             let mbit = received.saturating_sub(self.rate.1) as f64 * 8e-6 / s;
             let ms = latency.map(|l| format!("{} ms · ", l.as_millis())).unwrap_or_default();
-            let text = format!("{ms}{:.0} kare/sn · {mbit:.1} Mbit/sn", self.rate.2 as f64 / s);
+            let text = tr(&format!("{ms}{:.0} kare/sn · {mbit:.1} Mbit/sn", self.rate.2 as f64 / s));
             self.still = self.rate.2 == 0;
             self.rate = (Instant::now(), received, 0, text);
             let title = format!("{} - Riva Desk", info.name);
@@ -270,7 +297,7 @@ impl View {
             self.files.show(&ctx, &self.session, rt);
             if let Some(text) = self.chat.news(&chat) {
                 let short: String = text.chars().take(120).collect();
-                self.session.state.lock().unwrap().notices.push((Instant::now(), format!("{}: {short}", info.name)));
+                self.session.state.lock().unwrap().notices.push((Instant::now(), format!("{}{}: {short}", crate::dil::RAW, info.name)));
             }
             if let Some(text) = self.chat.show(&ctx, &info.name, &chat) {
                 self.session.chat(&text);
@@ -287,11 +314,11 @@ impl View {
                     egui::Frame::popup(ui.style()).inner_margin(12).show(ui, |ui| {
                         ui.set_max_width(340.0);
                         if let Some((name, r)) = upload {
-                            ui.add(egui::Label::new(format!("Gönderiliyor: {name}")).truncate());
+                            ui.add(egui::Label::new(tr(&format!("Gönderiliyor: {name}"))).truncate());
                             ui.add(egui::ProgressBar::new(r).show_percentage().fill(p.accent));
                         }
                         if let Some((name, got, size)) = download {
-                            ui.add(egui::Label::new(format!("Alınıyor: {name}")).truncate());
+                            ui.add(egui::Label::new(tr(&format!("Alınıyor: {name}"))).truncate());
                             let part = got as f32 / size.max(1) as f32;
                             let text = format!("{} / {}", bytes(got), bytes(size));
                             ui.add(egui::ProgressBar::new(part).text(text).fill(p.accent));
@@ -300,7 +327,7 @@ impl View {
                             self.session.cancel_files();
                         }
                         for (_, n) in notices {
-                            ui.label(n);
+                            ui.label(tr(&n));
                         }
                     });
                 });
@@ -341,8 +368,8 @@ impl View {
                 ui.set_opacity(1.0 - t);
                 if hint {
                     egui::Frame::popup(ui.style()).inner_margin(10).show(ui, |ui| {
-                        let exit = if self.fullscreen { " Çıkmak için Shift + F11." } else { "" };
-                        ui.label(format!("Araç çubuğu için fareyi üst kenara götürün.{exit}"));
+                        let exit = if self.fullscreen { "Çıkmak için Shift + F11." } else { "" };
+                        ui.label(format!("{} {}", tr("Araç çubuğu için fareyi üst kenara götürün."), tr(exit)));
                     });
                 } else {
                     let (r, _) = ui.allocate_exact_size(egui::vec2(56.0, 4.0), egui::Sense::hover());
@@ -363,7 +390,7 @@ impl View {
                     ui.add_space(ui.available_height() * 0.24);
                     pulse(ui, icon::MONITOR);
                     ui.add_space(10.0);
-                    ui.label(RichText::new(text).font(semi(18.0)).color(p.text));
+                    ui.label(RichText::new(tr(text)).font(semi(18.0)).color(p.text));
                     muted(ui, &self.session.address);
                     ui.add_space(10.0);
                     button(ui, Kind::Plain, None, "Vazgeç", Some(120.0)).clicked()
@@ -469,7 +496,7 @@ impl View {
                 self.keys_menu(ui, wide);
             }
             if button(ui, Kind::Plain, Some(icon::FOLDER), label("Dosyalar"), None)
-                .on_hover_text("Dosya al ve gönder (pencereye de sürükleyebilirsiniz)")
+                .on_hover_text(tr("Dosya al ve gönder (pencereye de sürükleyebilirsiniz)"))
                 .clicked()
             {
                 if self.greeted {
@@ -501,10 +528,22 @@ impl View {
                     self.chat.open ^= true;
                 }
             }
+            if self.level >= 8 {
+                let tip = if self.draw { "Çizimi bitir (Esc)" } else { "Karşı ekranın üstüne çiz" };
+                let b = if self.draw {
+                    button(ui, Kind::Primary, Some(icon::PEN), "", None).on_hover_text(tr(tip))
+                } else {
+                    icon_button(ui, icon::PEN, tip)
+                };
+                if b.clicked() {
+                    self.draw ^= true;
+                    self.watch = false;
+                }
+            }
             self.more_menu(ui, info);
             if let Some(rec) = &self.recorder {
                 let b = button(ui, Kind::Danger, Some(icon::STOP), &clock(rec.since.elapsed().as_secs()), None);
-                if b.on_hover_text("Kaydı bitir").clicked() {
+                if b.on_hover_text(tr("Kaydı bitir")).clicked() {
                     self.recorder = None;
                 }
             }
@@ -529,7 +568,7 @@ impl View {
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 close = button(ui, Kind::Danger, Some(icon::CLOSE), label("Kapat"), None)
-                    .on_hover_text("Oturumu kapat")
+                    .on_hover_text(tr("Oturumu kapat"))
                     .clicked();
                 let color = match latency.map(|l| l.as_millis()) {
                     None => p.muted,
@@ -565,7 +604,7 @@ impl View {
                     (480, "Yavaş internet ve mobil veri için"),
                 ] {
                     let name = if n == 0 { "Özgün".into() } else { format!("{n}p") };
-                    ui.selectable_value(&mut self.limit, n, format!("{name}  -  {sub}"));
+                    ui.selectable_value(&mut self.limit, n, format!("{}  -  {}", tr(&name), tr(sub)));
                 }
             } else {
                 muted(ui, "Seçebilmek için karşı tarafın Riva Desk'i güncellemesi gerekiyor.");
@@ -577,13 +616,13 @@ impl View {
                 (Quality::Balanced, "Dengeli  -  Hareket ederken hızlı, durunca keskin"),
                 (Quality::Best, "En iyi görüntü  -  Hızlı ağlar için"),
             ] {
-                ui.selectable_value(&mut self.quality, q, text);
+                ui.selectable_value(&mut self.quality, q, tr(text));
             }
             if self.greeted {
                 ui.separator();
                 muted(ui, "Kare hızı");
-                ui.selectable_value(&mut self.fps, 0, "60  -  En akıcı");
-                ui.selectable_value(&mut self.fps, 30, "30  -  Pili ve işlemciyi yormaz");
+                ui.selectable_value(&mut self.fps, 0, tr("60  -  En akıcı"));
+                ui.selectable_value(&mut self.fps, 30, tr("30  -  Pili ve işlemciyi yormaz"));
             }
         });
         if old.0 != self.quality {
@@ -615,6 +654,7 @@ impl View {
             let name = if self.watch { "Fare ve klavyeyi aç" } else { "Yalnızca izle" };
             if menu_item(ui, if self.watch { icon::MOUSE } else { icon::EYE }, name, false).clicked() {
                 self.watch ^= true;
+                self.draw = false;
             }
             let (ico, name) =
                 if self.original { (icon::FIT, "Pencereye sığdır") } else { (icon::MONITOR, "Gerçek boyutta göster") };
@@ -631,6 +671,14 @@ impl View {
                 }
             } else if self.greeted {
                 ui.separator();
+                if self.level >= 8 {
+                    let dark = self.session.state.lock().unwrap().blank;
+                    let (ico, name) =
+                        if dark { (icon::SUN, "Karşı ekranı geri aç") } else { (icon::EYE_OFF, "Karşı ekranı karart") };
+                    if menu_item(ui, ico, name, false).clicked() {
+                        self.session.send(ToHost::Blank(!dark));
+                    }
+                }
                 for (ico, name, p) in [
                     (icon::LOCK, "Karşı bilgisayarı kilitle", Power::Lock),
                     (icon::REFRESH, "Yeniden başlat", Power::Restart),
@@ -699,7 +747,7 @@ impl View {
         let b = menu_button(ui, icon::MONITOR, &format!("{}", old + 1), "Ekran seç");
         egui::Popup::menu(&b).show(|ui| {
             for (i, m) in info.monitors.iter().enumerate() {
-                ui.selectable_value(&mut self.monitor, i, format!("Ekran {m}"));
+                ui.selectable_value(&mut self.monitor, i, tr(&format!("Ekran {m}")));
             }
         });
         if old != self.monitor {
@@ -791,6 +839,14 @@ impl View {
         }
     }
 
+    fn flush_line(&mut self) {
+        let (mut begin, points) = std::mem::take(&mut self.line);
+        for part in points.chunks(proto::MAX_POINTS) {
+            self.session.send(ToHost::Draw { begin, points: part.to_vec() });
+            begin = false;
+        }
+    }
+
     /// Bu karedeki olayları karşı tarafa iletir.
     fn forward(&mut self, ctx: &egui::Context, rect: egui::Rect, hovered: bool, focused: bool) {
         let (events, dropped, window_focus) =
@@ -799,7 +855,7 @@ impl View {
             self.session.files.send(f.path().to_path_buf(), self.files.folder());
         }
         let send = |m| self.session.send(ToHost::Input(m));
-        if !window_focus || self.watch {
+        if !window_focus || self.watch || self.draw {
             for button in self.held.drain(..) {
                 send(InputMsg::Button { button, down: false, mods: Mods::default() });
             }
@@ -811,6 +867,30 @@ impl View {
             let f = |v: f32, a: f32, len: f32| ((v - a) / len * 65535.0).clamp(0.0, 65535.0) as u16;
             (f(p.x, rect.min.x, rect.width()), f(p.y, rect.min.y, rect.height()))
         };
+        if self.draw {
+            for e in &events {
+                match e {
+                    egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: true, .. }
+                        if hovered && rect.contains(*pos) =>
+                    {
+                        self.flush_line();
+                        self.line = (true, vec![norm(*pos)]);
+                        self.drawing = true;
+                    }
+                    egui::Event::PointerButton { button: egui::PointerButton::Primary, pressed: false, .. } => {
+                        self.drawing = false;
+                    }
+                    egui::Event::PointerMoved(p) if self.drawing => self.line.1.push(norm(*p)),
+                    egui::Event::Key { key: egui::Key::Escape, pressed: true, .. } if !self.menu => {
+                        (self.draw, self.drawing) = (false, false);
+                    }
+                    _ => {}
+                }
+            }
+            self.flush_line();
+            ctx.set_cursor_icon(egui::CursorIcon::Crosshair);
+            return;
+        }
         for e in events {
             match e {
                 egui::Event::PointerMoved(p) if hovered || !self.held.is_empty() => {
@@ -871,10 +951,10 @@ impl View {
 }
 
 fn menu_button(ui: &mut egui::Ui, ico: char, text: &str, tip: &str) -> egui::Response {
-    let r = button(ui, Kind::Plain, Some(ico), &format!("{text}  "), None);
+    let r = button(ui, Kind::Plain, Some(ico), &format!("{}  ", tr(text)), None);
     let at = r.rect.right_center() - egui::vec2(12.0, 0.0);
     ui.painter().text(at, egui::Align2::CENTER_CENTER, icon::CARET, icons(11.0), pal(ui).muted);
-    r.on_hover_text(tip)
+    r.on_hover_text(tr(tip))
 }
 
 /// Bağlantı koptuğunda son görüntünün üstünde durur; vazgeçilirse `true`.
@@ -889,7 +969,7 @@ fn reconnecting(ctx: &egui::Context, attempt: u32, why: &str) -> bool {
                 ui.vertical_centered(|ui| {
                     ui.add(egui::Spinner::new().size(32.0).color(p.accent));
                     ui.add_space(6.0);
-                    ui.label(RichText::new("Yeniden bağlanılıyor").font(semi(17.0)).color(p.text));
+                    ui.label(RichText::new(tr("Yeniden bağlanılıyor")).font(semi(17.0)).color(p.text));
                     muted(ui, format!("Deneme {attempt} · {why}"));
                     ui.add_space(8.0);
                     button(ui, Kind::Plain, None, "Vazgeç", Some(120.0)).clicked()

@@ -136,7 +136,16 @@ pub enum ToHost {
     // ---- Sürüm 7 ----
     /// Tarayıcının doğrudan bağlantı teklifi (WebRTC SDP).
     Rtc(String),
+    // ---- Sürüm 8 ----
+    /// Ekranın üstüne çizilen çizginin yeni noktaları (`InputMsg::Move` ölçüsünde).
+    /// `begin`: yeni çizgi. Çizgiler bir süre sonra kendiliğinden silinir.
+    Draw { begin: bool, points: Vec<(u16, u16)> },
+    /// Karşı tarafın monitörünü karart; bağlanan görmeyi sürdürür. Yanıtı `ToViewer::Blank`.
+    Blank(bool),
 }
+
+/// Bir `Draw` mesajındaki en çok nokta.
+pub const MAX_POINTS: usize = 512;
 
 impl ToHost {
     /// Mesajı anlayan en eski sürüm; `Features` göndermeyen karşı taraf 0 sayılır.
@@ -148,6 +157,7 @@ impl ToHost {
             Got(_) => 5,
             Rate(_) => 6,
             Rtc(_) => 7,
+            Draw { .. } | Blank(_) => 8,
             _ => 4,
         }
     }
@@ -223,6 +233,8 @@ pub enum ToViewer {
     GetDone(Option<String>),
     /// `ToHost::Rtc` teklifinin yanıtı.
     Rtc(String),
+    /// Karşı tarafın monitörü şu an karartılmış mı.
+    Blank(bool),
 }
 
 /// Sürüm 3 ve öncesi, tanımadığı `version` değerini geri çevirir ve tanımadığı mesajda kopar.
@@ -230,7 +242,7 @@ pub enum ToViewer {
 /// özel bir `Ping` ile duyurulur; destekleyen bilgisayar `Features` ile karşılık verir.
 const HELLO: u64 = u64::MAX - 0xffff;
 /// 5: izleyen, karelerin varışını bildirir (`Got`).
-pub const LEVEL: u32 = 7;
+pub const LEVEL: u32 = 8;
 
 pub fn hello() -> ToHost {
     ToHost::Ping(HELLO + LEVEL as u64)

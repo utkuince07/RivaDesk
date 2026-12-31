@@ -63,7 +63,7 @@ final class RemoteView extends View {
         setFocusableInTouchMode(true);
         setDefaultFocusHighlightEnabled(false);
         setBackgroundColor(Color.BLACK);
-        setContentDescription("Uzak ekran");
+        setContentDescription(Ui.t("Uzak ekran"));
         float d = density;
         arrow.moveTo(0, 0);
         arrow.lineTo(0, 17 * d);
@@ -180,7 +180,10 @@ final class RemoteView extends View {
 
     // ---- Dokunma ----
 
-    private enum Mode { IDLE, TAP, MOVE, DRAG, TWO, SCROLL, ZOOM, DONE }
+    /** Tek parmak, karşı ekranın üstüne çizer; iki parmak yine yakınlaştırır ve kaydırır. */
+    boolean pen;
+
+    private enum Mode { IDLE, TAP, MOVE, DRAG, PEN, TWO, SCROLL, ZOOM, DONE }
 
     private Mode mode = Mode.IDLE;
     private float downX, downY, lastX, lastY, lastTapX, lastTapY, span, scrollRest;
@@ -219,7 +222,7 @@ final class RemoteView extends View {
     @Override
     public boolean onTouchEvent(MotionEvent e) {
         if (screen == null) return true;
-        if (e.isFromSource(InputDevice.SOURCE_MOUSE)) return mouse(e);
+        if (e.isFromSource(InputDevice.SOURCE_MOUSE) && !pen) return mouse(e);
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 requestFocus();
@@ -229,7 +232,9 @@ final class RemoteView extends View {
                 boolean again = e.getEventTime() - lastTap < 280
                         && Math.hypot(downX - lastTapX, downY - lastTapY) < 40 * density;
                 lastTap = 0;
-                if (again && !phone) {
+                if (pen) {
+                    mode = Mode.TAP;
+                } else if (again && !phone) {
                     // İkinci dokunuş basılı tutulursa sürükleme, bırakılırsa çift tıklama olur.
                     startDrag();
                 } else {
@@ -254,7 +259,7 @@ final class RemoteView extends View {
                 else oneFinger(e.getX(), e.getY());
                 return true;
             case MotionEvent.ACTION_POINTER_UP:
-                if (mode == Mode.TWO) {
+                if (mode == Mode.TWO && !pen) {
                     aim();
                     click(Core.RIGHT);
                 }
@@ -262,7 +267,9 @@ final class RemoteView extends View {
                 return true;
             case MotionEvent.ACTION_UP:
                 handler.removeCallbacks(longPress);
-                if (mode == Mode.TAP) {
+                if (mode == Mode.TAP && pen) {
+                    stroke(true, downX, downY);
+                } else if (mode == Mode.TAP) {
                     aim();
                     click(Core.LEFT);
                     lastTap = e.getEventTime();
@@ -285,12 +292,16 @@ final class RemoteView extends View {
     private void oneFinger(float x, float y) {
         if (mode == Mode.TAP && Math.hypot(x - downX, y - downY) > slop) {
             handler.removeCallbacks(longPress);
-            if (phone) startDrag();
+            if (pen) {
+                mode = Mode.PEN;
+                stroke(true, downX, downY);
+            } else if (phone) startDrag();
             else mode = Mode.MOVE;
         }
         float dx = x - lastX, dy = y - lastY;
         lastX = x;
         lastY = y;
+        if (mode == Mode.PEN) stroke(false, x, y);
         if (mode != Mode.MOVE && mode != Mode.DRAG) return;
         if (direct && mode == Mode.MOVE) {
             pan(dx, dy);
@@ -303,6 +314,11 @@ final class RemoteView extends View {
             pointer(px + dx * gain, py + dy * gain);
             follow();
         }
+    }
+
+    private void stroke(boolean begin, float x, float y) {
+        float s = scale(), sx = cx + (x - getWidth() / 2f) / s, sy = cy + (y - getHeight() / 2f) / s;
+        Core.stroke(session, begin, Math.round(sx / screen.getWidth() * 65535), Math.round(sy / screen.getHeight() * 65535));
     }
 
     private void twoFingers(MotionEvent e) {

@@ -48,6 +48,17 @@ final class Core {
     static native void list(long id, String path);
     static native void get(long id, String path);
     static native void cancel(long id);
+    // Karşı taraf 0.11 ve sonrasıysa etkilidir.
+    /** Karşı ekranın üstüne çizilen çizginin yeni noktası (0-65535). */
+    static native void stroke(long id, boolean begin, int x, int y);
+    static native void blank(long id, boolean on);
+
+    static native void english(boolean on);
+    /** Metnin arayüz dilindeki karşılığı (src/dil.rs). */
+    static native String t(String s);
+    static native void crashes(String path);
+    static native String report(String system, String error, String names);
+    static native String reportLink(String body);
 
     // ---- Bu telefonun paylaşılması (src/android/share.rs); kullanan: Share ve Control ----
 

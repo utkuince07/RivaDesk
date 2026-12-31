@@ -99,9 +99,8 @@ final class SharePanel {
         TextView who = ui.label(r.optString("name") + " bağlanmak istiyor", 18, ui.text, true);
         who.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
         card.addView(who);
-        card.addView(ui.label("Kabul ederseniz bu telefonun ekranını görür"
-                + (Control.live != null ? " ve telefonu kontrol eder." : ".")
-                + " Tanımadığınız kişileri reddedin.", 14, ui.muted, false), ui.wide(6));
+        card.addView(ui.label(Ui.t(Control.live != null ? "Kabul ederseniz bu telefonun ekranını görür ve telefonu kontrol eder."
+                : "Kabul ederseniz bu telefonun ekranını görür.") + " " + Ui.t("Tanımadığınız kişileri reddedin."), 14, ui.muted, false), ui.wide(6));
         LinearLayout row = ui.row();
         row.addView(ui.action("Reddet", false, () -> Core.hostAnswer(false)), ui.rest());
         LinearLayout.LayoutParams p = ui.rest();
@@ -182,7 +181,7 @@ final class SharePanel {
         row.addView(col, ui.rest());
         row.addView(on ? ui.icon(Ui.CHECK, 24, ui.dark ? 0xff4cc38a : 0xff1c8a53) : ui.label("Aç", 15, ui.accentText, true));
         ui.button(row, tap);
-        row.setContentDescription(name + ", " + (on ? "açık" : "kapalı") + ". " + text);
+        row.setContentDescription(Ui.t(name) + ", " + Ui.t(on ? "açık" : "kapalı") + ". " + Ui.t(text));
         card.addView(row);
     }
 
@@ -192,14 +191,14 @@ final class SharePanel {
 
     private void askTouch() {
         boolean on = Control.live != null;
-        String text = on ? "Kapatmak için açılan listede \"Riva Desk uzaktan dokunma\"yı seçip kapatın."
-                : "1. Açılan sayfada \"Riva Desk uzaktan dokunma\"yı bulup açın. Samsung'da önce \"Yüklü uygulamalar\"a girin.\n\n"
-                + "2. Sonra bu ekrana geri dönün."
-                + (Build.VERSION.SDK_INT < 33 ? "" : "\n\n\"Kısıtlanmış ayar\" uyarısı çıkarsa: buraya dönüp \"Uygulama bilgisi\"ne "
-                + "basın, sağ üstteki ⋮ menüsünden \"Kısıtlanmış ayarlara izin ver\"i seçin ve 1. adımı yineleyin.");
-        AlertDialog.Builder d = dialog().setTitle("Uzaktan dokunma").setMessage(text).setNegativeButton("Vazgeç", null)
-                .setPositiveButton("Ayarları aç", (x, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        if (!on && Build.VERSION.SDK_INT >= 33) d.setNeutralButton("Uygulama bilgisi", (x, w) ->
+        String text = on ? Ui.t("Kapatmak için açılan listede \"Riva Desk uzaktan dokunma\"yı seçip kapatın.")
+                : Ui.t("1. Açılan sayfada \"Riva Desk uzaktan dokunma\"yı bulup açın. Samsung'da önce \"Yüklü uygulamalar\"a girin.")
+                + "\n\n" + Ui.t("2. Sonra bu ekrana geri dönün.")
+                + (Build.VERSION.SDK_INT < 33 ? "" : "\n\n" + Ui.t("\"Kısıtlanmış ayar\" uyarısı çıkarsa: buraya dönüp \"Uygulama bilgisi\"ne "
+                + "basın, sağ üstteki ⋮ menüsünden \"Kısıtlanmış ayarlara izin ver\"i seçin ve 1. adımı yineleyin."));
+        AlertDialog.Builder d = dialog().setTitle(Ui.t("Uzaktan dokunma")).setMessage(text).setNegativeButton(Ui.t("Vazgeç"), null)
+                .setPositiveButton(Ui.t("Ayarları aç"), (x, w) -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        if (!on && Build.VERSION.SDK_INT >= 33) d.setNeutralButton(Ui.t("Uygulama bilgisi"), (x, w) ->
                 open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.getPackageName()))));
         d.show();
     }
@@ -236,10 +235,10 @@ final class SharePanel {
         need.removeIf(p -> a.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED);
         store.askedSound(true);
         if (need.isEmpty()) capture();
-        else if (need.contains(Manifest.permission.RECORD_AUDIO)) dialog().setTitle("Ses izni")
-                .setMessage("Android şimdi ses kaydı izni soracak. Bu, telefonda çalan sesi karşı tarafa göndermek içindir; "
-                        + "mikrofon dinlenmez. İstemezseniz izin vermeyin, ekran yine paylaşılır.")
-                .setPositiveButton("Devam", (d, w) -> a.requestPermissions(need.toArray(new String[0]), PERMISSIONS)).show();
+        else if (need.contains(Manifest.permission.RECORD_AUDIO)) dialog().setTitle(Ui.t("Ses izni"))
+                .setMessage(Ui.t("Android şimdi ses kaydı izni soracak. Bu, telefonda çalan sesi karşı tarafa göndermek içindir; "
+                        + "mikrofon dinlenmez. İstemezseniz izin vermeyin, ekran yine paylaşılır."))
+                .setPositiveButton(Ui.t("Devam"), (d, w) -> a.requestPermissions(need.toArray(new String[0]), PERMISSIONS)).show();
         else a.requestPermissions(need.toArray(new String[0]), PERMISSIONS);
     }
 
@@ -253,7 +252,7 @@ final class SharePanel {
     }
 
     private void toast(String text) {
-        Toast.makeText(a, text, Toast.LENGTH_LONG).show();
+        Toast.makeText(a, Ui.t(text), Toast.LENGTH_LONG).show();
     }
 
     // ---- Sohbet ----
@@ -265,7 +264,7 @@ final class SharePanel {
         for (int i = Math.max(0, chat.length() - 50); i < chat.length(); i++) {
             JSONArray l = chat.optJSONArray(i);
             boolean mine = l.optBoolean(0);
-            TextView t = ui.label(l.optString(1), 15, mine ? Color.WHITE : ui.text, false);
+            TextView t = ui.label(Ui.RAW + l.optString(1), 15, mine ? Color.WHITE : ui.text, false);
             t.setPadding(ui.dp(12), ui.dp(9), ui.dp(12), ui.dp(9));
             t.setBackground(ui.box(mine ? ui.accent : ui.card, 12, mine ? 0 : ui.line));
             t.setTextIsSelectable(true);

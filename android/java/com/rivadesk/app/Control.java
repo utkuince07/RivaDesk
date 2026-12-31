@@ -60,6 +60,7 @@ public final class Control extends AccessibilityService {
     private void gone() {
         if (live != this) return;
         live = null;
+        if (pen != null) pen.remove();
         Core.hostTouch(false);
         Runnable r = Share.listener;
         if (r != null) r.run();
@@ -71,8 +72,15 @@ public final class Control extends AccessibilityService {
     @Override
     public void onInterrupt() {}
 
+    private Pen pen;
+
     /** Çekirdekten gelen iş; ana iş parçacığında. */
     void job(char kind, String arg) {
+        if (kind == 'd') {
+            if (pen == null) pen = new Pen(this);
+            pen.add(arg);
+            return;
+        }
         if (kind == 't') {
             type(true, () -> write(arg));
             return;

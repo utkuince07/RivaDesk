@@ -48,6 +48,8 @@ pub struct ViewState {
     pub latency: Option<Duration>,
     /// Karşı taraf 0.7 ve sonrasıysa.
     pub features: Option<Features>,
+    /// Karşı tarafın monitörü karartılmış.
+    pub blank: bool,
     /// Sohbet: benden mi, metin.
     pub chat: Vec<(bool, String)>,
     /// En son istenen klasörün içeriği.
@@ -136,6 +138,7 @@ impl Session {
             saved: vec![],
             latency: None,
             features: None,
+            blank: false,
             chat: vec![],
             listing: None,
             sound: vec![],
@@ -167,6 +170,7 @@ impl Session {
                     s.latency = None;
                     // Karşı taraf bu arada güncellenmiş olabilir: her bağlantıda yeniden duyurur.
                     s.features = None;
+                    s.blank = false;
                 });
                 let wait = Duration::from_secs((1 << (attempt - 1).min(3)).min(8));
                 tokio::select! {
@@ -423,6 +427,7 @@ impl Net {
                         self.with(|s| s.latency = Some(rtt));
                     }
                     ToViewer::Notice(t) => self.notice(t),
+                    ToViewer::Blank(on) => self.with(|s| s.blank = on),
                     ToViewer::Features(f) => self.with(|s| s.features = Some(f)),
                     ToViewer::Chat(t) => {
                         self.with(|s| s.chat.push((false, t.chars().take(MAX_CHAT).collect())))

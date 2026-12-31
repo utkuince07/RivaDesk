@@ -2,6 +2,7 @@
 mod chat;
 mod explorer;
 mod home;
+mod report;
 #[cfg(windows)]
 mod install;
 mod session;
@@ -39,6 +40,9 @@ struct App {
     draft: Config,
     id_rx: std::sync::mpsc::Receiver<u32>,
     page: Page,
+    /// Sorun bildiriminde yer alır.
+    last_error: Option<String>,
+    report: report::Dialog,
     address: String,
     password: String,
     show_password: bool,
@@ -87,7 +91,9 @@ pub fn run(rt: tokio::runtime::Handle, connect: Option<String>, password: String
         return Ok(());
     }
     std::thread::spawn(crate::update::clean);
+    crate::report::keep_crashes(crate::config::crash_path().ok());
     let cfg = Config::load()?;
+    crate::dil::set_english(cfg.english());
     #[cfg(target_os = "linux")]
     if cfg.menu {
         platform::app_menu(true);
@@ -166,6 +172,8 @@ pub fn run(rt: tokio::runtime::Handle, connect: Option<String>, password: String
                 page: Page::Home,
                 view: None,
                 error: None,
+                last_error: None,
+                report: Default::default(),
                 toast: old_version.map(|old| {
                     let text = match old == crate::update::CURRENT {
                         true => "Riva Desk bu bilgisayara kuruldu".into(),
@@ -244,7 +252,10 @@ impl eframe::App for App {
                 self.keep_preview(&v);
             }
             if !std::mem::replace(&mut self.hidden, true) {
-                platform::notify("Riva Desk arka planda çalışıyor", "Bilgisayarınıza bağlanılabilir. Kapatmak için saatin yanındaki simgeyi kullanın.");
+                platform::notify(
+                    &tr("Riva Desk arka planda çalışıyor"),
+                    &tr("Bilgisayarınıza bağlanılabilir. Kapatmak için saatin yanındaki simgeyi kullanın."),
+                );
             }
         }
         self.announce_update();
@@ -267,7 +278,7 @@ impl eframe::App for App {
             ctx.send_viewport_cmd(V::RequestUserAttention(egui::UserAttentionType::Critical));
             if !focused {
                 let name = request.as_deref().unwrap_or_default();
-                platform::notify("Bağlantı isteği", &format!("{name} bu bilgisayara bağlanmak istiyor."));
+                platform::notify(&tr("Bağlantı isteği"), &tr(&format!("{name} bu bilgisayara bağlanmak istiyor.")));
             }
         }
         self.asked = request.is_some();
@@ -308,6 +319,7 @@ impl eframe::App for App {
                     v.leave(&ctx);
                     self.keep_preview(&v);
                     self.error = end;
+                    self.last_error = self.error.clone();
                     self.page = Page::Home;
                 }
             }
@@ -342,6 +354,7 @@ impl eframe::App for App {
         self.rename_dialog(&ctx);
         self.request_dialog(&ctx);
         self.update_dialog(&ctx);
+        self.report_dialog(&ctx);
         self.host_chat(&ctx);
         self.show_toast(&ctx);
     }
@@ -472,7 +485,7 @@ impl App {
                 egui::Frame::popup(ui.style()).inner_margin(12).show(ui, |ui| {
                     ui.horizontal(|ui| {
                         dot(ui, pal(ui).accent);
-                        ui.label(text);
+                        ui.label(tr(text));
                     });
                 });
             });
@@ -493,7 +506,7 @@ impl App {
                     ui.set_min_height(38.0);
                     let white = |t: String, f| egui::RichText::new(t).font(f).color(Color32::WHITE);
                     ui.label(white(icon::EYE.into(), icons(18.0)));
-                    let text = format!("{} bu bilgisayara bağlı", a.name);
+                    let text = tr(&format!("{} bu bilgisayara bağlı", a.name));
                     ui.label(white(text, semi(14.0)));
                     ui.label(white(clock(a.since.elapsed().as_secs()), body(14.0)));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -548,7 +561,7 @@ impl App {
                         let s = self.host.state.lock().unwrap();
                         (s.relay.clone(), s.direct.clone())
                     };
-                    let (color, text, sub) = match relay {
+                    let (color, text, sub): (_, &str, String) = match relay {
                         RelayStatus::Online(_) => (p.green, "Çevrimiçi", "Kimlikle bağlanılabilir".to_string()),
                         RelayStatus::Connecting => (p.amber, "Bağlanılıyor…", String::new()),
                         RelayStatus::Failed(e) => (p.red, "Sunucuya ulaşılamıyor", e),
@@ -560,6 +573,7 @@ impl App {
                         }
                         RelayStatus::Off => (p.muted, "Kapalı", "Gelen bağlantı alınmıyor".into()),
                     };
+                    let (text, sub) = (tr(text), tr(&sub));
                     let tip = if slim { format!("{text}. {sub}") } else { sub.clone() };
                     if !sub.is_empty() && !slim {
                         ui.add(egui::Label::new(egui::RichText::new(sub).size(12.0).color(p.muted)).truncate());
@@ -666,6 +680,7 @@ impl App {
 
 fn nav(ui: &mut egui::Ui, ico: char, name: &str, on: bool, slim: bool) -> egui::Response {
     let p = pal(ui);
+    let name = &*tr(name);
     let (r, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 40.0), Sense::click());
     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, name));
     if on || resp.hovered() || resp.has_focus() {

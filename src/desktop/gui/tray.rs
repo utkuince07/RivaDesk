@@ -29,6 +29,7 @@ type Wake = Box<dyn Fn() + Send + Sync>;
 #[cfg(target_os = "linux")]
 mod imp {
     use super::*;
+    use crate::dil::t;
     use ksni::blocking::TrayMethods;
 
     pub struct Icon(ksni::blocking::Handle<Item>);
@@ -74,7 +75,7 @@ mod imp {
                 let activate = Box::new(move |t: &mut Self, _: Option<String>| t.tell(e));
                 ksni::menu::StandardItem { label: label.into(), activate, ..Default::default() }.into()
             };
-            vec![item("Riva Desk'i aç", Event::Open), item("Çık", Event::Quit)]
+            vec![item(&t("Riva Desk'i aç"), Event::Open), item(&t("Çık"), Event::Quit)]
         }
     }
 }
@@ -82,6 +83,7 @@ mod imp {
 #[cfg(windows)]
 mod imp {
     use super::*;
+    use crate::dil::t;
     use tray_icon::menu::{Menu, MenuEvent, MenuItem};
     use tray_icon::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
@@ -93,16 +95,16 @@ mod imp {
             let (w, h) = img.dimensions();
             let icon = tray_icon::Icon::from_rgba(img.into_raw(), w, h).map_err(|e| e.to_string())?;
             let menu = Menu::new();
-            let (open, quit) = (MenuItem::with_id("ac", "Riva Desk'i aç", true, None), MenuItem::with_id("cik", "Çık", true, None));
+            let (open, quit) = (MenuItem::with_id("ac", t("Riva Desk'i aç"), true, None), MenuItem::with_id("cik", t("Çık"), true, None));
             menu.append_items(&[&open, &quit]).map_err(|e| e.to_string())?;
             let tell = std::sync::Arc::new(move |e| {
                 let _ = tx.send(e);
                 wake();
             });
             // Dinleyici bir kez kurulabilir; simge kapatılıp açılınca da aynı adlarla çalışır.
-            let t = tell.clone();
+            let on_menu = tell.clone();
             MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |e: MenuEvent| {
-                t(if e.id == "ac" { Event::Open } else { Event::Quit });
+                on_menu(if e.id == "ac" { Event::Open } else { Event::Quit });
             })));
             TrayIconEvent::set_event_handler(Some(move |e| {
                 if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {

@@ -21,6 +21,16 @@ use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::net::TcpListener;
 use tokio::sync::{mpsc, oneshot, watch, Notify};
 
+/// Paylaşılan ekranın üstüne çizer, monitörü karartır. Bırakılınca izi kalmaz.
+pub trait Overlay {
+    /// Noktalar masaüstünün piksel konumlarıdır; `begin`: yeni çizgi.
+    fn draw(&mut self, begin: bool, points: Vec<(i32, i32)>) -> Result<()>;
+    fn blank(&mut self, on: bool) -> Result<()>;
+}
+
+/// Karartılmış ekranın başındaki kişi oturumu bitirmek isteyince çağrılır.
+pub type OnEscape = Arc<dyn Fn() + Send + Sync>;
+
 pub trait InputSink {
     fn apply(&mut self, msg: InputMsg, screen: Geometry) -> Result<()>;
     /// Bağlantı koparsa basılı kalan her şeyi bırakır.
@@ -38,10 +48,13 @@ pub struct Perms {
     pub sound: bool,
     /// Kilitleme, yeniden başlatma, kapatma.
     pub power: bool,
+    /// Monitörü karartma. Kötüye kullanılabildiği için yalnızca Ayarlar'dan, bilerek açılır.
+    pub blank: bool,
 }
 
 impl Perms {
-    pub const ALL: Self = Self { input: true, clipboard: true, files: true, browse: true, sound: true, power: true };
+    pub const ALL: Self =
+        Self { input: true, clipboard: true, files: true, browse: true, sound: true, power: true, blank: false };
 }
 
 /// 0.6 ve öncesinin ayarlarında yalnızca ilk üç izin vardı.
@@ -53,6 +66,8 @@ struct OldPerms {
     browse: Option<bool>,
     sound: Option<bool>,
     power: Option<bool>,
+    #[serde(default)]
+    blank: bool,
 }
 
 impl From<OldPerms> for Perms {
@@ -65,6 +80,7 @@ impl From<OldPerms> for Perms {
             browse: o.browse.unwrap_or(o.input && o.files),
             sound: o.sound.unwrap_or(o.input),
             power: o.power.unwrap_or(o.input),
+            blank: o.blank,
         }
     }
 }
@@ -125,6 +141,7 @@ pub struct HostState {
 
 type ScreenFactory = Box<dyn Fn() -> Result<Box<dyn ScreenSource>> + Send + Sync>;
 type SoundSource = Box<dyn Fn(&AtomicBool, Box<dyn FnMut(&[i16]) + Send>) -> Result<()> + Send + Sync>;
+type OverlayFactory = Box<dyn Fn(OnEscape) -> Result<Box<dyn Overlay + Send>> + Send + Sync>;
 type InputFactory = Box<dyn Fn() -> Result<Box<dyn InputSink>> + Send + Sync>;
 
 pub struct Host {
@@ -145,6 +162,7 @@ pub struct Host {
     /// Testlerde değiştirilebilir: ses kaynağı ve kapatma, kilitleme.
     pub sound: SoundSource,
     pub power: Box<dyn Fn(Power) -> Result<()> + Send + Sync>,
+    pub overlay: OverlayFactory,
 }
 
 pub const APPROVAL_TIMEOUT: Duration = Duration::from_secs(120);
@@ -188,6 +206,7 @@ impl Host {
             input: Box::new(os::input),
             sound: Box::new(|stop, out| os::sound(stop, out)),
             power: Box::new(os::power),
+            overlay: Box::new(os::overlay),
         }
     }
 
@@ -681,11 +700,19 @@ impl Host {
         let reader = async {
             let mut file: Option<Incoming> = None;
             let mut offered = false;
+            let mut overlay: Option<Box<dyn Overlay + Send>> = None;
+            let (mut dark, mut drawable) = (false, true);
             loop {
                 let msg = tokio::time::timeout(DEAD_AFTER, r.recv())
                     .await
                     .context("bağlantı yanıt vermiyor")??;
                 let perms = self.state.lock().unwrap().perms;
+                // İzin oturum sürerken geri alındı.
+                if dark && !perms.blank {
+                    dark = false;
+                    overlay = None;
+                    let _ = ctl_tx.send(ToViewer::Blank(false));
+                }
                 let deny = |what: &str| {
                     let _ = ctl_tx.send(ToViewer::Notice(format!("Karşı taraf buna izin vermiyor: {what}")));
                 };
@@ -726,6 +753,37 @@ impl Host {
                         }
                     }
                     ToHost::Power(_) => deny("kilitleme ve kapatma"),
+                    ToHost::Draw { begin, points } => {
+                        let g = shared.with(|s| s.geometry);
+                        let at = |v: u16, o: i32, len: u32| o + (v as u64 * len.max(1) as u64 / 65536) as i32;
+                        let points = points.into_iter().take(MAX_POINTS);
+                        let points = points.map(|(x, y)| (at(x, g.x, g.w), at(y, g.y, g.h))).collect();
+                        let r = self.clone().overlay(&mut overlay).and_then(|o| o.draw(begin, points));
+                        if let Err(e) = r.map(|_| drawable = true) {
+                            if std::mem::replace(&mut drawable, false) {
+                                let _ = ctl_tx.send(ToViewer::Notice(format!("Ekrana çizilemiyor: {e:#}")));
+                            }
+                        }
+                    }
+                    ToHost::Blank(on) if perms.blank || !on => {
+                        match self.clone().overlay(&mut overlay).and_then(|o| o.blank(on)) {
+                            Ok(()) => {
+                                if dark != on {
+                                    self.log(true, (if on { "Ekran karartıldı" } else { "Ekran yeniden açıldı" }).into());
+                                }
+                                dark = on;
+                            }
+                            Err(e) => {
+                                let _ = ctl_tx.send(ToViewer::Notice(format!("Ekran karartılamadı: {e:#}")));
+                            }
+                        }
+                        let _ = ctl_tx.send(ToViewer::Blank(dark));
+                    }
+                    ToHost::Blank(_) => {
+                        let why = "Ekran karartma karşı bilgisayarda kapalı. Orada Ayarlar > Güvenlik bölümünden açılır.";
+                        let _ = ctl_tx.send(ToViewer::Notice(why.into()));
+                        let _ = ctl_tx.send(ToViewer::Blank(false));
+                    }
                     ToHost::List(path) if perms.browse => {
                         let ctl = ctl_tx.clone();
                         tokio::task::spawn_blocking(move || {
@@ -803,6 +861,19 @@ impl Host {
             _ = self.replace.notified() => bail!("aynı kişi yeniden bağlandı"),
         };
         result
+    }
+
+    /// Ekran üstü katman ilk gerektiğinde açılır.
+    fn overlay(self: Arc<Self>, o: &mut Option<Box<dyn Overlay + Send>>) -> Result<&mut Box<dyn Overlay + Send>> {
+        if o.is_none() {
+            let me = self.clone();
+            *o = Some((self.overlay)(Arc::new(move || {
+                // Karartılmış ekranın ardında açık kalan iş görünmesin.
+                let _ = (me.power)(Power::Lock);
+                me.disconnect();
+            }))?);
+        }
+        Ok(o.as_mut().expect("az önce açıldı"))
     }
 
     /// Dosya mesajını işler; kullanıcıya bildirilecek bir şey varsa döndürür.

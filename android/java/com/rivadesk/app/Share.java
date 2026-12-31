@@ -434,15 +434,15 @@ public final class Share extends Service {
     }
 
     private void toast(String text) {
-        android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show();
+        android.widget.Toast.makeText(this, Ui.t(text), android.widget.Toast.LENGTH_LONG).show();
     }
 
     // ---- Bildirimler ----
 
     private void channels() {
         NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Ekran paylaşımı", NotificationManager.IMPORTANCE_LOW));
-        nm.createNotificationChannel(new NotificationChannel(CALLS, "Bağlantı istekleri", NotificationManager.IMPORTANCE_HIGH));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, Ui.t("Ekran paylaşımı"), NotificationManager.IMPORTANCE_LOW));
+        nm.createNotificationChannel(new NotificationChannel(CALLS, Ui.t("Bağlantı istekleri"), NotificationManager.IMPORTANCE_HIGH));
     }
 
     private PendingIntent service(String what) {
@@ -466,20 +466,20 @@ public final class Share extends Service {
         Notification.Builder b = note(CHANNEL).setOngoing(true).setOnlyAlertOnce(true);
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         if (a != null) {
-            b.setContentTitle(a.optString("name") + " bağlı").setContentText("Bu telefonun ekranını görüyor")
-                    .addAction(action("Bağlantıyı kes", service(KICK)));
+            b.setContentTitle(a.optString("name") + " bağlı").setContentText(Ui.t("Bu telefonun ekranını görüyor"))
+                    .addAction(action(Ui.t("Bağlantıyı kes"), service(KICK)));
         } else {
-            b.setContentTitle("Bu telefon bağlantıya açık")
+            b.setContentTitle(Ui.t("Bu telefon bağlantıya açık"))
                     .setContentText(s == null || s.isNull("id") ? "Ağa bağlanılıyor…" : "Adres: " + s.optString("id"));
         }
-        return b.addAction(action("Paylaşımı durdur", service(STOP))).build();
+        return b.addAction(action(Ui.t("Paylaşımı durdur"), service(STOP))).build();
     }
 
     private Notification call(String name) {
         return note(CALLS).setCategory(Notification.CATEGORY_CALL).setAutoCancel(true)
-                .setContentTitle(name + " bağlanmak istiyor")
-                .setContentText("Kabul ederseniz bu telefonun ekranını görür")
-                .addAction(action("Reddet", service(REJECT))).addAction(action("Kabul et", service(ACCEPT))).build();
+                .setContentTitle(Ui.t(name + " bağlanmak istiyor"))
+                .setContentText(Ui.t("Kabul ederseniz bu telefonun ekranını görür"))
+                .addAction(action(Ui.t("Reddet"), service(REJECT))).addAction(action(Ui.t("Kabul et"), service(ACCEPT))).build();
     }
 
     private Notification message(JSONObject s, String text) {

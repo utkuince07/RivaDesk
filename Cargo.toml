@@ -40,6 +40,7 @@ zip = { version = "9", default-features = false, features = ["deflate"] }
 iroh = { version = "1.7", default-features = false, features = ["platform-verifier"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 rfd = "0.17"
+sys-locale = "0.3"
 xcap = "0.11"
 
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -48,7 +49,7 @@ ksni = { version = "0.4", default-features = false, features = ["blocking", "zru
 libc = "0.2"
 libloading = "0.8"
 notify-rust = { version = "4", default-features = false, features = ["z"] }
-xcb = { version = "1.7", features = ["damage", "shm", "xfixes"] }
+xcb = { version = "1.7", features = ["damage", "randr", "shape", "shm", "xfixes"] }
 ashpd = { version = "0.14.3", default-features = false, features = ["async-io", "remote_desktop", "screencast"] }
 pipewire = "0.10.1"
 pollster = "1"
@@ -72,6 +73,7 @@ windows = { version = "0.101", features = [
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_IO",
     "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
     "Win32_System_Memory",
     "Win32_System_Pipes",
     "Win32_System_Registry",

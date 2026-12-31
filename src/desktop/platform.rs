@@ -278,6 +278,55 @@ pub fn open(what: &std::ffi::OsStr) {
     }
 }
 
+/// Dosyayı bu bilgisayarın varsayılan yazıcısına gönderir. Doğrudan gönderilemeyen türde
+/// dosyayı kendi programıyla açar ve `false` döner.
+pub fn print(file: &std::path::Path) -> anyhow::Result<bool> {
+    #[cfg(windows)]
+    {
+        use windows::core::{w, HSTRING};
+        use windows::Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWMINNOACTIVE};
+        let name = HSTRING::from(file);
+        // GÜVENLİK: metinler çağrı boyunca yaşar.
+        let r = unsafe { ShellExecuteW(None, w!("print"), &name, None, None, SW_SHOWMINNOACTIVE) };
+        if r.0 as usize > 32 {
+            return Ok(true);
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let ext = file.extension().unwrap_or_default().to_string_lossy().to_lowercase();
+        if ["pdf", "txt", "png", "jpg", "jpeg"].contains(&ext.as_str()) {
+            let out = std::process::Command::new("lp").arg("--").arg(file).stdin(std::process::Stdio::null()).output();
+            let out = anyhow::Context::context(out, "yazdırma hizmeti (CUPS) kurulu değil")?;
+            anyhow::ensure!(out.status.success(), "yazıcı bulunamadı. Bilgisayarın ayarlarından bir yazıcı seçin");
+            return Ok(true);
+        }
+    }
+    open(file.as_os_str());
+    Ok(false)
+}
+
+/// Sorun bildirimi için işletim sisteminin adı ve sürümü.
+pub fn system() -> String {
+    let run = |c: &str, args: &[&str]| {
+        let mut p = std::process::Command::new(c);
+        #[cfg(windows)]
+        std::os::windows::process::CommandExt::creation_flags(&mut p, 0x0800_0000);
+        let out = p.args(args).stdin(std::process::Stdio::null()).output().ok()?;
+        Some(String::from_utf8_lossy(&out.stdout).trim().to_string())
+    };
+    if cfg!(windows) {
+        run("cmd", &["/c", "ver"]).unwrap_or_else(|| "Windows".into())
+    } else if cfg!(target_os = "macos") {
+        format!("macOS {}", run("sw_vers", &["-productVersion"]).unwrap_or_default())
+    } else {
+        let text = std::fs::read_to_string("/etc/os-release").unwrap_or_default();
+        let name = text.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).unwrap_or("Linux").trim_matches('"').to_string();
+        let var = |k| std::env::var(k).unwrap_or_else(|_| "?".into());
+        format!("{name}, {} / {}", var("XDG_CURRENT_DESKTOP"), var("XDG_SESSION_TYPE"))
+    }
+}
+
 /// Tek dosyalık Linux sürümü kendini uygulama menüsüne ekler ya da çıkarır. Kurulu değilse `None`.
 #[cfg(target_os = "linux")]
 pub fn app_menu(on: bool) -> Option<()> {
@@ -400,6 +449,7 @@ pub mod host {
     pub use crate::config::network_identity;
     pub use crate::files::{download_dir, places};
     pub use crate::input::open as input;
+    pub use crate::overlay::open as overlay;
     pub use crate::sound::capture as sound;
     use anyhow::Result;
 

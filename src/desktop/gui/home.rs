@@ -89,7 +89,7 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.set_min_height(38.0);
                     ui.label(RichText::new(icon::WARNING).font(icons(17.0)).color(pal(ui).amber));
-                    ui.label(format!("{}: {}", m.name, m.why));
+                    ui.label(format!("{}: {}", tr(m.name), tr(m.why)));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if button(ui, Kind::Plain, None, "İzin ver", None).clicked() {
                             (m.ask)();
@@ -131,7 +131,7 @@ impl App {
         if let Some(e) = &self.error {
             ui.horizontal(|ui| {
                 ui.label(RichText::new(icon::WARNING).font(icons(17.0)).color(p.red));
-                ui.add(egui::Label::new(RichText::new(e).color(p.red)).wrap());
+                ui.add(egui::Label::new(RichText::new(tr(e)).color(p.red)).wrap());
             });
         }
     }
@@ -147,7 +147,7 @@ impl App {
         };
         let soft = Color32::from_white_alpha(215);
         let small = |ui: &mut egui::Ui, t: &str| {
-            ui.add(egui::Label::new(RichText::new(t).size(12.5).color(soft)).wrap())
+            ui.add(egui::Label::new(RichText::new(tr(t)).size(12.5).color(soft)).wrap())
         };
         let big = |t: &str| RichText::new(t).font(semi(26.0)).color(Color32::WHITE);
         let id = match relay {
@@ -156,7 +156,7 @@ impl App {
         };
         let ip = self.local_ip.1.clone().filter(|_| self.cfg.direct && direct.is_ok());
 
-        ui.label(RichText::new("Bu bilgisayar").font(semi(15.5)).color(Color32::WHITE));
+        ui.label(RichText::new(tr("Bu bilgisayar")).font(semi(15.5)).color(Color32::WHITE));
         if let Some(id) = id {
             small(ui, "Kimlik");
             ui.horizontal(|ui| {
@@ -190,7 +190,7 @@ impl App {
             ui.set_min_height(34.0);
             if fixed {
                 ui.label(RichText::new(icon::LOCK).font(icons(17.0)).color(soft));
-                ui.label(RichText::new("Sabit parola kullanılıyor").color(Color32::WHITE));
+                ui.label(RichText::new(tr("Sabit parola kullanılıyor")).color(Color32::WHITE));
                 return;
             }
             ui.label(big(&password));
@@ -204,18 +204,18 @@ impl App {
         if id.is_some() || ip.is_some() {
             ui.add_space(4.0);
             if button(ui, Kind::Glass, Some(icon::SEND), "Daveti kopyala", None)
-                .on_hover_text("Adresi ve parolayı mesajla göndermeye hazır biçimde kopyalar")
+                .on_hover_text(tr("Adresi ve parolayı mesajla göndermeye hazır biçimde kopyalar"))
                 .clicked()
             {
-                let mut t = String::from("Riva Desk ile bilgisayarıma bağlanabilirsin.\n");
+                let mut t = tr("Riva Desk ile bilgisayarıma bağlanabilirsin.") + "\n";
                 if let Some(id) = id {
-                    t += &format!("Kimlik: {}\n", format_id(id));
+                    t += &(tr(&format!("Kimlik: {}", format_id(id))) + "\n");
                 }
                 if let Some(ip) = &ip {
-                    t += &format!("Aynı ağdaysan: {ip}\n");
+                    t += &(tr(&format!("Aynı ağdaysan: {ip}")) + "\n");
                 }
                 if !fixed {
-                    t += &format!("Parola: {password}\n");
+                    t += &(tr(&format!("Parola: {password}")) + "\n");
                 }
                 self.copy(ui, &t, "Davet");
             }
@@ -381,7 +381,7 @@ impl App {
             let pin = if r.pinned { "Sabitlemeyi kaldır" } else { "Başa sabitle" };
             if r.mac.is_some()
                 && menu_item(ui, icon::WAKE, "Uyandır", false)
-                    .on_hover_text("Aynı yerel ağdaysa ve ağdan uyandırma (Wake-on-LAN) açıksa çalışır")
+                    .on_hover_text(tr("Aynı yerel ağdaysa ve ağdan uyandırma (Wake-on-LAN) açıksa çalışır"))
                     .clicked()
             {
                 act = Some(Act::Wake);
@@ -482,7 +482,7 @@ impl App {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(RichText::new(ago(l.at.elapsed().as_secs())).size(12.5).color(p.muted));
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                            ui.add(egui::Label::new(&l.text).wrap());
+                            ui.add(egui::Label::new(tr(&l.text)).wrap());
                         });
                     });
                 });

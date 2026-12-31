@@ -40,6 +40,10 @@ pub mod icon {
     pub const SEND: char = '\u{e398}';
     pub const CAMERA: char = '\u{e10e}';
     pub const PENCIL: char = '\u{e3b4}';
+    pub const PEN: char = '\u{e3ae}';
+    pub const PRINTER: char = '\u{e3dc}';
+    pub const BUG: char = '\u{e5f4}';
+    pub const LANGUAGE: char = '\u{e4a2}';
     pub const PALETTE: char = '\u{e6c8}';
     pub const TEXT: char = '\u{e6ee}';
     pub const IMAGE: char = '\u{e2ca}';
@@ -60,6 +64,11 @@ pub mod icon {
     pub const CIRCLE: char = '\u{e18a}';
     pub const SQUARE: char = '\u{e45e}';
     pub const WAKE: char = '\u{e2de}';
+}
+
+/// Metni arayüz dilinde verir; aşağıdaki bileşenler kendiliğinden çevirir.
+pub fn tr(s: &str) -> String {
+    crate::dil::t(s).into_owned()
 }
 
 #[derive(Clone, Copy)]
@@ -236,19 +245,19 @@ pub fn apply(ctx: &egui::Context, light: bool, accent: usize, scale: f32) {
 
 pub fn title(ui: &mut Ui, text: &str, sub: &str) {
     let p = pal(ui);
-    ui.label(egui::RichText::new(text).font(semi(24.0)).color(p.text));
-    ui.label(egui::RichText::new(sub).color(p.muted));
+    ui.label(egui::RichText::new(tr(text)).font(semi(24.0)).color(p.text));
+    ui.label(egui::RichText::new(tr(sub)).color(p.muted));
     ui.add_space(12.0);
 }
 
 pub fn heading(ui: &mut Ui, text: &str) {
     let p = pal(ui);
-    ui.label(egui::RichText::new(text).font(semi(15.5)).color(p.text));
+    ui.label(egui::RichText::new(tr(text)).font(semi(15.5)).color(p.text));
 }
 
-pub fn muted(ui: &mut Ui, text: impl Into<String>) {
+pub fn muted(ui: &mut Ui, text: impl AsRef<str>) {
     let p = pal(ui);
-    ui.add(egui::Label::new(egui::RichText::new(text).size(13.0).color(p.muted)).wrap());
+    ui.add(egui::Label::new(egui::RichText::new(tr(text.as_ref())).size(13.0).color(p.muted)).wrap());
 }
 
 pub fn card<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
@@ -310,6 +319,7 @@ pub enum Kind {
 /// Simge ve yazıdan oluşan düğme. `width` verilirse içerik ortalanır.
 pub fn button(ui: &mut Ui, kind: Kind, icon: Option<char>, text: &str, width: Option<f32>) -> Response {
     let p = pal(ui);
+    let text = &*tr(text);
     let label = ui.painter().layout_no_wrap(text.into(), semi(14.0), Color32::PLACEHOLDER);
     let ico = icon.map(|i| ui.painter().layout_no_wrap(i.into(), icons(17.0), Color32::PLACEHOLDER));
     let gap = if ico.is_some() && !text.is_empty() { 8.0 } else { 0.0 };
@@ -356,6 +366,7 @@ pub fn glass_icon(ui: &mut Ui, icon: char, tip: &str) -> Response {
 }
 
 fn icon_button_tint(ui: &mut Ui, icon: char, tip: &str, idle: Color32, hot: Color32, back: Color32) -> Response {
+    let tip = &*tr(tip);
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(32.0), Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), tip));
     let on = resp.hovered() || resp.has_focus();
@@ -378,9 +389,10 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T,
             let order: Vec<_> = if ltr { options.iter().rev().collect() } else { options.iter().collect() };
             for (v, name) in order {
                 let on = value == v;
-                let g = ui.painter().layout_no_wrap((*name).into(), if on { semi(13.0) } else { body(13.0) }, Color32::PLACEHOLDER);
+                let name = &*tr(name);
+                let g = ui.painter().layout_no_wrap(name.into(), if on { semi(13.0) } else { body(13.0) }, Color32::PLACEHOLDER);
                 let (r, resp) = ui.allocate_exact_size(Vec2::new(g.size().x + 22.0, 28.0), Sense::click());
-                resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, on, *name));
+                resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, on, name));
                 if on {
                     ui.painter().rect_filled(r, 7, p.accent);
                 } else if resp.hovered() || resp.has_focus() {
@@ -401,6 +413,7 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T,
 /// Menülerde simgeli satır.
 pub fn menu_item(ui: &mut Ui, ico: char, text: &str, danger: bool) -> Response {
     let p = pal(ui);
+    let text = &*tr(text);
     let color = if danger { p.red } else { p.text };
     let (r, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width().max(170.0), 34.0), Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::MenuItem, true, text));
@@ -436,7 +449,7 @@ pub fn toggle(ui: &mut Ui, on: &mut bool, name: &str) -> Response {
         *on = !*on;
         resp.mark_changed();
     }
-    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Switch, ui.is_enabled(), *on, name));
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Switch, ui.is_enabled(), *on, tr(name)));
     let t = ui.ctx().animate_bool_responsive(resp.id, *on);
     let line = if resp.has_focus() { Stroke::new(2.0, p.text) } else { Stroke::NONE };
     let off = p.muted.lerp_to_gamma(p.card, 0.5);
@@ -464,9 +477,9 @@ pub fn row<R>(ui: &mut Ui, icon: char, name: &str, sub: &str, right: impl FnOnce
                     ui.add_space(8.0);
                 }
                 ui.spacing_mut().item_spacing.y = 2.0;
-                ui.label(egui::RichText::new(name).color(p.text));
+                ui.label(egui::RichText::new(tr(name)).color(p.text));
                 if !sub.is_empty() {
-                    ui.add(egui::Label::new(egui::RichText::new(sub).size(12.5).color(p.muted)).wrap());
+                    ui.add(egui::Label::new(egui::RichText::new(tr(sub)).size(12.5).color(p.muted)).wrap());
                 }
             });
             out
@@ -480,7 +493,7 @@ pub fn field(ui: &mut Ui, text: &mut String, hint: &str, password: bool, width: 
     let p = pal(ui);
     ui.add(
         egui::TextEdit::singleline(text)
-            .hint_text(egui::RichText::new(hint).color(p.muted.gamma_multiply(0.75)))
+            .hint_text(egui::RichText::new(tr(hint)).color(p.muted.gamma_multiply(0.75)))
             .password(password)
             .font(body(15.0))
             .margin(egui::vec2(12.0, 10.0))
@@ -506,12 +519,13 @@ pub fn os_icon(os: &str) -> char {
 
 /// "3 dk önce" biçiminde geçen süre.
 pub fn ago(secs: u64) -> String {
-    match secs {
+    let text = match secs {
         0..=59 => "az önce".into(),
         60..=3599 => format!("{} dk önce", secs / 60),
         3600..=86399 => format!("{} saat önce", secs / 3600),
         _ => format!("{} gün önce", secs / 86400),
-    }
+    };
+    tr(&text)
 }
 
 pub fn clock(secs: u64) -> String {

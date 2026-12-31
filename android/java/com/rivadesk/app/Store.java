@@ -36,6 +36,22 @@ final class Store {
     Store(Context c) {
         prefs = c.getSharedPreferences("ayarlar", Context.MODE_PRIVATE);
         shots = new File(c.getFilesDir(), "onizleme");
+        // 0.11'den önce kurulmuş uygulama Türkçe kalır, yeni kurulan telefonun dilini izler.
+        if (!prefs.contains("lang")) lang(prefs.getAll().isEmpty() ? "" : "tr");
+        else speak();
+    }
+
+    /** "tr", "en" ya da boş: telefonun dili. */
+    String lang() { return prefs.getString("lang", ""); }
+    void lang(String v) {
+        prefs.edit().putString("lang", v).apply();
+        speak();
+    }
+
+    private void speak() {
+        String l = lang();
+        if (l.isEmpty()) l = java.util.Locale.getDefault().getLanguage();
+        Core.english(!l.equals("tr"));
     }
 
     /** Karşı tarafta görünen ad. */

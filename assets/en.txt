@@ -1,0 +1,2146 @@
+# Arayüz sözlüğü: Türkçe satır, altında İngilizcesi. {} yerine gelen de çevrilir; {!} ad ya da yoldur, olduğu gibi kalır.
+# Eksik kalanları `paket/dil.py` listeler.
+
+# Bağlantı ve ağ
+
+Karşı taraf bağlantıyı kapattı
+The other side closed the connection
+
+Bağlantı koptu: {}
+Connection lost: {}
+
+çerçeve çok büyük: {}
+frame too large: {}
+
+Kimlik 9 haneli olmalı
+The ID must have 9 digits
+
+Bir kimlik veya IP adresi yazın
+Enter an ID or IP address
+
+geçersiz ses parçası
+invalid audio data
+
+PulseAudio kitaplığı yok
+the PulseAudio library is missing
+
+ses sunucusuna bağlanılamadı ({})
+couldn't connect to the sound server ({})
+
+ses aygıtı durdu ({})
+the audio device stopped ({})
+
+ses aygıtı durdu
+the audio device stopped
+
+ses çıkışı yok
+no audio output
+
+ses biçimi desteklenmiyor
+audio format not supported
+
+macOS çalınan sesin paylaşılmasına izin vermiyor
+macOS doesn't allow sharing the sound being played
+
+Port {} başka bir programda açık
+Port {} is in use by another program
+
+Port {} açılamadı: {}
+Couldn't open port {}: {}
+
+ayarlar okunamadı
+couldn't read the settings
+
+Aktarıcı yanıt vermiyor
+The relay isn't responding
+
+aktarıcı üzerinden
+through a relay
+
+beklenmeyen yanıt
+unexpected reply
+
+İnternet bağlantısı yok ya da engelleniyor
+No internet connection, or it is blocked
+
+ağ kapandı
+the network closed
+
+internet üzerinden
+over the internet
+
+çok fazla hatalı parola; bağlantı reddedildi
+too many wrong passwords; connection refused
+
+hatalı parola
+wrong password
+
+beklenmeyen mesaj
+unexpected message
+
+Sürümler uyumsuz, iki tarafı da güncelleyin
+The versions don't match, update both sides
+
+{!} ({}) bağlandı
+{} ({}) connected
+
+{!} oturumu bitti
+{}'s session ended
+
+{!} oturumu bitti: {}
+{}'s session ended: {}
+
+{!} oturumu bitti{}
+{}'s session ended{}
+
+tarayıcıdan, doğrudan
+from a browser, direct
+
+Karşı taraf şu anda başka bir oturumda
+The other side is in another session right now
+
+Karşı taraf isteği reddetti
+The other side declined the request
+
+Karşı taraf isteği yanıtlamadı
+The other side didn't answer the request
+
+yakalama başlamadı
+capture didn't start
+
+Karşı tarafın ekranı alınamadı: {}
+Couldn't get the other side's screen: {}
+
+Dosya verildi: {!}
+File sent: {}
+
+aktarım iptal edildi
+transfer cancelled
+
+ekran yakalama durdu
+screen capture stopped
+
+bağlantı yanıt vermiyor
+the connection isn't responding
+
+bağlantı bu taraftan kesildi
+disconnected from this side
+
+Karşı taraf buna izin vermiyor: {}
+The other side doesn't allow this: {}
+
+yeniden başlatma
+restart
+
+kilitleme
+lock
+
+kapatma
+shutdown
+
+Uzaktan {} istendi
+Remote {} requested
+
+Uzaktan {} yapılamadı: {}
+Remote {} failed: {}
+
+Ekrana çizilemiyor: {}
+Can't draw on the screen: {}
+
+Ekran karartıldı
+Screen blanked
+
+Ekran yeniden açıldı
+Screen restored
+
+Ekran karartılamadı: {}
+Couldn't blank the screen: {}
+
+Ekran karartma karşı bilgisayarda kapalı. Orada Ayarlar > Güvenlik bölümünden açılır.
+Screen blanking is turned off on the other computer. It can be turned on there in Settings > Security.
+
+Karşı taraf dosyalarını göstermeye izin vermiyor
+The other side doesn't allow browsing its files
+
+dosya alma
+receiving files
+
+klasör seçme
+choosing a folder
+
+Karşı taraf bağlantıyı kesti
+The other side disconnected
+
+aynı kişi yeniden bağlandı
+the same person reconnected
+
+Dosya aktarımına izin verilmiyor
+File transfer isn't allowed
+
+Dosya alınamadı: {}
+Couldn't receive the file: {}
+
+Ses paylaşılamıyor: {}
+Can't share sound: {}
+
+Fare/klavye kullanılamıyor: {}
+Mouse/keyboard can't be used: {}
+
+Girdi uygulanamadı: {}
+Couldn't apply input: {}
+
+geçersiz kare
+invalid frame
+
+klasörler çok derin
+folders are nested too deeply
+
+dosya bildirilen boyutu aştı
+the file is larger than announced
+
+dosya eksik geldi
+the file arrived incomplete
+
+uygun dosya adı bulunamadı
+couldn't find a free file name
+
+bütün bir sürücü gönderilemez
+a whole drive can't be sent
+
+bu tür dosya gönderilemez
+this kind of file can't be sent
+
+klasörde çok fazla dosya var
+the folder has too many files
+
+klasör boş
+the folder is empty
+
+bağlantı kapandı
+the connection closed
+
+{!} okunurken kısaldı
+{} got shorter while being read
+
+geçersiz klasör yolu
+invalid folder path
+
+Klasör açılamadı: {}
+Couldn't open the folder: {}
+
+Ev klasörü
+Home folder
+
+Masaüstü
+Desktop
+
+Belgeler
+Documents
+
+İndirilenler
+Downloads
+
+Resimler
+Pictures
+
+{}: sürücüsü
+{}: drive
+
+Bütün dosyalar
+All files
+
+RIVADESK_PASSWORD en az {} karakter olmalı
+RIVADESK_PASSWORD must be at least {} characters
+
+teklif çok uzun
+the offer is too long
+
+teklif okunamadı
+couldn't read the offer
+
+ağ kartı yok
+no network adapter
+
+gelen veri işlenemiyor
+can't process incoming data
+
+kanal kapandı
+the channel closed
+
+kanal dolu
+the channel is full
+
+bozuk anahtar
+broken key
+
+Kimlik hizmeti şu an yanıt vermiyor, biraz sonra yeniden deneyin
+The ID service isn't responding right now, try again in a moment
+
+Kimlik hizmetine ulaşılamadı, internet bağlantınızı kontrol edin
+Couldn't reach the ID service, check your internet connection
+
+kimlik hizmetinden bozuk yanıt
+broken reply from the ID service
+
+ağ açılamadı
+couldn't open the network
+
+zaman aşımı
+timed out
+
+Bu kimlik çevrimdışı ya da yok
+This ID is offline or doesn't exist
+
+şifre çözme hatası
+decryption error
+
+şifreleme hatası
+encryption error
+
+karşı taraf uyumlu bir Riva Desk sürümü değil
+the other side isn't a compatible Riva Desk version
+
+anahtar değişimi: {}
+key exchange: {}
+
+Karşı taraf bağlantıyı reddetti (çok fazla hatalı deneme olabilir)
+The other side refused the connection (possibly too many failed attempts)
+
+beklenmeyen onay
+unexpected confirmation
+
+El sıkışma zaman aşımına uğradı
+The handshake timed out
+
+Parola yanlış
+Wrong password
+
+Bağlantı kapatıldı
+Connection closed
+
+Kimlikle bağlanmak için ayarlardan bir aktarıcı sunucu girin
+To connect with an ID, enter a relay server in Settings
+
+Karşı taraf yanıt vermedi
+The other side didn't respond
+
+Ses çalınamıyor: {}
+Can't play sound: {}
+
+Doğrudan bağlantı kurulamadı, ortak aktarıcı kullanılıyor. Görüntü yavaşsa kaliteyi Hızlı yapın.
+A direct connection couldn't be made, so a shared relay is used. If the picture is slow, set the quality to Fast.
+
+Karşı taraf yanıt vermiyor
+The other side isn't responding
+
+geçersiz ekran boyutu
+invalid screen size
+
+geçersiz bölge
+invalid region
+
+çok fazla video karesi
+too many video frames
+
+Dosya kaydedilemedi: {}
+Couldn't save the file: {}
+
+{!} kaydedilemedi: {}
+Couldn't save {}: {}
+
+Aktarım iptal edildi
+Transfer cancelled
+
+{!} gönderilemedi: {}
+Couldn't send {}: {}
+
+{!} gönderilemedi
+Couldn't send {}
+
+klasör göndermek için karşı tarafın Riva Desk'i güncellemesi gerekiyor
+to send folders, the other side needs to update Riva Desk
+
+görüntü çözülemedi: {}
+couldn't decode the picture: {}
+
+görüntü boyutu uyuşmuyor
+picture size doesn't match
+
+video çözücü açılamadı
+couldn't open the video decoder
+
+video karesi çözülemedi
+couldn't decode a video frame
+
+video için uygunsuz boyut
+unsuitable size for video
+
+video kodlayıcı açılamadı
+couldn't open the video encoder
+
+kare boyutu kodlayıcıyla uyuşmuyor
+frame size doesn't match the encoder
+
+video hızı ayarlanamadı
+couldn't set the video rate
+
+video karesi kodlanamadı
+couldn't encode a video frame
+
+internet bağlantısı: {}
+internet connection: {}
+
+# Güncelleme
+
+sürüm bilgisi okunamadı
+couldn't read the version information
+
+sürüm bilgisi geçersiz
+invalid version information
+
+sürüm bilgisi çok büyük
+version information too large
+
+Güncelleme sunucusuna ulaşılamadı, internet bağlantınızı kontrol edin
+Couldn't reach the update server, check your internet connection
+
+indirme klasörüne yazılamıyor
+can't write to the download folder
+
+indirilen dosya beklenenden büyük
+the downloaded file is larger than expected
+
+indirilen dosya doğrulanamadı
+the downloaded file couldn't be verified
+
+indirme kaynağı yok
+no download source
+
+Güncelleme indirilemedi
+Couldn't download the update
+
+Program Riva Desk.app içinden çalışmıyor
+The program isn't running from inside Riva Desk.app
+
+Bu kurulum kendini güncelleyemez. Siteden yeni dosyayı indirin
+This installation can't update itself. Download the new file from the website
+
+Programın bulunduğu klasöre yazılamıyor. Dosyayı kendi klasörlerinizden birine taşıyın
+Can't write to the program's folder. Move the file to one of your own folders
+
+pakette program yok
+the package has no program in it
+
+program çok büyük
+the program is too large
+
+eski sürüm yerinden alınamadı
+couldn't move the old version away
+
+eski sürüm geri konamadı
+couldn't put the old version back
+
+yeni sürüm yerine konamadı
+couldn't put the new version in place
+
+indirilen dosya program değil
+the downloaded file isn't a program
+
+paket açılamadı
+couldn't open the package
+
+Yeni sürüm kuruldu ama açılamadı; programı kendiniz yeniden açın
+The new version was installed but couldn't be opened; open the program again yourself
+
+Riva Desk {} çıktı
+Riva Desk {} is out
+
+Yenilikleri görmek ve güncellemek için Riva Desk'i açın.
+Open Riva Desk to see what's new and update.
+
+{} hazır
+{} is ready
+
+Riva Desk {} çıktı, görmek için tıklayın
+Riva Desk {} is out, click to see it
+
+Kurulu sürüm: {} · İndirme: {}
+Installed version: {} · Download: {}
+
+İndiriliyor. Bitince program kendiliğinden yeniden açılır.
+Downloading. The program reopens by itself when it's done.
+
+Kuruluyor…
+Installing…
+
+Yeni sürüm açılıyor…
+Opening the new version…
+
+Kurulu olduğu için Windows yönetici onayı isteyecek. Açık olan bağlantı kapanır.
+Because it's installed, Windows will ask for administrator approval. Any open connection will close.
+
+Güncelleyince açık olan bağlantı kapanır.
+Updating closes the open connection.
+
+Ayarlarınız, kimliğiniz ve bilgisayar listeniz aynen kalır.
+Your settings, ID and computer list stay as they are.
+
+Sonra
+Later
+
+Siteden indir
+Get it from the website
+
+Güncelle
+Update
+
+Güncelleme
+Updates
+
+Denetleniyor…
+Checking…
+
+{} sürümü hazır.
+Version {} is ready.
+
+En yeni sürümü kullanıyorsunuz.
+You have the latest version.
+
+En yeni sürümü kullanıyorsunuz
+You have the latest version
+
+Yenilikler ve kurulum
+What's new and install
+
+Denetle
+Check
+
+Yeni sürüm çıkınca haber ver
+Tell me about new versions
+
+Birkaç saatte bir bakılır. Siz istemeden hiçbir şey indirilmez.
+Checked every few hours. Nothing is downloaded unless you ask.
+
+# Sorun bildirme
+
+Sistem
+System
+
+Ne yapıyordunuz, ne oldu?
+What were you doing, and what happened?
+
+Sorun:
+Problem:
+
+Sorun bildir
+Report a problem
+
+Yalnızca aşağıdakiler gönderilir. İsterseniz düzeltin ya da silin; GitHub'da herkes görebilir.
+Only the text below is sent. Edit or remove anything you like; everyone can see it on GitHub.
+
+Bir şey çalışmıyorsa gereken bilgileri toplar. Kimlik, parola ve adresler eklenmez.
+If something isn't working, this gathers the details needed. IDs, passwords and addresses are not included.
+
+Bilgileri göster
+Show details
+
+Bilgiler
+Details
+
+GitHub'da aç
+Open on GitHub
+
+Kopyala
+Copy
+
+Kapat
+Close
+
+# Ekran katmanı ve yakalama
+
+girdi aygıtı açılamadı: {}
+couldn't open the input device: {}
+
+Wayland oturumunda desteklenmiyor, X11 oturumu açın
+not supported in a Wayland session, log in with X11
+
+pencere açılamadı
+couldn't open a window
+
+ekran yok
+no screen
+
+çıktı yok
+no output
+
+bu ekran kartı desteklemiyor
+this graphics card doesn't support it
+
+renk eğrisi yok
+no color curve
+
+karşı bilgisayar Mac, orada henüz desteklenmiyor
+the other computer is a Mac, which isn't supported yet
+
+işletim sistemi izin vermedi
+the operating system didn't allow it
+
+pencere yanıt vermedi
+the window didn't respond
+
+Riva Desk: bu bilgisayar uzaktan kullanılıyor.\nBağlantıyı kesip bilgisayarı kilitlemek için Esc tuşuna üç kez basın.
+Riva Desk: this computer is being used remotely.\nTo disconnect and lock the computer, press Esc three times.
+
+Windows 10'un 2004 ya da daha yeni bir sürümü gerekir
+Windows 10 version 2004 or newer is required
+
+monitörler listelenemedi
+couldn't list the monitors
+
+monitör bulunamadı
+monitor not found
+
+ekran yakalanamadı
+couldn't capture the screen
+
+biçim yok
+no format
+
+biçim
+format
+
+alışılmadık piksel biçimi
+unusual pixel format
+
+boş ekran
+empty screen
+
+paylaşılan bellek
+shared memory
+
+paylaşılan bellek alınamadı
+couldn't get shared memory
+
+paylaşılan bellek bağlanamadı
+couldn't attach shared memory
+
+sunucu paylaşılan belleği kabul etmedi
+the server refused shared memory
+
+sunucu desteklemiyor
+the server doesn't support it
+
+ekran boyutu değişti
+the screen size changed
+
+beklenmeyen görüntü boyutu
+unexpected picture size
+
+ileti çok büyük
+message too large
+
+ileti yarım kaldı
+message cut short
+
+ayar klasörü yok
+no settings folder
+
+ayar klasörü bulunamadı
+settings folder not found
+
+ayar dosyası bozuk: {}
+the settings file is broken: {}
+
+okunamadı: {}
+couldn't read: {}
+
+Ekran paylaşım izni bu bilgisayarda verilmedi
+Screen sharing wasn't allowed on this computer
+
+Wayland ekran paylaşımı açılamadı
+Couldn't start Wayland screen sharing
+
+Paylaşılacak ekran seçilmedi
+No screen was chosen to share
+
+Ekran akışı koptu: {}
+The screen stream broke: {}
+
+Ekran paylaşımı durduruldu
+Screen sharing was stopped
+
+Ekrandan henüz görüntü gelmedi
+No picture from the screen yet
+
+ekran paylaşımı açık değil
+screen sharing isn't on
+
+karşı taraf paylaşım penceresinde uzaktan etkileşime izin vermedi, yalnızca izleyebilirsiniz
+the other side didn't allow remote interaction in the sharing window, so you can only watch
+
+ekran paylaşımı bitti
+screen sharing ended
+
+dönük ekran
+rotated screen
+
+ekran kartı çıkışı bulunamadı
+graphics output not found
+
+D3D11 aygıtı yok
+no D3D11 device
+
+bağlam yok
+no context
+
+doku yok
+no texture
+
+ekran düzeni değişti
+the screen layout changed
+
+ilk kare gelmedi
+the first frame didn't arrive
+
+ilk kare boş
+the first frame is empty
+
+kare yok
+no frame
+
+beklenmeyen kare biçimi
+unexpected frame format
+
+kare okunamadı
+couldn't read the frame
+
+Uzak oturum
+Remote session
+
+yazdırma hizmeti (CUPS) kurulu değil
+the printing service (CUPS) isn't installed
+
+yazıcı bulunamadı. Bilgisayarın ayarlarından bir yazıcı seçin
+no printer found. Choose a printer in the computer's settings
+
+Ekran Kaydı
+Screen Recording
+
+bağlanan kişi ekranınızı görebilsin
+so the person connecting can see your screen
+
+Erişilebilirlik
+Accessibility
+
+bağlanan kişi fare ve klavyeyi kullanabilsin
+so the person connecting can use the mouse and keyboard
+
+Dosya kaydedildi: {!}
+File saved: {}
+
+# Windows kurulumu ve hizmeti
+
+hizmet yalnızca Windows tarafından başlatılır
+the service can only be started by Windows
+
+hizmet başladı, sürüm {}
+service started, version {}
+
+hizmet durdu
+service stopped
+
+yardımcı kapandı
+the helper closed
+
+yardımcı {}. oturumda açılamadı: {}
+couldn't open the helper in session {}: {}
+
+oturum seçilemedi
+couldn't select the session
+
+iş nesnesi
+job object
+
+yardımcı: {}
+helper: {}
+
+pencere istasyonu: {}
+window station: {}
+
+yardımcı {}. oturumda hazır
+the helper is ready in session {}
+
+bağlantı: {}
+connection: {}
+
+boru açılamadı
+couldn't open the pipe
+
+tanınmayan program: {}
+unknown program: {}
+
+başka oturum
+another session
+
+etkin masaüstü açılamıyor
+can't open the active desktop
+
+ekran şu an değişiyor
+the screen is changing right now
+
+masaüstüne geçilemedi
+couldn't switch to the desktop
+
+boru hizmetin değil
+the pipe doesn't belong to the service
+
+beklenmeyen yanıt: {}
+unexpected reply: {}
+
+kare eksik
+incomplete frame
+
+Riva Desk hizmeti çalışmıyor; o bilgisayarda Ayarlar sayfasından onarın
+The Riva Desk service isn't running; repair it from the Settings page on that computer
+
+Bunları da görmek için o bilgisayarda Riva Desk'i Ayarlar sayfasından kurun
+To see these too, install Riva Desk from the Settings page on that computer
+
+Karşı ekranda yönetici onayı ya da kilit ekranı var. {}
+The other screen shows an administrator prompt or the lock screen. {}
+
+hizmet yöneticisi açılamadı
+couldn't open the service manager
+
+hizmet yanıt vermiyor
+the service isn't responding
+
+hizmet kaydedilemedi
+couldn't register the service
+
+Uzak bağlantı sırasında yönetici onayı pencerelerini ve kilit ekranını gösterir.
+Shows administrator prompts and the lock screen during a remote connection.
+
+hizmet başlatılamadı
+couldn't start the service
+
+Yönetici onayı verilmedi
+Administrator approval wasn't given
+
+Yönetici onayı istenemedi
+Couldn't ask for administrator approval
+
+Kurulum başlatılamadı
+Couldn't start the installation
+
+Kurulum tamamlanamadı
+Couldn't finish the installation
+
+klasör yok
+no such folder
+
+program klasörü açılamadı
+couldn't open the program folder
+
+program klasörüne yazılamadı
+couldn't write to the program folder
+
+Lisanslar
+Licenses
+
+Uzak masaüstü
+Remote desktop
+
+Kurulum yönetici yetkisi ister. Riva Desk'in Ayarlar sayfasındaki Kur düğmesini kullanın
+Installing needs administrator rights. Use the Install button on Riva Desk's Settings page
+
+kurulum kaydı yazılamadı
+couldn't write the install record
+
+Riva Desk bu bilgisayardan kaldırılsın mı?\n\nKimliğiniz ve ayarlarınız silinmez.
+Remove Riva Desk from this computer?\n\nYour ID and settings are kept.
+
+Kaldırma yönetici yetkisi ister
+Uninstalling needs administrator rights
+
+hizmet silinemedi
+couldn't delete the service
+
+kurulum kaydı silinemedi
+couldn't delete the install record
+
+sistem klasörü
+system folder
+
+Kurulum onarıldı
+Installation repaired
+
+Yönetici pencereleri ve kilit ekranı
+Administrator windows and lock screen
+
+Kurulu değil
+Not installed
+
+Riva Desk'i bu bilgisayara kurarsanız size bağlanan kişi yönetici onayı pencerelerini, yönetici olarak açılan programları ve kilit ekranını da görüp kullanabilir. Windows bir kez yönetici onayı ister.
+If you install Riva Desk on this computer, the person connecting can also see and use administrator prompts, programs run as administrator and the lock screen. Windows asks for administrator approval once.
+
+Kur
+Install
+
+Eski sürüm kurulu
+An older version is installed
+
+Bilgisayarda {} kurulu, açık olan {}.
+Version {} is installed on the computer, the one open is {}.
+
+Yükselt
+Upgrade
+
+Hizmet çalışmıyor
+The service isn't running
+
+Onarmak için yönetici onayı gerekir.
+Repairing needs administrator approval.
+
+Onar
+Repair
+
+Kurulu ve çalışıyor
+Installed and running
+
+Yönetici onayı pencereleri ve kilit ekranı da uzaktan görülüp kullanılabilir.
+Administrator prompts and the lock screen can also be seen and used remotely.
+
+Windows'un sorduğu yönetici onayı bekleniyor…
+Waiting for the administrator approval Windows is asking for…
+
+Kaldır
+Uninstall
+
+# Dosyalar
+
+Karşı tarafın dosyaları
+The other side's files
+
+Üst klasör
+Parent folder
+
+Başlangıç yerleri
+Places
+
+Yenile
+Refresh
+
+Bu klasörde ara
+Search this folder
+
+Klasör boş.
+This folder is empty.
+
+Klasör boş
+This folder is empty
+
+Eşleşen dosya yok.
+No matching files.
+
+Klasörü bu bilgisayara indir
+Download the folder to this computer
+
+Bu bilgisayara indir
+Download to this computer
+
+Bu bilgisayarın yazıcısında yazdır
+Print on this computer's printer
+
+Dosya gönder
+Send file
+
+Klasör gönder
+Send folder
+
+Açık olan klasöre gönderir
+Sends to the open folder
+
+İndirilenleri aç
+Open downloads
+
+Gönderilecek klasör
+Folder to send
+
+Gönderilecek dosyalar
+Files to send
+
+# Ana pencere
+
+Riva Desk'i aç
+Open Riva Desk
+
+Çık
+Quit
+
+bu sistemde pencere kapanınca program da kapanır
+on this system the program closes with its window
+
+Riva Desk bu bilgisayara kuruldu
+Riva Desk was installed on this computer
+
+Riva Desk {} sürümüne güncellendi
+Riva Desk was updated to version {}
+
+pencere açılamadı: {}
+couldn't open the window: {}
+
+Pencere açılamadı. Ekran kartı sürücünüzü güncelleyin.\n\n{}
+Couldn't open the window. Update your graphics driver.\n\n{}
+
+Riva Desk arka planda çalışıyor
+Riva Desk is running in the background
+
+Bilgisayarınıza bağlanılabilir. Kapatmak için saatin yanındaki simgeyi kullanın.
+Your computer can be connected to. To quit, use the icon next to the clock.
+
+Bağlantı isteği
+Connection request
+
+{!} bu bilgisayara bağlanmak istiyor.
+{} wants to connect to this computer.
+
+Ayarlar kaydedilemedi: {}
+Couldn't save the settings: {}
+
+{} kopyalandı
+{} copied
+
+{!} bu bilgisayara bağlı
+{} is connected to this computer
+
+Bağlantıyı kes
+Disconnect
+
+Sohbet
+Chat
+
+Sohbet: {!}
+Chat: {}
+
+Bağlan
+Connect
+
+Geçmiş
+History
+
+Ayarlar
+Settings
+
+Çevrimiçi
+Online
+
+Kimlikle bağlanılabilir
+Can be reached by ID
+
+Bağlanılıyor…
+Connecting…
+
+Sunucuya ulaşılamıyor
+Can't reach the server
+
+Bağlantı alınamıyor
+Can't accept connections
+
+Yerel ağda hazır
+Ready on the local network
+
+IP ile bağlanılabilir
+Can be reached by IP
+
+Kapalı
+Off
+
+Gelen bağlantı alınmıyor
+Not accepting connections
+
+Koyu tema
+Dark theme
+
+Açık tema
+Light theme
+
+bu bilgisayara bağlanmak istiyor
+wants to connect to this computer
+
+Yalnızca tanıdığınız kişilere izin verin.
+Only allow people you know.
+
+{} saniye içinde yanıtlanmazsa reddedilir.
+Declined automatically in {} seconds.
+
+Reddet
+Decline
+
+Kabul et
+Accept
+
+Fare ve klavye
+Mouse and keyboard
+
+Pano paylaşımı
+Clipboard sharing
+
+Dosya gönderebilsin
+Can send files
+
+Dosyalarımı görüp alabilsin
+Can browse and take my files
+
+Bilgisayarın sesi
+Computer sound
+
+Kilitleme ve kapatma
+Lock and shut down
+
+Yazdıklarınızı yalnızca ikiniz görürsünüz. Oturum bitince silinir.
+Only the two of you can see this. It's deleted when the session ends.
+
+Mesaj yazın
+Type a message
+
+Gönder
+Send
+
+çevrimiçi
+online
+
+bağlanıyor
+connecting
+
+kapalı
+off
+
+açık
+on
+
+kendi aktarıcısı, {}
+own relay, {}
+
+# Ayarlar
+
+Değişiklikler hemen uygulanır.
+Changes apply right away.
+
+Görünüm
+Appearance
+
+Tema
+Theme
+
+Koyu
+Dark
+
+Açık
+Light
+
+Dil
+Language
+
+Otomatik
+Automatic
+
+Vurgu rengi
+Accent color
+
+Yazı ve düğme boyutu
+Text and button size
+
+Küçük
+Small
+
+Normal
+Normal
+
+Büyük
+Large
+
+Çok büyük
+Very large
+
+Bağlandığınız bilgisayarların son görüntüsü kartlarda görünür; yalnızca bu bilgisayarda saklanır.
+The last picture of computers you connected to is shown on their cards; it's kept only on this computer.
+
+Ekran önizlemeleri
+Screen previews
+
+Önizlemeler
+Previews
+
+Bilgisayar
+Computer
+
+Program açıkken bilgisayar uyumaz, ekran kapanmaz. Oturum sırasında bu her zaman geçerlidir.
+While the program is open, the computer doesn't sleep and the screen stays on. This always applies during a session.
+
+Bilgisayarı uyanık tut
+Keep the computer awake
+
+Uyanık tut
+Keep awake
+
+Bilgisayarla birlikte başlat
+Start with the computer
+
+Oturum açınca Riva Desk kendiliğinden açılır.
+Riva Desk opens by itself when you log in.
+
+Başlangıç ayarı değiştirilemedi
+Couldn't change the startup setting
+
+Kapatınca arka planda çalışsın
+Keep running in the background when closed
+
+Pencere kapansa da bilgisayarınıza bağlanılabilir; simgesi saatin yanında durur.
+Your computer can be reached even when the window is closed; the icon stays next to the clock.
+
+Uygulama menüsünde göster
+Show in the app menu
+
+Bağlantı
+Connection
+
+Aynı ağdaki bilgisayarlar IP adresinizle bağlanabilir (TCP {}).
+Computers on the same network can connect with your IP address (TCP {}).
+
+IP ile doğrudan bağlantı
+Direct connection by IP
+
+Doğrudan
+Direct
+
+Aktarıcı sunucu
+Relay server
+
+Gerekmez, boş bırakın. Kendi sunucunuzu kullanacaksanız iki tarafa da yazın.
+Not needed, leave it empty. If you use your own server, enter it on both sides.
+
+ornek.com veya 203.0.113.5:7419
+example.com or 203.0.113.5:7419
+
+Kaydet
+Save
+
+Sunucu adresi kaydedildi
+Server address saved
+
+Güvenlik
+Security
+
+Sabit parola
+Permanent password
+
+Boş bırakılırsa her açılışta yeni bir rastgele parola üretilir.
+If left empty, a new random password is made at every start.
+
+Parolayı gizle
+Hide password
+
+Parolayı göster
+Show password
+
+En az {} karakter
+At least {} characters
+
+En az {} karakter olmalı
+Must be at least {} characters
+
+Sabit parolayı bilen herkes, siz onaylamadan bağlanabilir.
+Anyone who knows the permanent password can connect without your approval.
+
+Gözetimsiz erişim
+Unattended access
+
+Gözetimsiz
+Unattended
+
+Ekran karartmaya izin ver
+Allow screen blanking
+
+Bağlanan kişi, siz görmeden çalışmak için bu ekranı karartabilir. Dolandırıcılar bunu yaptıklarını gizlemek için kullanır: yalnızca kendi bilgisayarınıza kendiniz bağlanıyorsanız açın.
+The person connecting can turn this screen black to work unseen. Scammers use this to hide what they do: turn it on only if you connect to your own computer yourself.
+
+Riva Desk {} · Bağlantılar uçtan uca şifrelidir · Yazı tipi Inter (OFL), simgeler Phosphor (MIT)
+Riva Desk {} · Connections are end-to-end encrypted · Font: Inter (OFL), icons: Phosphor (MIT)
+
+Riva Desk {} · Bağlantılar uçtan uca şifrelidir
+Riva Desk {} · Connections are end-to-end encrypted
+
+Parola ayarı kaydedildi
+Password setting saved
+
+Mavi
+Blue
+
+Mor
+Purple
+
+Turkuaz
+Teal
+
+Yeşil
+Green
+
+Turuncu
+Orange
+
+Pembe
+Pink
+
+az önce
+just now
+
+{} dk önce
+{} min ago
+
+{} saat önce
+{} h ago
+
+{} gün önce
+{} days ago
+
+# Bağlan sayfası
+
+Uzak cihaza bağlan
+Connect to a remote device
+
+Karşı bilgisayarın ya da telefonun ekranındaki adresi ve parolayı yazın.
+Enter the address and password shown on the other computer or phone.
+
+Paylaşım için izin gerekli
+Permission needed for sharing
+
+Başkaları bu bilgisayara bağlanabilsin diye izin verin, sonra programı yeniden açın.
+Give permission so others can connect to this computer, then reopen the program.
+
+İzin ver
+Allow
+
+123 456 789 veya 192.168.1.20
+123 456 789 or 192.168.1.20
+
+Bu bilgisayar
+This computer
+
+Parola
+Password
+
+Kimlik
+ID
+
+Kimliği kopyala
+Copy ID
+
+Yerel ağ adresi
+Local network address
+
+Adresi kopyala
+Copy address
+
+Adres
+Address
+
+Şu anda kimse bağlanamaz. Ağ bağlantınızı ve Ayarlar > Bağlantı bölümünü kontrol edin.
+Nobody can connect right now. Check your network and Settings > Connection.
+
+Sabit parola kullanılıyor
+Using the permanent password
+
+Parolayı kopyala
+Copy password
+
+Yeni parola üret
+Make a new password
+
+Daveti kopyala
+Copy invitation
+
+Adresi ve parolayı mesajla göndermeye hazır biçimde kopyalar
+Copies the address and password, ready to send in a message
+
+Riva Desk ile bilgisayarıma bağlanabilirsin.
+You can connect to my computer with Riva Desk.
+
+Kimlik: {}
+ID: {}
+
+Aynı ağdaysan: {}
+On the same network: {}
+
+Parola: {!}
+Password: {}
+
+Davet
+Invitation
+
+İzinler
+Permissions
+
+Bağlanan kişinin bu bilgisayarda yapabilecekleri.
+What the person connecting can do on this computer.
+
+Nasıl çalışır?
+How does it work?
+
+Adresi alın
+Get the address
+
+Karşı taraf da Riva Desk'i açar ve size daveti gönderir.
+The other side opens Riva Desk too and sends you the invitation.
+
+Bağlanın
+Connect
+
+Adresi ve parolayı yukarıya yazıp Bağlan'a basın.
+Enter the address and password above and press Connect.
+
+Onay bekleyin
+Wait for approval
+
+Karşı taraf kabul edince ekranı burada açılır.
+Once the other side accepts, its screen opens here.
+
+Cihazlarım
+My devices
+
+Ad veya adres ara
+Search name or address
+
+Aramanızla eşleşen bilgisayar yok.
+No computers match your search.
+
+Uyandırma isteği gönderildi, bilgisayarın açılması biraz sürebilir
+Wake request sent, the computer may take a moment to start
+
+Uyandırma isteği gönderilemedi
+Couldn't send the wake request
+
+Seçenekler
+Options
+
+Sabitlemeyi kaldır
+Unpin
+
+Başa sabitle
+Pin to top
+
+Uyandır
+Wake up
+
+Aynı yerel ağdaysa ve ağdan uyandırma (Wake-on-LAN) açıksa çalışır
+Works if it's on the same local network and Wake-on-LAN is turned on
+
+Yeniden adlandır
+Rename
+
+Listeden kaldır
+Remove from list
+
+Boş bırakırsanız bilgisayarın kendi adı gösterilir.
+If left empty, the computer's own name is shown.
+
+Örneğin: Annemin bilgisayarı
+For example: Mom's computer
+
+Vazgeç
+Cancel
+
+Program açıldığından beri bu bilgisayara gelen bağlantılar.
+Connections to this computer since the program was opened.
+
+Henüz bağlantı yok
+No connections yet
+
+Biri bu bilgisayara bağlandığında burada görünür.
+When someone connects to this computer, it shows up here.
+
+# Oturum
+
+Ekran görüntüsü kaydedildi: {!}
+Screenshot saved: {}
+
+Ekran görüntüsü kaydedildi
+Screenshot saved
+
+Ekran görüntüsü kaydedilemedi: {}
+Couldn't save the screenshot: {}
+
+Ekran görüntüsü kaydedilemedi
+Couldn't save the screenshot
+
+Yazıcıya gönderildi: {!}
+Sent to the printer: {}
+
+Dosya açıldı, oradan yazdırabilirsiniz: {!}
+The file was opened, you can print it from there: {}
+
+Yazdırılamadı: {}
+Couldn't print: {}
+
+İndirildi: {!}
+Downloaded: {}
+
+Karşı tarafın onayı bekleniyor…
+Waiting for the other side's approval…
+
+Görüntü bekleniyor…
+Waiting for the picture…
+
+{} kare/sn · {} Mbit/sn
+{} fps · {} Mbit/s
+
+Gönderiliyor: {!}
+Sending: {}
+
+Alınıyor: {!}
+Receiving: {}
+
+Aktarımı iptal et
+Cancel transfer
+
+Çıkmak için Shift + F11.
+Press Shift + F11 to exit.
+
+Araç çubuğu için fareyi üst kenara götürün.
+Move the mouse to the top edge for the toolbar.
+
+Uzak ekran çok büyük: {}×{}
+The remote screen is too large: {}×{}
+
+Dosyalar
+Files
+
+Dosya al ve gönder (pencereye de sürükleyebilirsiniz)
+Get and send files (you can also drag them onto the window)
+
+Karşı tarafın sesini kapat
+Turn off the other side's sound
+
+Karşı tarafın sesini aç
+Turn on the other side's sound
+
+Çizimi bitir (Esc)
+Stop drawing (Esc)
+
+Çizimi bitir
+Stop drawing
+
+Karşı ekranın üstüne çiz
+Draw on the other screen
+
+Kaydı bitir
+Stop recording
+
+Tam ekrandan çık (Shift + F11)
+Exit full screen (Shift + F11)
+
+Tam ekran (Shift + F11)
+Full screen (Shift + F11)
+
+Tam ekrandan çık
+Exit full screen
+
+Tam ekran
+Full screen
+
+Araç çubuğunu sabitle
+Pin the toolbar
+
+Araç çubuğunu gizle
+Hide the toolbar
+
+Araç çubuğunu göster
+Show the toolbar
+
+Oturumu kapat
+End session
+
+Hızlı
+Fast
+
+Dengeli
+Balanced
+
+En iyi
+Best
+
+Çözünürlük ve görüntü kalitesi
+Resolution and picture quality
+
+Çözünürlük
+Resolution
+
+Karşı ekranın kendi çözünürlüğü
+The other screen's own resolution
+
+HD, orta hızlı internet için
+HD, for medium-speed internet
+
+Yavaş internet ve mobil veri için
+For slow internet and mobile data
+
+Özgün
+Original
+
+Seçebilmek için karşı tarafın Riva Desk'i güncellemesi gerekiyor.
+To choose this, the other side needs to update Riva Desk.
+
+Sıkıştırma
+Compression
+
+Hızlı  -  Yavaş internet için
+Fast  -  For slow internet
+
+Dengeli  -  Hareket ederken hızlı, durunca keskin
+Balanced  -  Fast while moving, sharp when still
+
+En iyi görüntü  -  Hızlı ağlar için
+Best picture  -  For fast networks
+
+Kare hızı
+Frame rate
+
+60  -  En akıcı
+60  -  Smoothest
+
+30  -  Pili ve işlemciyi yormaz
+30  -  Easy on battery and processor
+
+Diğer işlemler
+More
+
+Ekran görüntüsü al
+Take screenshot
+
+Oturumu videoya kaydet
+Record the session
+
+Fare ve klavyeyi aç
+Turn on mouse and keyboard
+
+Yalnızca izle
+Watch only
+
+Pencereye sığdır
+Fit to window
+
+Gerçek boyutta göster
+Show actual size
+
+Bildirimleri aç
+Open notifications
+
+Karşı telefonu kilitle
+Lock the other phone
+
+Karşı ekranı geri aç
+Turn the other screen back on
+
+Karşı ekranı karart
+Blank the other screen
+
+Karşı bilgisayarı kilitle
+Lock the other computer
+
+Yeniden başlat
+Restart
+
+Bilgisayarı kapat
+Shut down the computer
+
+Kayıt tamamlandı: {!}
+Recording finished: {}
+
+Kayıt yapılamadı: {}
+Couldn't record: {}
+
+{!} yeniden başlatılsın mı?
+Restart {}?
+
+Kaydedilmemiş işler kaybolur. Orada gözetimsiz erişim ve otomatik başlatma açıksa bağlantı kendiliğinden geri gelir.
+Unsaved work will be lost. If unattended access and automatic start are on there, the connection comes back by itself.
+
+{!} kapatılsın mı?
+Shut down {}?
+
+Kaydedilmemiş işler kaybolur ve bağlantı biter.
+Unsaved work will be lost and the connection will end.
+
+Kaydedilmemiş işler kaybolur.
+Unsaved work will be lost.
+
+Ekran seç
+Choose screen
+
+Ekran {}
+Screen {}
+
+Geri (sağ tık ya da Esc)
+Back (right-click or Esc)
+
+Ana ekran (orta tuş)
+Home (middle button)
+
+Son uygulamalar
+Recent apps
+
+Tuş gönder
+Send keys
+
+Yeniden bağlanılıyor
+Reconnecting
+
+Deneme {} · {}
+Attempt {} · {}
+
+# Android
+
+{} ({}. deneme)
+{} (attempt {})
+
+yazılamadı
+couldn't write
+
+{!} İndirilenler > Riva Desk klasörüne kaydedildi
+{} was saved to Downloads > Riva Desk
+
+Kaydedildi: {!}
+Saved: {}
+
+dosya taşınamadı
+couldn't move the file
+
+Uzak ekran
+Remote screen
+
+liste okunamadı
+couldn't read the list
+
+önizleme kaydedilemedi
+couldn't save the preview
+
+Riva Desk {} hazır, güncelle
+Riva Desk {} is ready, update
+
+Karşı bilgisayarda ya da telefonda görünen adresi ve parolayı yazın.
+Enter the address and password shown on the other computer or phone.
+
+Karşı tarafta Riva Desk'i açın
+Open Riva Desk on the other side
+
+Telefonsa oradaki Bu telefon sekmesinden paylaşımı başlatın.
+If it's a phone, start sharing from its This phone tab.
+
+Adresi ve parolayı yazın
+Enter the address and password
+
+Ana ekrandaki mavi kartta yazarlar.
+They're on the blue card on the home screen.
+
+Karşı tarafta isteği kabul edin
+Accept the request on the other side
+
+Ekranı telefonunuzda açılır.
+Its screen opens on your phone.
+
+Parolayı göster veya gizle
+Show or hide password
+
+{!} seçenekleri
+Options for {}
+
+Kopyalandı
+Copied
+
+Tarayıcı bulunamadı
+No browser found
+
+Gerekmez, boş bırakın. Kendi sunucunuzu kullanacaksanız bilgisayara da yazın.
+Not needed, leave it empty. If you use your own server, enter it on the computer too.
+
+Ekran önizlemelerini bu telefonda sakla
+Keep screen previews on this phone
+
+Güncellemeleri denetle
+Check for updates
+
+notlar
+notlar_en
+
+İndirme boyutu {} MB. Ayarlarınız ve listeniz aynen kalır.
+Download size {} MB. Your settings and list stay as they are.
+
+İndiriliyor…
+Downloading…
+
+Güncelleniyor
+Updating
+
+Gizle
+Hide
+
+Parolayı yazın
+Enter the password
+
+Sürüm bilgisi okunamadı
+Couldn't read the version information
+
+Güncellemeler
+Updates
+
+Yenilikleri görmek ve güncellemek için dokunun.
+Tap to see what's new and update.
+
+Kurulum iptal edildi
+Installation cancelled
+
+Kurulamadı
+Couldn't install
+
+Bu telefon
+This phone
+
+{!} bağlı
+{} connected
+
+Bu telefonu paylaş
+Share this phone
+
+Bu telefonun ekranını görüyor.
+They can see this phone's screen.
+
+Bu telefonun ekranını görüyor
+They can see this phone's screen
+
+Karşı tarafta Riva Desk'i açıp bu adresi ve parolayı yazın.
+Open Riva Desk on the other side and enter this address and password.
+
+Bu telefonun ekranını bilgisayardan ya da başka bir telefondan görün ve kontrol edin.
+See and control this phone's screen from a computer or another phone.
+
+Paylaşımı durdur
+Stop sharing
+
+Paylaşımı başlat
+Start sharing
+
+Android, başlatırken ekranı paylaşma izni sorar. Bağlanmak isteyen herkes için ayrıca sizin onayınız gerekir.
+Android asks for screen sharing permission when starting. Everyone who wants to connect also needs your approval.
+
+{!} bağlanmak istiyor
+{} wants to connect
+
+Kabul ederseniz bu telefonun ekranını görür ve telefonu kontrol eder.
+If you accept, they will see this phone's screen and control the phone.
+
+Kabul ederseniz bu telefonun ekranını görür.
+If you accept, they will see this phone's screen.
+
+Kabul ederseniz bu telefonun ekranını görür
+If you accept, they will see this phone's screen
+
+Tanımadığınız kişileri reddedin.
+Decline people you don't know.
+
+Yeni parola
+New password
+
+Aynı Wi-Fi ağında: {}
+On the same Wi-Fi: {}
+
+Uzaktan dokunma
+Remote touch
+
+Karşı taraf telefonu kontrol edebilir
+The other side can control the phone
+
+Kapalı: ekranınız yalnızca izlenir
+Off: your screen can only be watched
+
+Dosyalar (isteğe bağlı)
+Files (optional)
+
+Karşı taraf klasörleri görüp dosya alabilir
+The other side can browse folders and take files
+
+Kapalı: yalnızca size dosya gönderilebilir
+Off: files can only be sent to you
+
+Aç
+Turn on
+
+Kapatmak için açılan listede "Riva Desk uzaktan dokunma"yı seçip kapatın.
+To turn it off, pick "Riva Desk remote touch" in the list that opens and switch it off.
+
+1. Açılan sayfada "Riva Desk uzaktan dokunma"yı bulup açın. Samsung'da önce "Yüklü uygulamalar"a girin.
+1. On the page that opens, find "Riva Desk remote touch" and turn it on. On Samsung, go to "Installed apps" first.
+
+2. Sonra bu ekrana geri dönün.
+2. Then come back to this screen.
+
+"Kısıtlanmış ayar" uyarısı çıkarsa: buraya dönüp "Uygulama bilgisi"ne basın, sağ üstteki ⋮ menüsünden "Kısıtlanmış ayarlara izin ver"i seçin ve 1. adımı yineleyin.
+If you see a "Restricted setting" warning: come back here, tap "App info", choose "Allow restricted settings" from the ⋮ menu at the top right, and repeat step 1.
+
+Ayarları aç
+Open settings
+
+Uygulama bilgisi
+App info
+
+Bu izin açık
+This permission is on
+
+Değişiklik, paylaşımı yeniden başlatınca geçerli olur
+The change takes effect when you restart sharing
+
+ayar sayfası yok
+no settings page
+
+Ses izni
+Sound permission
+
+Android şimdi ses kaydı izni soracak. Bu, telefonda çalan sesi karşı tarafa göndermek içindir; mikrofon dinlenmez. İstemezseniz izin vermeyin, ekran yine paylaşılır.
+Android will now ask for permission to record audio. This is for sending the sound playing on the phone; the microphone isn't used. If you don't want it, don't allow it, the screen is shared anyway.
+
+Devam
+Continue
+
+Bu cihaz ekran paylaşımını desteklemiyor
+This device doesn't support screen sharing
+
+izin verilmedi
+permission not given
+
+Ekran paylaşımı durdu
+Screen sharing stopped
+
+paylaşım başlatılamadı
+couldn't start sharing
+
+paylaşım kapalı
+sharing is off
+
+Ekran paylaşımı başlatılamadı: {}
+Couldn't start screen sharing: {}
+
+kare alınamadı
+couldn't get a frame
+
+Ekran paylaşımı
+Screen sharing
+
+Bağlantı istekleri
+Connection requests
+
+Bu telefon bağlantıya açık
+This phone accepts connections
+
+Ağa bağlanılıyor…
+Connecting to the network…
+
+Adres: {}
+Address: {}
+
+Mesaj
+Message
+
+ses alınamadı
+couldn't get sound
+
+Klavye
+Keyboard
+
+Özel tuşlar
+Special keys
+
+Doğrudan dokunma: dokunduğunuz yere tıklanır
+Direct touch: clicks where you tap
+
+Dokunmatik yüzey: parmağınız imleci kaydırır
+Touchpad: your finger moves the pointer
+
+Geri
+Back
+
+Ana ekran
+Home
+
+Diğer seçenekler
+More options
+
+Bağlantıyı kapat
+Close connection
+
+Parmağınızla çizin. Çizgiler birkaç saniye sonra silinir.
+Draw with your finger. Lines disappear after a few seconds.
+
+Kip: doğrudan dokunma
+Mode: direct touch
+
+Kip: dokunmatik yüzey
+Mode: touchpad
+
+60 (en akıcı)
+60 (smoothest)
+
+30 (az pil harcar)
+30 (saves battery)
+
+Hızlı (yavaş bağlantı)
+Fast (slow connection)
+
+En iyi görüntü
+Best picture
+
+Ekran değiştir
+Switch screen
+
+Sesi kapat
+Turn sound off
+
+Sesi aç
+Turn sound on
+
+Bilgisayarı kilitle veya kapat
+Lock or shut down the computer
+
+Kilitle
+Lock
+
+Dosya telefona kaydedildi: {!}
+File saved to the phone: {}
+
+Telefon belleği
+Phone storage
+
+Kamera
+Camera
+
+Hafıza kartı ({})
+Memory card ({})
+
+telefonda uzaktan dokunma izni kapalı
+remote touch is off on the phone
+
+Android buna izin vermiyor
+Android doesn't allow this
+
+telefon görüntü vermedi
+the phone didn't give a picture
+
+telefonda uzaktan dokunma izni kapalı, yalnızca izleyebilirsiniz
+remote touch is off on the phone, you can only watch
+
+telefonda desteklenmiyor
+not supported on phones
+
+telefonda ses izni verilmemiş ya da Android sürümü eski (en az 10)
+sound permission isn't given on the phone, or its Android is too old (10 or newer needed)
+
+# Tarayıcı
+
+Tarayıcı
+Browser
+
+Tarayıcı ({})
+Browser ({})
+
+Görüntü çözülemedi
+Couldn't decode the picture
+
+Bağlantı koptu, yeniden bağlanılıyor…
+Connection lost, reconnecting…
+
+Doğrudan yol koptu
+The direct path broke
+
+Karşı taraftaki Riva Desk eski, sohbet desteklemiyor.
+The other side's Riva Desk is old and doesn't support chat.
+
+# Sorun bildiriminde kalanlar ve oturum menüsü
+
+Bu cihazda dosya seçici yok
+This device has no file picker
+
+Kopyala (Ctrl+C)
+Copy (Ctrl+C)
+
+Yapıştır (Ctrl+V)
+Paste (Ctrl+V)
+
+Dokunma hareketleri
+Touch gestures
+
+Evet
+Yes
+
+Karşı telefonun dosyaları
+The other phone's files
+
+Karşı bilgisayarın dosyaları
+The other computer's files
+
+{!} telefona indirilsin mi?
+Download {} to the phone?
+
+{!} indir
+Download {}
+
+İndir
+Download
+
+Yalnızca ilk {} öğe gösteriliyor
+Only the first {} items are shown
+
+Parmağınız karşı telefona olduğu gibi geçer: dokunun, basılı tutun, kaydırın.
+Your finger goes straight to the other phone: tap, hold, swipe.
+
+Yakınlaştırma: iki parmakla kıstırın
+Zoom: pinch with two fingers
+
+Geri, ana ekran ve son uygulamalar alttaki düğmelerdedir.
+Back, home and recent apps are on the buttons below.
+
+Dokunmalar geçmiyorsa karşı telefonda Riva Desk > Bu telefon > Uzaktan dokunma kapalıdır.
+If touches don't get through, Riva Desk > This phone > Remote touch is off on the other phone.
+
+Tamam
+OK
+
+Tıklama: bir kez dokunun
+Click: tap once
+
+Sağ tık: uzun basın veya iki parmakla dokunun
+Right-click: long press or tap with two fingers
+
+Sürükleme: iki kez dokunup ikincisinde basılı tutun
+Drag: double tap and hold the second one
+
+Sayfa kaydırma: iki parmakla kaydırın
+Scroll: swipe with two fingers
+
+Araç çubuğundaki imleç düğmesi iki kip arasında geçiş yapar: parmağınız imleci kaydırır ya da dokunduğunuz yere tıklanır.
+The pointer button on the toolbar switches between two modes: your finger moves the pointer, or it clicks where you tap.
+
+Bağlantı kapatılsın mı?
+Close the connection?
+
+Dosya hazırlanıyor…
+Preparing the file…
+
+açılamadı
+couldn't open
+
+Dosya okunamadı: {}
+Couldn't read the file: {}
+
+Ekran görüntüsü galeriye kaydedildi
+Screenshot saved to the gallery
+
+Tarayıcıdan bağlan | Riva Desk
+Connect from your browser | Riva Desk

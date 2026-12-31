@@ -45,6 +45,15 @@ pub struct Release {
     pub surum: String,
     pub tarih: String,
     pub notlar: Vec<String>,
+    /// İngilizcesi; eski kayıtlarda yoktur.
+    #[serde(default, rename = "notlar_en")]
+    pub english: Vec<String>,
+}
+
+impl Release {
+    pub fn notes(&self) -> &[String] {
+        if crate::dil::english() && !self.english.is_empty() { &self.english } else { &self.notlar }
+    }
 }
 
 #[derive(Serialize, Clone, Debug)]

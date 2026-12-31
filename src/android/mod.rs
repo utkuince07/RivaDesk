@@ -158,6 +158,8 @@ extern "system" fn Java_com_rivadesk_app_Core_poll(env: JNIEnv, _: JClass, id: j
             "progress": s.upload.as_ref().map(|(_, r)| r),
             "clipboard": clip::incoming(),
             "modern": s.features.is_some(),
+            "level": s.features.as_ref().map_or(0, |f| f.version),
+            "blank": s.blank,
             "chat": s.chat,
             "listing": s.listing.take(),
             "download": s.download.as_ref().map(|d| &d.0),
@@ -435,4 +437,69 @@ extern "system" fn Java_com_rivadesk_app_Core_fetch(
     });
     let r = r.err().map(|e: anyhow::Error| format!("{e:#}")).unwrap_or_default();
     env.new_string(r).map_or(std::ptr::null_mut(), |s| s.into_raw())
+}
+
+/// Karşı ekranın üstüne çizilen çizginin yeni noktası.
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_stroke(_: JNIEnv, _: JClass, id: jlong, begin: jboolean, x: jint, y: jint) {
+    let point = (x.clamp(0, 65535) as u16, y.clamp(0, 65535) as u16);
+    send(id, ToHost::Draw { begin: begin != 0, points: vec![point] });
+}
+
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_blank(_: JNIEnv, _: JClass, id: jlong, on: jboolean) {
+    send(id, ToHost::Blank(on != 0));
+}
+
+fn give(env: &JNIEnv, s: &str) -> jstring {
+    env.new_string(s).map_or(std::ptr::null_mut(), |s| s.into_raw())
+}
+
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_english(_: JNIEnv, _: JClass, on: jboolean) {
+    crate::dil::set_english(on != 0);
+}
+
+/// Metnin arayüz dilindeki karşılığı.
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_t(mut env: JNIEnv, _: JClass, s: JString) -> jstring {
+    let s = text(&mut env, &s);
+    give(&env, &crate::dil::t(&s))
+}
+
+/// Çekirdek çökerse nedeni bu dosyaya yazılır.
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_crashes(mut env: JNIEnv, _: JClass, path: JString) {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    let path = text(&mut env, &path);
+    ONCE.call_once(|| crate::report::keep_crashes(Some(path.into())));
+}
+
+/// Sorun bildiriminin metni. `names`: gizlenecek adlar, satır satır.
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_report(
+    mut env: JNIEnv,
+    _: JClass,
+    system: JString,
+    error: JString,
+    names: JString,
+) -> jstring {
+    let [system, error, names] = [&system, &error, &names].map(|s| text(&mut env, s));
+    let names: Vec<String> = names.lines().map(str::to_string).collect();
+    let lines = [
+        ("Riva Desk", format!("{} (Android), {}", crate::update::CURRENT, std::env::consts::ARCH)),
+        ("Sistem", system),
+        ("Son hata", error),
+        ("Son olaylar", share::events()),
+        ("Çökme kaydı", crate::report::last_crash().unwrap_or_default()),
+    ];
+    give(&env, &crate::report::body(&lines, &names))
+}
+
+#[no_mangle]
+extern "system" fn Java_com_rivadesk_app_Core_reportLink(mut env: JNIEnv, _: JClass, body: JString) -> jstring {
+    let body = text(&mut env, &body);
+    let ask = crate::dil::t("Ne yapıyordunuz, ne oldu?");
+    let body = format!("{ask}\n\n\n```\n{body}\n```");
+    give(&env, &crate::report::link(&crate::dil::t("Sorun:"), &body))
 }

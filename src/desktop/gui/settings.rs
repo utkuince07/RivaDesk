@@ -17,11 +17,25 @@ impl App {
             row(ui, if self.cfg.light { icon::SUN } else { icon::MOON }, "Tema", "", |ui| {
                 look |= segmented(ui, &mut self.cfg.light, &[(false, "Koyu"), (true, "Açık")]);
             });
+            row(ui, icon::LANGUAGE, "Dil", "", |ui| {
+                let mut lang = match self.cfg.lang.as_str() {
+                    "tr" => 1,
+                    "en" => 2,
+                    _ => 0,
+                };
+                if segmented(ui, &mut lang, &[(0, "Otomatik"), (1, "Türkçe"), (2, "English")]) {
+                    self.cfg.lang = ["", "tr", "en"][lang].into();
+                    crate::dil::set_english(self.cfg.english());
+                    // Bildirim alanındaki menü de yeni dilde açılsın.
+                    self.show_tray(&ui.ctx().clone());
+                    self.save();
+                }
+            });
             row(ui, icon::PALETTE, "Vurgu rengi", "", |ui| {
                 for (i, (name, fill, _)) in ACCENTS.iter().enumerate().rev() {
                     let (r, resp) = ui.allocate_exact_size(egui::Vec2::splat(28.0), egui::Sense::click());
                     let on = self.cfg.accent == i;
-                    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, on, *name));
+                    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, true, on, tr(name)));
                     ui.painter().circle_filled(r.center(), 11.0, *fill);
                     if on || resp.hovered() || resp.has_focus() {
                         let line = egui::Stroke::new(2.0, if on { pal(ui).text } else { pal(ui).muted });
@@ -31,7 +45,7 @@ impl App {
                         let c = egui::Color32::WHITE;
                         ui.painter().text(r.center(), egui::Align2::CENTER_CENTER, icon::CHECK, icons(13.0), c);
                     }
-                    let resp = resp.on_hover_text(*name).on_hover_cursor(egui::CursorIcon::PointingHand);
+                    let resp = resp.on_hover_text(tr(name)).on_hover_cursor(egui::CursorIcon::PointingHand);
                     if resp.clicked() && !on {
                         self.cfg.accent = i;
                         look = true;
@@ -176,7 +190,7 @@ impl App {
                 });
             });
             if !valid {
-                ui.colored_label(pal(ui).red, format!("En az {MIN_FIXED_PASSWORD} karakter olmalı"));
+                ui.colored_label(pal(ui).red, tr(&format!("En az {MIN_FIXED_PASSWORD} karakter olmalı")));
             }
             if apply {
                 self.apply_password();
@@ -189,6 +203,24 @@ impl App {
                     let on = self.cfg.auto_accept;
                     self.host.update(|s| s.auto_accept = on);
                     self.save();
+                }
+            });
+            let name = "Ekran karartmaya izin ver";
+            let sub = "Bağlanan kişi, siz görmeden çalışmak için bu ekranı karartabilir. Dolandırıcılar bunu yaptıklarını gizlemek için kullanır: yalnızca kendi bilgisayarınıza kendiniz bağlanıyorsanız açın.";
+            let mut perms = self.host.state.lock().unwrap().perms;
+            if row(ui, icon::EYE_OFF, name, sub, |ui| toggle(ui, &mut perms.blank, name)).changed() {
+                self.host.update(|s| s.perms = perms);
+                self.cfg.perms = perms;
+                self.save();
+            }
+        });
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            let sub = "Bir şey çalışmıyorsa gereken bilgileri toplar. Kimlik, parola ve adresler eklenmez.";
+            row(ui, icon::BUG, "Sorun bildir", sub, |ui| {
+                if button(ui, Kind::Plain, None, "Bilgileri göster", None).clicked() {
+                    self.open_report();
                 }
             });
         });

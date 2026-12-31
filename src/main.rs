@@ -28,6 +28,10 @@ enum Cmd {
     /// Bu bilgisayarı pencere açmadan paylaşır; parolayı bilen sorulmadan bağlanır
     /// (parola: RIVADESK_PASSWORD)
     Host,
+    /// Ekranı karartan yardımcı: girdisi kapanınca ekranı geri açar
+    #[cfg(target_os = "linux")]
+    #[command(hide = true)]
+    Blank,
     /// Windows hizmeti (Windows başlatır)
     #[cfg(windows)]
     #[command(hide = true)]
@@ -64,7 +68,7 @@ fn main() -> Result<()> {
     platform::attach_console();
     let result = run();
     if let Err(e) = &result {
-        platform::fatal(&format!("{e:#}"));
+        platform::fatal(&rivadesk::dil::t(&format!("{e:#}")));
     }
     result
 }
@@ -80,6 +84,8 @@ fn run() -> Result<()> {
         Some(Cmd::Install) => rivadesk::setup::install(),
         #[cfg(windows)]
         Some(Cmd::Uninstall { by }) => rivadesk::setup::uninstall(by),
+        #[cfg(target_os = "linux")]
+        Some(Cmd::Blank) => rivadesk::overlay::blank_helper(),
         None => gui::run(rt.handle().clone(), None, String::new()),
         Some(Cmd::Connect { address }) => gui::run(rt.handle().clone(), Some(address), password),
         Some(Cmd::Relay { listen, db }) => rt.block_on(async {

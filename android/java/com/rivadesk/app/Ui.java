@@ -25,7 +25,9 @@ final class Ui {
             CURSOR = '\ue7c8', MONITOR = '\ue32e', WINDOWS = '\ue692', LINUX = '\ueb02', APPLE = '\ue516',
             CARET = '\ue136', EYE = '\ue220', EYE_OFF = '\ue224', COMMAND = '\ue1c4',
             SEND = '\ue398', UP = '\ue08e', FOLDER = '\ue24a', PAGE = '\ue230', DOWNLOAD = '\ue20c',
-            PHONE = '\ue1e0', BACK = '\ue138', HOUSE = '\ue18a', RECENT = '\ue45e', CHECK = '\ue184', REFRESH = '\ue094';
+            PHONE = '\ue1e0', BACK = '\ue138', HOUSE = '\ue18a', RECENT = '\ue45e', CHECK = '\ue184', REFRESH = '\ue094', PEN = '\ue3ae';
+    /** Başında bu olan metin kullanıcınındır, çevrilmez. */
+    static final String RAW = "\u0002";
 
     private static Typeface regular, semi, icons;
     final Context c;
@@ -58,13 +60,18 @@ final class Ui {
         return m == Configuration.UI_MODE_NIGHT_YES;
     }
 
+    /** Arayüz dilindeki karşılığı; bu sınıfın bileşenleri kendiliğinden çevirir. */
+    static String t(CharSequence s) {
+        return s == null ? "" : s.length() == 0 ? "" : Core.t(s.toString());
+    }
+
     int dp(float v) {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
     TextView label(CharSequence s, float size, int color, boolean bold) {
         TextView t = new TextView(c);
-        t.setText(s);
+        t.setText(t(s));
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
         t.setTextColor(color);
         t.setTypeface(bold ? semi : regular);
@@ -74,7 +81,8 @@ final class Ui {
     }
 
     TextView icon(char glyph, float size, int color) {
-        TextView t = label(String.valueOf(glyph), size, color, false);
+        TextView t = label("", size, color, false);
+        t.setText(String.valueOf(glyph));
         t.setTypeface(icons);
         t.setGravity(Gravity.CENTER);
         t.setLineSpacing(0, 1);
@@ -100,8 +108,8 @@ final class Ui {
         t.setMinWidth(dp(48));
         t.setMinHeight(dp(48));
         t.setBackground(ripple(null, 12));
-        t.setContentDescription(name);
-        t.setTooltipText(name);
+        t.setContentDescription(t(name));
+        t.setTooltipText(t(name));
         button(t, tap);
         return t;
     }
@@ -129,7 +137,7 @@ final class Ui {
 
     EditText input(String hint, String value, boolean secret) {
         EditText e = new EditText(c);
-        e.setHint(hint);
+        e.setHint(t(hint));
         e.setText(value);
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         e.setTextColor(text);
@@ -199,9 +207,9 @@ final class Ui {
 
     static String ago(long at) {
         long m = Math.max(0, System.currentTimeMillis() - at) / 60000;
-        if (m < 1) return "az önce";
-        if (m < 60) return m + " dk önce";
-        if (m < 60 * 24) return m / 60 + " saat önce";
-        return m / 60 / 24 + " gün önce";
+        if (m < 1) return t("az önce");
+        if (m < 60) return t(m + " dk önce");
+        if (m < 60 * 24) return t(m / 60 + " saat önce");
+        return t(m / 60 / 24 + " gün önce");
     }
 }

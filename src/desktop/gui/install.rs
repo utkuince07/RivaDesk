@@ -90,7 +90,7 @@ impl App {
             });
         });
         if let Some(e) = &self.install.failed {
-            ui.colored_label(pal(ui).red, e);
+            ui.colored_label(pal(ui).red, tr(e));
         }
         // Durum dışarıdan değişebilir.
         ctx.request_repaint_after(Duration::from_secs(2));

@@ -290,6 +290,40 @@ fn bits(m: Mods) -> i32 {
     (m.command || m.ctrl) as i32 | (m.alt as i32) << 1 | (m.shift as i32) << 2
 }
 
+// ---- Ekranın üstü ----
+
+struct Pen;
+
+pub fn overlay(_: crate::host::OnEscape) -> Result<Box<dyn crate::host::Overlay + Send>> {
+    Ok(Box::new(Pen))
+}
+
+impl crate::host::Overlay for Pen {
+    fn draw(&mut self, begin: bool, points: Vec<(i32, i32)>) -> Result<()> {
+        // Başka uygulamaların üstüne yalnızca erişilebilirlik hizmeti çizebilir.
+        if !TOUCH.load(Ordering::Relaxed) {
+            bail!("telefonda uzaktan dokunma izni kapalı");
+        }
+        let (w, h) = {
+            let f = FRAME.lock().unwrap();
+            (f.w.max(1) as i64, f.h.max(1) as i64)
+        };
+        let mut job = format!("d{}", begin as u8);
+        for (x, y) in points {
+            job += &format!(" {} {}", x as i64 * 65535 / w, y as i64 * 65535 / h);
+        }
+        post(job);
+        Ok(())
+    }
+
+    fn blank(&mut self, on: bool) -> Result<()> {
+        if on {
+            bail!("telefonda desteklenmiyor");
+        }
+        Ok(())
+    }
+}
+
 // ---- Pano ----
 
 type OnCopy = Box<dyn Fn(String) + Send>;
@@ -358,6 +392,15 @@ fn with_host<T>(f: impl FnOnce(&Host) -> T) -> Option<T> {
     // Kilit, `f` durum değişikliğini bildirirken tutulmaz.
     let h = HOST.lock().unwrap().as_ref().map(|h| h.0.clone());
     h.map(|h| f(&h))
+}
+
+/// Paylaşımın son olayları (`report`).
+pub fn events() -> String {
+    with_host(|h| {
+        let s = h.state.lock().unwrap();
+        s.log.iter().rev().take(12).rev().map(|l| l.text.clone()).collect::<Vec<_>>().join("\n")
+    })
+    .unwrap_or_default()
 }
 
 fn perms(storage: bool) -> Perms {

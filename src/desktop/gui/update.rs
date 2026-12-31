@@ -101,8 +101,8 @@ impl App {
         let Some(v) = self.updates.state.lock().unwrap().found.as_ref().map(|u| u.version.clone()) else { return };
         if self.cfg.updates && self.cfg.seen_update != v {
             crate::platform::notify(
-                &format!("Riva Desk {v} çıktı"),
-                "Yenilikleri görmek ve güncellemek için Riva Desk'i açın.",
+                &tr(&format!("Riva Desk {v} çıktı")),
+                &tr("Yenilikleri görmek ve güncellemek için Riva Desk'i açın."),
             );
             self.cfg.seen_update = v;
             self.save();
@@ -115,7 +115,7 @@ impl App {
         let text = if slim { String::new() } else { format!("{v} hazır") };
         let w = ui.available_width();
         let r = button(ui, Kind::Primary, Some(icon::DOWNLOAD), &text, Some(w));
-        if r.on_hover_text(format!("Riva Desk {v} çıktı, görmek için tıklayın")).clicked() {
+        if r.on_hover_text(tr(&format!("Riva Desk {v} çıktı, görmek için tıklayın"))).clicked() {
             self.updates.open = true;
         }
     }
@@ -147,7 +147,7 @@ impl App {
                         if u.releases.len() > 1 {
                             heading(ui, &format!("{} · {}", r.surum, r.tarih));
                         }
-                        for n in &r.notlar {
+                        for n in r.notes() {
                             ui.horizontal_top(|ui| {
                                 ui.label(RichText::new("•").color(p.accent_text));
                                 ui.add(egui::Label::new(n).wrap());
@@ -168,7 +168,7 @@ impl App {
                     }
                     Stage::Done => muted(ui, "Yeni sürüm açılıyor…"),
                     Stage::Failed(e) => {
-                        ui.add(egui::Label::new(RichText::new(e).color(p.red)).wrap());
+                        ui.add(egui::Label::new(RichText::new(tr(e)).color(p.red)).wrap());
                     }
                     #[cfg(windows)]
                     _ if crate::setup::installed() => {
